@@ -20,19 +20,32 @@ async function route(req,env){
     if(req.headers.get('Origin')!==u.origin||req.headers.get('Authorization')!=='Bearer '+env.POST_KEY)return fail('寄件码不正确，请重新输入',403)
     if(req.method!=='POST')return fail('只接受 POST',405)
     if(p==='/api/cards'){
-      const n=Number(req.headers.get('content-length')),type=req.headers.get('content-type')
-      if(!n||n>25*1024*1024||!mime.includes(type))return fail('文件格式或大小不符合要求')
-      let m
-      try{m=JSON.parse(decodeURIComponent(req.headers.get('X-Card')))}catch{return fail('卡片信息有误')}
+      const n=Number(req.headers.get('content-length'))
+      let type=req.headers.get('content-type')||'',payload,front,back,m
+      const mult=type.startsWith('multipart/form-data;')
+      if(!n||n>(mult?33:25)*1024*1024)return fail('文件格式或大小不符合要求')
+      try{
+        if(mult){
+          const body=await req.formData(),file=body.get('media')
+          front=body.get('front');back=body.get('back')
+          if(!file?.size||file.size>25*1024*1024||!back?.size||back.type!=='image/png'||(front&&front.type!=='image/png')||back.size+(front?.size||0)>6400000)return fail('文件格式或大小不符合要求')
+          type=file.type;payload=await file.arrayBuffer();m=JSON.parse(body.get('meta'))
+        }else{m=JSON.parse(decodeURIComponent(req.headers.get('X-Card')));payload=req.body}
+      }catch{return fail('卡片信息有误')}
+      if(!mime.includes(type))return fail('文件格式或大小不符合要求')
       if(!m||!Number.isInteger(m.stamp)||m.stamp<0||m.stamp>3)return fail('请检查邮票')
-      const data={stamp:m.stamp,video:type.startsWith('video/'),type}
+      const data={stamp:m.stamp,video:type.startsWith('video/'),type,ink:mult,overlay:!!front,plain:m.plain===true}
       for(const [field,max] of Object.entries({place:24,date:30,note:120,from:18,to:18})){
         if(typeof m[field]!=='string'||m[field].length>max)return fail('请检查卡片文字')
         data[field]=m[field]
       }
       const key=id()
-      await r.put('media/'+key,req.body)
-      try{await r.put(metaKey(key),JSON.stringify(data))}catch(err){await r.delete('media/'+key);throw err}
+      try{
+        await r.put('media/'+key,payload)
+        if(front)await r.put('front/'+key,await front.arrayBuffer())
+        if(back)await r.put('back/'+key,await back.arrayBuffer())
+        await r.put(metaKey(key),JSON.stringify(data))
+      }catch(err){await Promise.all(['media','front','back'].map(p=>r.delete(p+'/'+key)));throw err}
       return response({key},201)
     }
   }
@@ -44,11 +57,11 @@ async function route(req,env){
   const m=await (await r.get(metaKey(key)))?.json()
   if(!m||(publicView&&m.gallery!==k))return fail('卡片已撤回',404)
   if(read){
-    if(!action)return response({place:m.place,date:m.date,note:m.note,stamp:m.stamp,video:m.video,from:m.from,to:publicView?'':m.to})
-    if(action==='media'){
-      const ob=await r.get('media/'+key,{range:req.headers})
+    if(!action)return response({place:m.place,date:m.date,note:m.note,stamp:m.stamp,video:m.video,from:m.from,to:publicView?'':m.to,ink:!!m.ink,overlay:!!m.overlay,plain:!!m.plain})
+    if(action==='media'||(m.ink&&action==='back')||(m.overlay&&action==='front')){
+      const ob=await r.get(action+'/'+key,{range:req.headers})
       if(!ob)return fail('媒体已撤回',404)
-      const range=ob.range,h={'Content-Type':m.type,'Cache-Control':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; sandbox"}
+      const range=ob.range,h={'Content-Type':action==='media'?m.type:'image/png','Cache-Control':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; sandbox"}
       if(range&&Number.isInteger(range.offset)&&range.length>0){
         h['Content-Range']='bytes '+range.offset+'-'+(range.offset+range.length-1)+'/'+ob.size
         h['Content-Length']=String(range.length)
@@ -60,7 +73,7 @@ async function route(req,env){
   }else{
     if(action==='revoke'){
       if(m.gallery)await r.delete('gallery/'+m.gallery)
-      await r.delete(metaKey(key));await r.delete('media/'+key)
+      await r.delete(metaKey(key));await Promise.all(['media','front','back'].map(p=>r.delete(p+'/'+key)))
       return response({ok:true})
     }
     if(Number(req.headers.get('content-length'))>1024)return fail('内容过长')

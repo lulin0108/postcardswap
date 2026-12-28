@@ -2,6 +2,14 @@
 
 PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links, an opt-in public collection and optional email delivery. The current beta requires a sender code for uploads. Recipients can open a link without an account.
 
+## Drawing and lettering / 手绘与字迹
+
+Choose a photo or start with a blank card. Both sides support pen, highlighter, eraser and independent undo/redo. You can type on the back, change the lettering and add ink. For more room on a phone, enlarge the board and rotate the phone. Four font families use local system fallbacks. Exported cards retain the lettering as rendered on the sender’s device.
+
+在「明信片册 → 我写的 → 分享与管理 → 编辑副本」中可以继续修改这版保存的卡片。编辑记录只保存在当前浏览器。收件人会看到最终笔迹和文字，无法从收信链接取回原始笔画。公开展示会隐藏收件人栏与邮箱，画面中手写的姓名仍可见。
+
+For local tests, run `node tests/drawing.cjs` with Playwright and Chromium. The drawing test exercises a mouse and an emulated touch screen. The sharing test uses simulated storage and email delivery.
+
 ## Languages / 语言
 
 The interface, seven sample notes and email templates are available in Simplified Chinese and English. The browser sets the initial language. A manual choice on the home or arrival screen is remembered on that device. Personal notes keep their original wording.
