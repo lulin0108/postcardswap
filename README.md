@@ -12,7 +12,11 @@ Choose either face, then Tape, Stickers or My stamps. Tap to add, drag to move a
 
 Use the front photo or a separate image to create a stamp. The optional stamp book holds up to eight cropped stamps in the current browser. Sharing flattens visible decorations onto the card. A separate stamp source photo, edit history and stamp book are excluded.
 
-点声音按钮在静音、纸张声和窗边雨声之间切换。刷新后恢复静音。Sound cycles through muted, paper effects and rain. The browser generates effects locally. These sounds are separate from video audio and are omitted from exported cards.
+初次打开默认选择窗边雨声。浏览器如限制自动播放，在第一次翻卡或开始写信后启用。点声音按钮静音或恢复，右侧小箭头可选纸张声。本浏览器可保存偏好时会记住选择。切到后台后暂停。音效不会随卡片导出，视频原声仍可单独控制。
+
+Rain is the initial preference. When autoplay is restricted, interact with the card to start audio. The sound button toggles mute. Use its menu to choose paper effects only. The browser remembers your choice if local storage is available. Effects pause in the background and stay separate from video audio and exported cards.
+
+七张示例卡使用为本项目生成的高清旅行场景，均内嵌在 HTML 中，可离线使用。The seven example cards use AI-generated travel scenes embedded for offline use.
 
 Run `node tests/journal.cjs` with Playwright and Chromium to check mouse and touch editing, the stamp book, audio controls, export and reopening a copy. Set CHROME_PATH to use an installed Chrome.
 

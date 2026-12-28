@@ -29,9 +29,26 @@ async function place(w,angle,x,y){
  const end=await p.evaluate(()=>pieceList(draft.lines[0]).at(-1))
  assert(Math.abs(end.x-x)<9&&Math.abs(end.y-y)<9,JSON.stringify(end))
 }
+assert.equal(await p.evaluate(()=>soundMode),2)
+const dimensions=await p.evaluate(()=>Promise.all(samples.map(async card=>{
+ const im=new Image();im.src=card.src;await im.decode()
+ return [im.naturalWidth,im.naturalHeight]
+})))
+assert.equal(dimensions.length,7)
+assert(dimensions.every(([w,h])=>w>=1440&&h>=960))
 await click('#write')
-assert.equal(await p.evaluate(()=>soundMode),0)
-for(const mode of [1,2,0]){await click('.studio .soundBtn');await p.waitForFunction(v=>soundMode===v&&!!rainLoop===(v===2),mode)}
+await p.waitForFunction(()=>context.state==='running'&&!!rainLoop)
+await click('.studio .soundBtn')
+await p.waitForFunction(()=>soundMode===0&&!rainLoop&&context.state==='suspended')
+await p.reload()
+await click('#write')
+assert.equal(await p.evaluate(()=>soundMode===0&&!context),true)
+await click('.studio .soundBtn')
+await p.waitForFunction(()=>soundMode===2&&!!rainLoop)
+for(const mode of [1,2]){
+ await q('.studio .soundSelect').selectOption(String(mode))
+ await p.waitForFunction(v=>soundMode===v&&!!rainLoop===(v===2),mode)
+}
 await click('.choices button')
 await p.fill('#from','Lexie');await p.fill('#to','未来的我')
 await p.fill('#note','今天在海边坐了很久，\n还捡到一颗很像心脏的小石头。\n\n寄一片蓝色给你。')
