@@ -4,7 +4,7 @@ const memory=new Map(),sent=[]
 const env={POST_KEY:'test-owner',MAIL_FROM:'mail@example.test',SITE_URL:'https://ps.test',
 EMAIL:{async send(msg){sent.push(msg);return {messageId:'local'}}},
 ASSETS:{fetch(){return new Response(fs.readFileSync('dist/index.html'),{headers:{'Content-Type':'text/html;charset=utf-8'}})}},
-CARDS:{async put(k,d){memory.set(k,await new Response(d).arrayBuffer())},async get(k){if(!memory.has(k))return null;let r=new Response(memory.get(k));r.size=memory.get(k).byteLength;return r},async delete(k){memory.delete(k)},async list({prefix}){return {objects:[...memory.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}}}}
+CARDS:require('./mock-kv.cjs')(memory)}
 ;(async()=>{
 const worker=(await import('../worker.mjs')).default
 const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined})

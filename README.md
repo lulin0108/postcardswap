@@ -36,17 +36,22 @@ The interface, seven sample notes and email templates are available in Simplifie
 
 新增语言时，先在 `dist/index.html` 的 `strings` 中补齐同名文案，再扩展语言选择与回退逻辑、`worker.mjs` 的通知模板和 `tests/sharing.cjs` 的跨语言拆信测试。无须复制整套页面。
 
-## 部署说明
+## 部署到 Workers Free
 
-内测版。直接打开 dist/index.html 可以制作和保存卡片。线上使用 Cloudflare Workers 托管页面与 API，卡片和媒体存放在私有 R2。项目没有使用 GitHub Pages。
+内测使用 Cloudflare Workers 和 Workers KV，页面与 API 一起部署。打开 `dist/index.html` 仍可离线制作和保存卡片。仓库中不保存寄件码，无需开通 R2。
 
-## 内测环境
+1. 在 Cloudflare 的 Workers & Pages 选择 Create application，导入 GitHub 仓库 `lulin0108/postcardswap`。使用 Workers 项目，名称为 `postcardswap`。选择 main 分支和仓库根目录。静态资源已在 dist 中，构建命令留空，部署命令用 `npx wrangler deploy`。
+2. 首次部署时，Wrangler 根据 `wrangler.jsonc` 自动创建 KV 命名空间并绑定为 `CARDS`。部署后检查 Worker 的 Bindings 是否有 CARDS。若手动选择已有命名空间，须为本项目单独创建并在配置中固定其 ID。修改绑定前确认原数据仍能读取。
+3. 在 Worker 的 Settings → Variables and Secrets 添加 `POST_KEY`，类型选 Secret，值使用密码管理器生成的长随机字符串，保存并部署。只有站点维护者用它上传和管理卡片，收件人不需要寄件码。未绑定 KV 或未设置密钥时仅提供本地功能。
+4. 打开 Worker 网址下的 `/api/status`，确认 online 为 true。未启用代发时 email 为 false，仍可复制链接或用自己的邮箱分享。内测先不配置代发服务。
+5. 先用不含隐私的测试照片生成链接，换一个浏览器打开，确认卡片正反面正确。依次测试公开授权、取消公开和撤销链接。KV 跨地区同步可能需要 60 秒或更久，撤回后旧副本可能暂时可见。
 
-1. 在 Cloudflare 创建私有 R2 存储桶 postcardswap-private，关闭公共访问。独立测试和正式环境使用不同的桶。
-2. 把这个仓库连接到一个新的 Worker，使用根目录的 wrangler.jsonc。静态网页已经包含在 dist 里，无须前端构建。部署命令为 npx wrangler deploy。
-3. 设置 Worker 密钥 POST_KEY，使用随机的高强度值。不要写进仓库。只有寄件人需要这个内测码。收件人无需输入。未配置 R2 或密钥时，页面保留本地功能。
-4. 网站代发邮件是可选项。配置已验证域名，并为 Worker 添加名为 EMAIL 的 send_email 绑定。设置 MAIL_FROM 为该域名的发件地址，SITE_URL 为正式 HTTPS 根网址。尚未配置时可以用自己的邮箱发送链接。
-5. 用测试照片确认生成链接，换一个无登录浏览器打开，然后检查公开授权、取消公开和链接撤回。仅使用授权的测试邮箱检查实际投递。
+## 免费版容量
+
+- 整个账户共用 1 GB 存储。每日 1,000 次写入、1,000 次删除、1,000 次列举和 100,000 次键读取。用完任一免费配额会导致该类操作失败。存储不会随每日配额重置。
+- 一张新卡通常写入 3 到 4 个键，分别是媒体、背面、可选正面装饰和卡片信息。公开时另用 2 个键。视频比照片占用更多空间。请在控制台检查使用量，接近上限时先清理不再使用的分享链接。线上访问每次加载卡墙都会请求一次 KV 列举，额度耗尽时公开卡墙可能暂时无法加载。
+- KV 限制每个键每秒写入一次。快速反复改变同一张卡的公开状态可能需要等待后再重试。云端媒体单项上限 25 MiB。短视频支持单段字节范围请求，范围读取会在 Worker 中加载完整媒体。请先用照片和小视频实测免费计划的 CPU 与内存限制。
+- 参考 [KV 限额](https://developers.cloudflare.com/kv/platform/limits/)、[KV 同步](https://developers.cloudflare.com/kv/concepts/how-kv-works/) 和 [Wrangler 自动配置](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning)。
 
 ## 隐私与范围
 
@@ -58,4 +63,4 @@ The interface, seven sample notes and email templates are available in Simplifie
 
 ## 测试
 
-在开发环境安装 Playwright 并配置 Chromium 后执行 node tests/sharing.cjs。可通过 CHROME_PATH 指定 Chrome 路径。测试模拟 R2 和邮件服务，不连接真实邮箱。
+运行 node tests/kv.cjs 检查 KV 接口、失败清理、公开权限、撤回和视频分段读取。安装 Playwright 并配置 Chromium 后执行 node tests/sharing.cjs。可通过 CHROME_PATH 指定 Chrome 路径。测试使用模拟的 KV 和邮件服务，不连接真实邮箱。
