@@ -1,5 +1,17 @@
 # PostcardSwap
 
+PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links, an opt-in public collection and optional email delivery. The current beta requires a sender code for uploads. Recipients can open a link without an account.
+
+## Languages / 语言
+
+The interface, seven sample notes and email templates are available in Simplified Chinese and English. The browser sets the initial language. A manual choice on the home or arrival screen is remembered on that device. Personal notes keep their original wording.
+
+首访按浏览器首选语言选择中文或英文。首页和拆信页都可以切换语言。收件人的界面独立于寄件人，邮件通知跟随寄件界面。用户填写的姓名、地点和留言保留原文。
+
+新增语言时，先在 `dist/index.html` 的 `strings` 中补齐同名文案，再扩展语言选择与回退逻辑、`worker.mjs` 的通知模板和 `tests/sharing.cjs` 的跨语言拆信测试。无须复制整套页面。
+
+## 部署说明
+
 内测版。直接打开 dist/index.html 可以制作和保存卡片。线上使用 Cloudflare Workers 托管页面与 API，卡片和媒体存放在私有 R2。项目没有使用 GitHub Pages。
 
 ## 内测环境

@@ -1,5 +1,5 @@
 const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs")
-process.chdir(require('node:path').resolve(__dirname,'..'))
+process.chdir(require("node:path").resolve(__dirname,".."))
 const memory=new Map(),sent=[]
 const env={POST_KEY:'test-owner',MAIL_FROM:'mail@example.test',SITE_URL:'https://ps.test',
 EMAIL:{async send(msg){sent.push(msg);return {messageId:'local'}}},
@@ -9,8 +9,8 @@ CARDS:{async put(k,d){memory.set(k,await new Response(d).arrayBuffer())},async g
 const worker=(await import('../worker.mjs')).default
 const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined})
 const pages=[],errors=[]
-async function browser(url,w){
-let p=await b.newPage({viewport:{width:w,height:w>500?920:844},reducedMotion:'reduce'});pages.push(p)
+async function browser(url,w,language='en-US'){
+let p=await b.newPage({locale:language,viewport:{width:w,height:w>500?920:844},reducedMotion:'reduce'});pages.push(p)
 p.setDefaultTimeout(6000);p.on('pageerror',e=>errors.push(e.message))
 await p.route('https://ps.test/**',async route=>{
 let r=route.request(),headers=await r.allHeaders(),body=r.postDataBuffer()
@@ -26,18 +26,26 @@ let unauthorized=await worker.fetch(new Request(origin+'api/cards',{method:'POST
 assert.equal(unauthorized.status,403)
 let p=await browser(origin,1400);await p.waitForFunction(()=>service.online)
 const click=async s=>p.locator(s).first().click()
-await click('#write');await click('.choices button');await p.fill('#to','收件人小桃');await p.fill('#note','一起看海 <3 !');await p.fill('#from','小李');await click('#finish');await click('[data-method="1"]')
+assert.equal(await p.evaluate(()=>locale),'en')
+await p.click('header .langSwitch');await p.reload();await p.waitForFunction(()=>service.online)
+assert.equal(await p.evaluate(()=>locale),'zh')
+await p.click('header .langSwitch')
+assert.equal(await p.evaluate(()=>locale),'en')
+await click('#write');await click('.choices button');await p.fill('#to','收件人小桃');await p.fill('#note','一起看海 <3 ! 换一张');await p.fill('#from','小李');await click('#finish');await click('[data-method="1"]')
 await click('#gen');await p.fill('#key','test-owner');await click('#gen')
 await p.waitForSelector('#url');let link=await p.inputValue('#url')
 assert(link.startsWith(origin+'#card/'));assert.equal(memory.size,2)
-let guest=await browser(link,390);await guest.waitForSelector('#openCard')
-
+let guest=await browser(link,390,'zh-CN');await guest.waitForSelector('#openCard')
+assert.equal(await guest.innerText('#openCard'),'拆开看看')
+await guest.click('#pop .langSwitch')
+assert.equal(await guest.innerText('#openCard'),'Open postcard')
+assert((await guest.innerText('.letterOpen')).includes('收件人小桃'))
 await guest.click('#openCard');await guest.waitForFunction(()=>document.querySelector('#current img').naturalWidth>0)
-await guest.click('#current .sheet');assert((await guest.locator('#current .note').innerText()).includes('<3'));assert.equal(await guest.evaluate(()=>other.length),0)
+await guest.click('#current .sheet');assert((await guest.locator('#current .note').innerText()).includes('<3 ! 换一张'));assert.equal(await guest.evaluate(()=>other.length),0)
 console.log('Link opened in separate browser; unlisted by default')
 await click('[data-method="2"]');await p.fill('#email','demo@example.org')
 p.once('dialog',d=>d.dismiss());await click('#deliver');assert.equal(sent.length,0)
-p.once('dialog',d=>d.accept());await click('#deliver');await p.waitForFunction(()=>document.querySelector('.sendpanel').textContent.includes('已接受'));assert.equal(sent.length,1);assert(sent[0].text.includes(link))
+p.once('dialog',d=>d.accept());await click('#deliver');await p.waitForFunction(()=>document.querySelector('.sendpanel').textContent.includes('has accepted'));assert.equal(sent.length,1);assert(sent[0].text.includes(link));assert(sent[0].subject.includes('postcard'))
 console.log('Mail confirmed once to mock transport')
 await click('#public');assert.equal(memory.size,2);await click('#apply');await p.waitForFunction(()=>mine[0]?.gallery)
 let stranger=await browser(origin,390);await stranger.waitForFunction(()=>other.length===1)

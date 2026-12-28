@@ -82,7 +82,8 @@ async function route(req,env){
       const site=new URL(env.SITE_URL)
       if(site.protocol!=='https:'||site.origin!==u.origin)return fail('发信域名配置不一致',503)
       const url=site.origin+'/#card/'+key
-      const receipt=await env.EMAIL.send({from:env.MAIL_FROM,to:data.address,subject:'有一张明信片在等你 · PostcardSwap',text:'有人把眼前的一刻寄给了你。\n\n点击拆信：'+url+'\n\n无须注册。链接可被转发，请妥善保管。'})
+      const english=data.locale==='en'
+      const receipt=await env.EMAIL.send({from:env.MAIL_FROM,to:data.address,subject:english?'A postcard is waiting for you · PostcardSwap':'有一张明信片在等你 · PostcardSwap',text:english?'Someone sent you a postcard.\n\nOpen it here: '+url+'\n\nNo account needed. Anyone with the link can read this card, so keep it safe.':'有人把眼前的一刻寄给了你。\n\n点击拆信：'+url+'\n\n无须注册。链接可被转发，请妥善保管。'})
       return receipt?.messageId?response({accepted:true}):fail('未能确认投递，请先核对收件箱',502)
     }
   }
