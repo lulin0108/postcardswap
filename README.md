@@ -2,6 +2,20 @@
 
 PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links, an opt-in public collection and optional email delivery. The current beta requires a sender code for uploads. Recipients can open a link without an account.
 
+## Travel journal / 旅行手帐
+
+在任意一面选「胶带」「贴纸」或「自制邮票」，点一下贴上，拖动摆放。拖动虚线框右下角的圆点调整大小与角度，也可用滑杆微调。每面最多 32 件。点击「画笔」继续画画，橡皮只擦除笔迹。切回装饰工具即可再次选中贴纸。
+
+Choose either face, then Tape, Stickers or My stamps. Tap to add, drag to move and use the corner handle or sliders to resize and rotate. Each side fits 32 items. The eraser only affects ink. Return to a decoration tab to move items again.
+
+「自制邮票」可用正面的静态图片或另一张照片。取景、调色并添加小字后，贴到卡片上。勾选后最多可在当前浏览器收藏 8 枚。单独用来制邮票的照片只保留裁切后的邮票。邮票册及编辑记录不会随卡片发送。清理网站数据会清除本机收藏。
+
+Use the front photo or a separate image to create a stamp. The optional stamp book holds up to eight cropped stamps in the current browser. Sharing flattens visible decorations onto the card. A separate stamp source photo, edit history and stamp book are excluded.
+
+点声音按钮在静音、纸张声和窗边雨声之间切换。刷新后恢复静音。Sound cycles through muted, paper effects and rain. The browser generates effects locally. These sounds are separate from video audio and are omitted from exported cards.
+
+Run `node tests/journal.cjs` with Playwright and Chromium to check mouse and touch editing, the stamp book, audio controls, export and reopening a copy. Set CHROME_PATH to use an installed Chrome.
+
 ## Drawing and lettering / 手绘与字迹
 
 Choose a photo or start with a blank card. Both sides support pen, highlighter, eraser and independent undo/redo. You can type on the back, change the lettering and add ink. For more room on a phone, enlarge the board and rotate the phone. Four font families use local system fallbacks. Exported cards retain the lettering as rendered on the sender’s device.
