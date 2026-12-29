@@ -1,8 +1,15 @@
 # PostcardSwap
 
-PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links and an opt-in gallery. Open a received link and choose Reply. Only the sender's signature is copied to the new recipient field. Generate a fresh link and share it through chat or your own mail app. There are no accounts or automatic inboxes.
+PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links and an opt-in gallery. Open a received link and choose Reply. Only the sender's signature is copied to the new recipient field. Select **Deliver to their mailbox** to return a card to the original sender, or make a separate link to share yourself. Open **Mailbox** in the same browser and profile you used for sending. No account or e-mail address is required.
 
-打开朋友发来的链接，拆信后点「回寄一张」。收件人栏会填入对方的署名，可以自行修改。写好后点「生成链接」，把回信链接发回原来的聊天窗口，或用自己的邮箱发送。回信和来信是两张独立的卡片，默认都不进公共卡墙。
+## 寄信和收信
+
+1. 选择 16 枚角落邮票中的一枚，也可以选「无」或从手帐工具里制作邮票。创建链接时会按寄件设备的当地日期盖戳。普通链接需自己转发，生成链接不会自动给朋友发邮件。
+2. 打开朋友发来的链接，点红色信箱或「拆开看看」，再点「回寄一张」。选「投回对方信箱」才会投递。只生成链接、另存、申请公开都不会自动回寄。
+3. 用生成原卡链接的浏览器打开「信箱」，点击回信拆开。收信时按原卡管理凭据查询，只在打开时加载内容。不用注册账户。换设备、清除网站数据、退出无痕浏览会失去收信权限。每张原卡最多接收 50 封回信，仍受全站上传额度约束。
+4. 拿到原卡链接的人都可以回寄，名称由写信人自填。撤销链接会移除相关信箱记录。单独撤下公开展示不影响私人回信。收发双方的作品默认都不进公开卡墙。系统的「减少动态效果」偏好可关闭收发动画。
+
+Run `node tests/mailbox.cjs`, `node tests/postal.cjs` and `node tests/review-ui.cjs` for delivery permissions, browser flows, postmarks, public review and cancellation. All use local fixtures. The browser tests need Playwright and Chromium.
 
 ## Travel journal / 旅行手帐
 
@@ -42,12 +49,13 @@ The interface, seven sample notes and email templates are available in Simplifie
 
 1. 保持原项目 `postcardswap`、分支 main、仓库根目录和部署命令 `npx wrangler deploy`。构建命令留空。保留原有 CARDS 命名空间。Wrangler 配置会绑定 AI、CARD_LIMIT 和基于 SQLite 的 SAFETY Durable Object。无需 R2、外部 AI 密钥或付费计划。
 2. 在 Cloudflare 的 Turnstile 下创建 Managed 小组件并添加主机 `postcardswap.lexie96.workers.dev`。域名更换时同步更改小组件许可的主机。
-3. 在项目的 Settings → Variables and Secrets 里添加三个 Secret，一起部署。TURNSTILE_SITE_KEY 填 Site Key，TURNSTILE_SECRET_KEY 填 Secret Key，ADMIN_TOKEN 填密码管理器生成且独立保存的至少 32 位随机英数字符串。第一项是客户端可见的站点标识。另两项保密，切勿提交到仓库、写入链接或贴入聊天。更换管理员密钥会使旧密钥失效。
+3. TURNSTILE_SITE_KEY 是公开站点标识，使用 wrangler.jsonc 中的 vars。生产 Worker 的 Settings → Runtime variables and secrets → Production 中将 TURNSTILE_SECRET_KEY 和 ADMIN_TOKEN 设为 Secret。ADMIN_TOKEN 用密码管理器生成并独立保存至少 32 位随机英数字符串。不要把这两个密钥放到构建变量、代码、链接或聊天中。
 4. 访问 `/api/status`，预期 online、ai、admin 为 true，verification 为 enabled。ai 表示已绑定模型服务，不能证明具体一次推理成功。两项 Turnstile 配置都为空时保留原有寄件入口和额度限制。只配置一项或已配置但验证失败时阻止上传。验证成功必须同时匹配提交时的 hostname 与 upload 动作。
 5. 用无隐私的测试卡验证拆信、回寄和举报。在 `/admin` 输入 ADMIN_TOKEN，查看队列，测试恢复、撤下和退出。不要在真实用户的卡片上做测试。KV 跨地区同步需要时间。已被下载的副本不能远程收回。
 
 ## 公开审核与举报
 
+- 生成收信链接后即可分享。确认提交公开申请后，服务端记录申请并通过 Worker 的 waitUntil 在后台审核，页面自动查询结果。关闭后可在「我写的」里重新查看。超过 45 秒仍无结果会进入人工复核队列。
 - 只有收到了新版的明确公开授权才开始审核。每张卡分别保存同意状态、审核结果与独立的公开标识。撤回公开立即使该标识失效。旧版未审核过的卡片不自动迁入新卡墙，原来的私人链接仍可打开。
 - 用 Workers AI 的 `@cf/cloudflare/clef-flash` 处理服务器保存的静态图、正面装饰、背面手写图、留言、署名、地点及日期。不会主动传递收件人栏、邮箱、管理凭据或私人链接。画面中的手写姓名和遮盖内容仍可能出现在原图中。
 - 模型分别检查暴力血腥、色情、骚扰、诈骗广告、敏感个人资料及不确定性。各项低于 0.10 时自动公开，最高项为暴力、色情、骚扰或诈骗且达到 0.90 时拒绝公开。其余需要复核。这是内测初始阈值，尚未用真实样本校准。误判可编辑副本重新申请。AI 无权删除私人卡片。

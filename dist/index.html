@@ -360,12 +360,106 @@ html:lang(en) .studio .form input{font-size:15px}
 #approve .action{white-space:normal}
 @media(max-width:490px){.under:has(#report:not([hidden])) #infoLabel span{display:none}.under #infoLabel{min-width:28px;min-height:36px;justify-content:center}}
 @media(max-width:355px){#report svg{display:none}.under:has(#report:not([hidden])) #prev span{display:none}}
+.ps-mailart{width:min(100%,260px);aspect-ratio:26/21;position:relative;pointer-events:none;display:block;margin:0 auto 10px;isolation:isolate}
+.ps-mailart>svg{display:block;width:100%;height:100%;overflow:visible;margin:0}
+.ps-mailart .psm26-scene,.ps-mailart .psm26-lip{transform-origin:130px 191px}
+.ps-mailart .psm26-window{clip-path:url(#psm26-slot)}
+.ps-mailart .psm26-flying{transform-origin:130px 55px;animation:psm26-peek 3.45s ease-in-out infinite}
+.ps-mailart .psm26-sparks{animation:psm26-twinkle 3.45s ease-in-out infinite}
+.ps-mailart .psm26-sprig{transform-origin:130px 190px;animation:psm26-wind 5s ease-in-out infinite}
+:is(.is-opening .ps-mailart,.ps-mailart.is-opening) .psm26-window{animation:psm26-unclip .85s linear both}
+:is(.is-opening .ps-mailart,.ps-mailart.is-opening) .psm26-flying{animation:psm26-flight .85s ease-out both}
+:is(.is-opening .ps-mailart,.ps-mailart.is-opening) :is(.psm26-scene,.psm26-lip){animation:psm26-retreat .85s ease-in both}
+@keyframes psm26-peek{0%,36%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(1deg)}63%{transform:translateY(0)}72%{transform:translateY(-1px)}}
+@keyframes psm26-twinkle{0%,30%,100%{opacity:.55}50%,74%{opacity:1}}
+@keyframes psm26-wind{0%,100%{transform:skew(0)}50%{transform:skew(2deg)}}
+@keyframes psm26-unclip{0%,28%{clip-path:url(#psm26-slot)}32%,100%{clip-path:none}}
+@keyframes psm26-flight{0%{transform:translateY(0)}9%{transform:translateY(3px) rotate(-2deg)}31%{transform:translateY(-22px) rotate(5deg) scale(.92)}47%{transform:translateY(-12px) rotate(14deg) scale(1.13)}81%{transform:translateY(47px) rotate(7deg) scale(2.16)}100%{transform:translateY(49px) rotate(6deg) scale(2.36)}}
+@keyframes psm26-retreat{0%,29%{opacity:1;transform:scale(1)}68%,100%{opacity:0;transform:translateY(10px) scale(.88)}}
+@media(prefers-reduced-motion:reduce){.ps-mailart *{animation:none!important;transition:none!important}}
+/* The stamp album and the incoming tray */
+#mailbox{padding:10px 0}
+#mailbox svg{color:#a63f2c}
+#mailbox:hover svg{transform:rotate(-7deg)}
+@media(max-width:970px){#mailbox span{display:none}.top{gap:clamp(12px,2vw,20px)}}
+@media(max-width:780px){#album span,#album b{display:none}.top{gap:13px}}
+@media(max-width:490px){header{gap:5px;padding-inline:3.8vw}.top{gap:10px}.logo{font-size:clamp(15px,5vw,23px)}.logo svg{width:7vw}}
+@media(max-width:370px){.top{gap:7px}.top .action{letter-spacing:0}.logo svg{display:none}#write{font-size:13px}}
+.studio .stampGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 8px;margin:11px 2px 5px;align-items:center}
+.studio .stampGrid button{width:100%;max-width:56px;justify-self:center;transition:transform .2s}
+.studio .stampGrid .stamp svg{display:block;width:100%}
+.studio .stampGrid .noneStamp{grid-column:span 2;aspect-ratio:auto;width:100%;max-width:none;min-height:40px;align-self:stretch;border-radius:3px}
+@media(hover:hover){.studio .stampGrid button:not(.sel):hover{transform:translateY(-4px) rotate(3deg)}}
+.ps-imprint{position:absolute;top:9%;right:4.2%;width:35%;height:auto;z-index:5;pointer-events:none;rotate:-10deg;overflow:visible;filter:drop-shadow(0 0 .8px #fffbee98)}
+.letterOpen.ps-incoming{padding:12px 6px 25px;overflow:hidden;position:relative;background:linear-gradient(165deg,#ffe9c433,transparent)}
+.ps-incoming .ps-open-art{width:min(100%,260px);display:block;border-radius:44%}
+.ps-incoming h3{margin:0 auto 5px;overflow-wrap:anywhere}
+.ps-incoming p{overflow-wrap:anywhere;line-height:1.6;margin:0 auto 21px;font-size:15px}
+.ps-incoming.is-opening :is(h3,p,#openCard){transition:opacity .3s;opacity:0}
+.ps-incoming .ps-mailart{z-index:1}
+@media(max-height:660px){.ps-incoming .ps-open-art{width:min(190px,37vh)}.letterOpen.ps-incoming{padding:5px 4px 13px}.ps-incoming p{margin-bottom:10px}}
+.ps-tray{padding:14px 0 7px;border-block:1px solid var(--line)}
+.ps-tray .ps-mailart{width:min(210px,53vw)}
+.ps-empty :is(.psm26-flying,.psm26-sparks){display:none}
+.ps-tray h3{margin:4px 0 8px;font:600 23px/1.4 Georgia,KaiTi,serif}
+.ps-tray .ps-empty{text-align:center;padding:6px 8px 18px}
+.ps-tray .ps-empty p,.ps-instructions,.ps-warn{font-size:14px;color:#52635e;line-height:1.7}
+.ps-instructions{margin:14px 0 0}.ps-warn{color:var(--red)}
+.ps-tray .ps-reply{display:grid;width:100%;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 5px;text-align:left}
+.ps-reply+.ps-reply{border-top:1px dashed var(--line)}
+.ps-reply:hover{background:#f4eedc}.ps-reply small{display:block;margin-top:5px;opacity:.76}
+.ps-reply strong{overflow-wrap:anywhere}.ps-reply em{font-size:13px;color:var(--red);font-style:normal}
+.ps-reply svg{display:block;width:100%}
+.ps-actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.ps-return{padding:14px;display:grid;gap:8px;border:1px dashed #ad674a7d;border-radius:5px;background:#f8eeda}
+.ps-return .action{background:#983b2b;color:ivory}.ps-return strong{font-family:Georgia,KaiTi,serif;font-size:19px}
+.ps-quiet{font-size:13px;line-height:1.5;color:#52635e}
+.ps-return small{margin:0}
+.ps-return .action:disabled{opacity:.72}
+.ps-mail-progress{font-size:14px;color:#466054}
+/* The press touches the stamp at 23%. Envelope folds travel with the paper. */
+.ps-scene{position:fixed;z-index:60;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#fff8e7,#f3ebdc);pointer-events:none;overflow:hidden;animation:ps-veil 2.52s both}
+.ps-stage{position:relative;width:min(408px,76vw,66dvh);aspect-ratio:1.31;perspective:1200px;filter:drop-shadow(0 14px 17px #5e30192b)}
+.ps-air{position:absolute;inset:0;animation:ps-fly 2.52s both;transform-origin:40% 76%}
+.ps-paper{position:absolute;inset:0;background:var(--paper);padding:2.4%;transform-origin:82% 24%;animation:ps-paper 2.52s both;box-shadow:1px 4px 8px #40261833}
+.ps-shot{position:relative;width:100%;aspect-ratio:1.5;overflow:hidden}
+.ps-shot>img,.ps-shot>video{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.ps-shot .postage{width:12.5%;top:4%;right:3%;rotate:7deg}
+.ps-shot .ps-imprint{animation:ps-ink 2.52s steps(1) both}
+.ps-handle{position:absolute;top:-34%;right:-2%;width:29%;z-index:9;transform-origin:50% 95%;animation:ps-hit 2.52s both;filter:drop-shadow(4px 7px 4px #30190f42)}
+.ps-envelope,.ps-sleeve,.ps-flap{position:absolute;left:-5%;width:110%;height:93%;bottom:-8%}
+.ps-envelope,.ps-sleeve{animation:ps-slip 2.52s both}
+.ps-envelope{background:linear-gradient(#ba895f,#f0cf9b);border-radius:5px}
+.ps-envelope:before{content:'';position:absolute;inset:-61% 0 99%;background:repeating-linear-gradient(45deg,#cca16f,#cca16f 4px,#d2aa7d 4px,#d2aa7d 8px);clip-path:polygon(0 100%,50% 0,100% 100%);animation:ps-fold-up 2.52s both;transform-origin:bottom}
+.ps-sleeve{z-index:4;background:linear-gradient(32deg,#e4c391 48%,#f4dfba 49%);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.ps-sleeve:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff4db,#ffebc4);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+.ps-sleeve:after{content:'';position:absolute;inset:96% 0 0;background:repeating-linear-gradient(115deg,#ad4436 0 4%,ivory 4% 8%,#2d576d 8% 12%,ivory 12% 16%)}
+.ps-flap{z-index:5;transform-origin:top;animation:ps-fold-down 2.52s both;filter:drop-shadow(0 3px 1.5px #471a123b)}
+.ps-flap:before{content:'';position:absolute;inset:0;background:linear-gradient(#ffefd1,#f7dbab);clip-path:polygon(0 0,100% 0,50% 63%)}
+.ps-flap svg{position:absolute;top:49%;left:42%;width:16%;rotate:8deg}
+.ps-scene strong{position:absolute;bottom:9%;font:600 clamp(16px,4vw,22px) Georgia,KaiTi,serif;color:#793121;letter-spacing:.055em;max-width:90vw;text-align:center}
+@keyframes ps-veil{0%,100%{opacity:0}9%,87%{opacity:1}}
+@keyframes ps-hit{0%,7%{opacity:0;transform:translate(22%,-110%) rotate(21deg) scale(1.4)}17%{opacity:1;transform:translate(4%,-33%) rotate(5deg)}23%,26%{transform:translateY(0) rotate(-5deg)}29%{transform:translateY(-13%) rotate(-7deg)}33%{opacity:1}42%,100%{opacity:0;transform:translate(-14%,-130%) rotate(-19deg)}}
+@keyframes ps-ink{0%{opacity:0}23%,100%{opacity:1}}
+@keyframes ps-paper{0%{transform:rotate(-9deg) scale(.75)}14%,22%,32%{transform:rotate(-3deg)}24%{transform:rotate(-3deg) scale(.974)}46%{transform:translate(-2%,-31%) rotate(1deg) scale(.87)}64%,100%{transform:translate(-3%,19%) scale(.83)}}
+@keyframes ps-slip{0%,33%{transform:translateY(150%);opacity:0}47%{opacity:1}57%,100%{transform:none;opacity:1}}
+@keyframes ps-fold-up{0%,63%{transform:rotateX(0)}70%,100%{transform:rotateX(90deg)}}
+@keyframes ps-fold-down{0%,69%{transform:rotateX(-90deg);opacity:0}70%{opacity:1}78%,100%{transform:rotateX(0)}}
+@keyframes ps-fly{0%,77%{transform:none}82%{transform:translate(-8%,6%) rotate(5deg) scale(.94)}91%{transform:translate(45%,-22%) rotate(-16deg) scale(.61)}100%{transform:translate(169%,-119%) rotate(-32deg) scale(.14)}}
+@media(prefers-reduced-motion:reduce){.ps-scene{display:none}.ps-mailart *{animation:none!important}}
+
+.sendpic{position:relative}
+@media(min-width:781px){
+ .ps-scene{position:absolute;inset:-8px -8px auto;aspect-ratio:1.06;border-radius:7px}
+ .ps-stage{width:72%}.ps-scene strong{font-size:16px;bottom:7%}
+}
+@media(max-width:780px){.ps-scene{pointer-events:auto;cursor:pointer}.ps-scene strong{bottom:12%}.ps-scene small{position:absolute;bottom:5%;font-size:13px}}
 </style></head>
 <body>
 <div class="home">
 <header>
 <button class="logo" data-act="info" aria-label="关于 PostcardSwap"><svg viewBox="0 0 58 39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h39l-3 27H13z" fill="#fffbed"/><path d="M16 7l17 15L55 7M14 33l15-15m23 15L39 18M3 12h8M1 19h9M4 26h5"/><path fill="#cb4c37" stroke="#cb4c37" d="M34 25c-12-6-6-13 0-8 6-5 10 3 0 8Z"/></svg>PostcardSwap</button>
-<div class="top"><button type="button" class="langSwitch" aria-label="切换到英文"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button><button class="action" id="album" data-act="album" aria-label="明信片册"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 5q5-2 9 1v15q-4-3-9-1zM21 5q-5-2-9 1v15q4-3 9-1z"/></svg><span>明信片册</span><b hidden></b></button><button class="action dark" id="write" data-act="make"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M14 5l5 5M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19zM13 21h8"/></svg> <span>写明信片</span></button></div>
+<div class="top"><button type="button" class="langSwitch" aria-label="切换到英文"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button><button type="button" class="action" id="mailbox" aria-label="信箱"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><rect x="2" y="5" rx="2" width="20" height="15"/><path d="m3 7 9 7 9-7M3 18l6-6m6 0 6 6"/></svg><span>信箱</span></button><button class="action" id="album" data-act="album" aria-label="明信片册"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 5q5-2 9 1v15q-4-3-9-1zM21 5q-5-2-9 1v15q4-3 9-1z"/></svg><span>明信片册</span><b hidden></b></button><button class="action dark" id="write" data-act="make"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M14 5l5 5M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19zM13 21h8"/></svg> <span>写明信片</span></button></div>
 </header>
 <main>
 <div class="stage"><div class="tilt" id="current"></div></div>
@@ -432,7 +526,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "help": "点照片翻面，左右轻扫换卡。点小花，留一朵在卡片上。键盘也可以用左右方向键和空格。",
   "privacy": "关于寄送与隐私",
   "aboutText": "无需登录，拆信后点「回寄一张」就能写回信。生成链接会上传卡片。只有你另行同意公开且通过审核，才会加入卡墙。收藏、送花和管理权限保存在当前浏览器，清除网站数据会丢失。",
-  "aboutSend": "只分享你有权使用的内容。任何拿到链接的人都可以查看、保存、转发和举报。收到举报后，管理员可查看相关卡片并处理。",
+  "aboutSend": "只分享你有权使用的内容。任何拿到链接的人都可以查看、保存、转发、回寄和举报。回信需主动投递，寄件人用原浏览器打开信箱收取。收到举报后，管理员可查看相关卡片并处理。",
   "sourceTitle": "关于样卡配图",
   "likes": "我的收藏",
   "own": "我写的",
@@ -513,7 +607,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "copied": "链接已复制",
   "copyManual": "已选中链接，请手动复制。",
   "inbox": "有一张明信片在等你",
-  "revokeConfirm": "确认让链接失效？公开展示也会一并撤下，已保存的副本不受影响。",
+  "revokeConfirm": "撤销后，链接和公开展示都会失效，信箱里与这张卡相关的回信也会移除。已保存的副本不受影响。",
   "revoked": "已撤回",
   "emailTo": "收件人邮箱",
   "mailUpload": "先上传明信片，再选择如何发送。邮件里会附上收信链接。",
@@ -695,12 +789,12 @@ html:lang(en) .studio .form input{font-size:15px}
   "replyHint": "写好后，把新链接发给对方，回信才会送到。",
   "replyCopy": "复制回信链接",
   "ownerOnly": "请用生成链接时的浏览器管理这张卡。",
-  "localManage": "要撤回链接，请回到这个浏览器的「我写的」。清除网站数据会丢失管理权限。",
+  "localManage": "在这个浏览器的「信箱」收回信，去「我写的」管理链接。请保留网站数据。",
   "lostAccess": "无法保存管理权限。离开此页面后，你可能无法撤回这张卡。",
   "slowDown": "这会儿生成的链接有点多，请等一分钟再试。你也可以先下载明信片。",
   "aiConsent": "我同意 Cloudflare AI 审核图片原件（含遮盖部分）、手绘和文字，不含收件人栏。AI 可能误判，管理员可复核存疑的卡片。",
   "manualConsent": "视频或 AI 暂不可用时，卡片会转交管理员审核。",
-  "reviewPending": "正在审核，尚未公开。你仍可把链接发给朋友。",
+  "reviewPending": "这张卡还需复核，暂未公开。你仍可把链接发给朋友。",
   "reviewRejected": "这张卡未通过公开审核，原分享链接仍有效。可以编辑副本再申请。",
   "reviewCancel": "撤回公开申请",
   "reviewCancelled": "已撤回公开申请",
@@ -779,7 +873,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "help": "Tap a photo to flip it. Swipe to browse, or tap the flower to leave one on the card. You can also use the arrow keys and space bar.",
   "privacy": "Sharing and privacy",
   "aboutText": "Open a card and tap Reply. No sign-in needed. Creating a link uploads your card. Only cards you submit for review and that pass review join the public collection. Clearing site data removes favorites, flowers and access to your card controls.",
-  "aboutSend": "Only share content you have permission to use. Anyone with the link can view, save, forward or report the card. A moderator can view reported cards.",
+  "aboutSend": "Only share content you have permission to use. Anyone with the link can view, save, forward, reply to or report the card. Choose to deliver replies to the sender’s mailbox. They can check it in their original browser. A moderator can view reported cards.",
   "sourceTitle": "About the sample images",
   "likes": "Saved",
   "own": "My cards",
@@ -860,7 +954,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "copied": "Link copied",
   "copyManual": "The link is selected. Copy it manually.",
   "inbox": "You’ve got a postcard",
-  "revokeConfirm": "Revoke this link and remove the public card? Saved copies will remain.",
+  "revokeConfirm": "Revoke this link? This also removes the public card and related mailbox entries. Saved copies will remain.",
   "revoked": "Link revoked",
   "emailTo": "Recipient’s email",
   "mailUpload": "Upload your card first, then choose how to send it. The email will include a link.",
@@ -1042,12 +1136,12 @@ html:lang(en) .studio .form input{font-size:15px}
   "replyHint": "Send the new link to your friend to deliver your reply.",
   "replyCopy": "Copy reply link",
   "ownerOnly": "Use the browser where you created this link to manage the card.",
-  "localManage": "To revoke this link, open your own cards in this browser. Clearing site data removes your access to these controls.",
+  "localManage": "Check Mailbox for replies in this browser. Keep your site data to manage your links and receive mail.",
   "lostAccess": "This browser couldn’t save your access. You may lose the option to revoke this link when you leave.",
   "slowDown": "Too many links at once. Try again in a minute or download your card now.",
   "aiConsent": "I agree to Cloudflare AI reviewing uploaded images (even covered areas), drawings and text. The recipient field is excluded. AI can make mistakes. A moderator may review uncertain cases.",
   "manualConsent": "A moderator reviews videos and submissions when AI is unavailable.",
-  "reviewPending": "Awaiting review. Your card is still unlisted and you can share its link.",
+  "reviewPending": "Awaiting manual review. Your card is unlisted and you can share its link.",
   "reviewRejected": "Public display was declined. Your original link still works. You can edit a copy and try again.",
   "reviewCancel": "Withdraw submission",
   "reviewCancelled": "Submission withdrawn",
@@ -1083,6 +1177,8 @@ function setLabels(){
  showSound()
  document.documentElement.lang=locale==='zh'?'zh-CN':'en'
  document.title=t('title')
+ $('#mailbox span').textContent=words('信箱','Mailbox')
+ $('#mailbox').setAttribute('aria-label',words('我的信箱','My mailbox'))
  for(const [id,key] of Object.entries({album:'album',write:'write',next:'next',prev:'prev',infoLabel:'credits'})){
   const button=$('#'+id)
   $('span',button).textContent=t(key)
@@ -1129,14 +1225,17 @@ function sampleMessages(){return [
 }
 const samples=sampleMessages().map(([place,cn,date,from,note,stamp],i)=>({id:'demo'+i,place,cn,date,from,note,stamp,...examples[i],demo:true}))
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
+const postalStamps=[{"zh":"跨年烟花","en":"New Year fireworks","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#263f68\" stroke=\"#173349\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#fff8e4\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">2027</text><g transform=\"translate(34 43) rotate(0.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11 0 -17\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-20\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(22.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9.5 0 -14\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-17\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(45.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11.5 0 -18\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-21\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(67.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9 0 -13\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-16\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(90.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11.5 0 -18\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-21\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(112.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9.5 0 -14\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-17\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(135.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11 0 -17\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-20\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(157.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9.5 0 -14\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-17\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(180.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11.5 0 -18\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-21\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(202.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9 0 -13\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-16\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(225.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11.5 0 -18\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-21\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(247.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9.5 0 -14\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-17\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(270.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11 0 -17\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-20\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(292.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9.5 0 -14\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-17\" r=\"0.9\"/></g><g transform=\"translate(34 43) rotate(315.0)\"><path fill=\"none\" d=\"M0 -5 Q.4 -11.5 0 -18\" stroke=\"#ffbd47\" stroke-width=\"2.3\"/><circle fill=\"#ffbd47\" cx=\"0.2\" cy=\"-21\" r=\"1.2\"/></g><g transform=\"translate(34 43) rotate(337.5)\"><path fill=\"none\" d=\"M0 -5 Q.4 -9 0 -13\" stroke=\"#ffedbc\" stroke-width=\"1.8\"/><circle fill=\"#ffedbc\" cx=\"0.2\" cy=\"-16\" r=\"0.9\"/></g><g transform=\"translate(59 55) rotate(0.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -6.5 0 -9\" stroke=\"#ff8a6c\" stroke-width=\"2.3\"/><circle fill=\"#ff8a6c\" cx=\"0.2\" cy=\"-12\" r=\"1.2\"/></g><g transform=\"translate(59 55) rotate(36.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -5 0 -6\" stroke=\"#ffcca5\" stroke-width=\"1.8\"/><circle fill=\"#ffcca5\" cx=\"0.2\" cy=\"-9\" r=\"0.9\"/></g><g transform=\"translate(59 55) rotate(72.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -7 0 -10\" stroke=\"#ff8a6c\" stroke-width=\"2.3\"/><circle fill=\"#ff8a6c\" cx=\"0.2\" cy=\"-13\" r=\"1.2\"/></g><g transform=\"translate(59 55) rotate(108.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -4.5 0 -5\" stroke=\"#ffcca5\" stroke-width=\"1.8\"/><circle fill=\"#ffcca5\" cx=\"0.2\" cy=\"-8\" r=\"0.9\"/></g><g transform=\"translate(59 55) rotate(144.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -7 0 -10\" stroke=\"#ff8a6c\" stroke-width=\"2.3\"/><circle fill=\"#ff8a6c\" cx=\"0.2\" cy=\"-13\" r=\"1.2\"/></g><g transform=\"translate(59 55) rotate(180.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -5 0 -6\" stroke=\"#ffcca5\" stroke-width=\"1.8\"/><circle fill=\"#ffcca5\" cx=\"0.2\" cy=\"-9\" r=\"0.9\"/></g><g transform=\"translate(59 55) rotate(216.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -6.5 0 -9\" stroke=\"#ff8a6c\" stroke-width=\"2.3\"/><circle fill=\"#ff8a6c\" cx=\"0.2\" cy=\"-12\" r=\"1.2\"/></g><g transform=\"translate(59 55) rotate(252.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -5 0 -6\" stroke=\"#ffcca5\" stroke-width=\"1.8\"/><circle fill=\"#ffcca5\" cx=\"0.2\" cy=\"-9\" r=\"0.9\"/></g><g transform=\"translate(59 55) rotate(288.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -7 0 -10\" stroke=\"#ff8a6c\" stroke-width=\"2.3\"/><circle fill=\"#ff8a6c\" cx=\"0.2\" cy=\"-13\" r=\"1.2\"/></g><g transform=\"translate(59 55) rotate(324.0)\"><path fill=\"none\" d=\"M0 -4 Q.4 -4.5 0 -5\" stroke=\"#ffcca5\" stroke-width=\"1.8\"/><circle fill=\"#ffcca5\" cx=\"0.2\" cy=\"-8\" r=\"0.9\"/></g><g transform=\"translate(34 43) scale(1)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(59 55) scale(0.8)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(61 28) scale(1)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(12 58) scale(0.6)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(13 26) scale(0.8)\"><path fill=\"#ffbf43\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(43 68) scale(0.5599999999999999)\"><path fill=\"#ffbf43\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><path fill=\"none\" d=\"M31 68Q25 57 31 49M62 76Q64 69 60 61\" stroke=\"#ffae65\" stroke-width=\"1.2\"/><circle fill=\"#ff9178\" cx=\"51\" cy=\"22\" r=\"1\"/><circle fill=\"#ff9178\" cx=\"67\" cy=\"40\" r=\"1\"/><circle fill=\"#ff9178\" cx=\"21\" cy=\"63\" r=\"1.7\"/><circle fill=\"#ff9178\" cx=\"15\" cy=\"37\" r=\"1\"/><circle fill=\"#ff9178\" cx=\"55\" cy=\"33\" r=\"1\"/><path fill=\"#e6694a\" d=\"M7 76 14 68 22 76V83H7ZM44 78 50 72 58 78V83H44Z\"/><path fill=\"#101f35\" d=\"M7 83V79H21V73L29 67 37 73V83H40V76H46V72H49V79H53V73H58V69L62 64 67 70V75L73 74V83Z\"/><path fill=\"none\" d=\"M13 76v2m14-3v2m5-2v2m10 2v1m20-7v2m-5 3v2m12-1v1\" stroke=\"#ffda89\" stroke-width=\"2\"/><text fill=\"#fff8e4\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">BON AN · 50</text></g></svg>"},{"zh":"雪夜小屋","en":"Snowy cottage","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#d9eef1\" stroke=\"#215064\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#215064\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">HIVER</text><rect fill=\"#89bed2\" x=\"7\" y=\"22\" width=\"66\" height=\"61\" rx=\"0\"/><path fill=\"#5686a3\" d=\"M7 47L21 34 32 45 50 30 73 53V80H7Z\"/><path fill=\"#deeff8\" d=\"M38 40 50 30 60 40 52 37 48 41 47 37ZM14 41 21 34 28 41 21 39 19 42Z\"/><circle fill=\"#fff4bc\" cx=\"30\" cy=\"32\" r=\"7\"/><g transform=\"translate(15 39) scale(1.0625)\"><path fill=\"#204e57\" d=\"M0 0 -6 13 -3 12 -9 22 -5 21 -11 29 -1 28 -1 32 1 32 1 28 11 29 5 21 9 22 3 12 6 13Z\"/></g><g transform=\"translate(62 35) scale(1.25)\"><path fill=\"#183e4b\" d=\"M0 0 -6 13 -3 12 -9 22 -5 21 -11 29 -1 28 -1 32 1 32 1 28 11 29 5 21 9 22 3 12 6 13Z\"/></g><g transform=\"translate(54 42) scale(0.75)\"><path fill=\"#326e71\" d=\"M0 0 -6 13 -3 12 -9 22 -5 21 -11 29 -1 28 -1 32 1 32 1 28 11 29 5 21 9 22 3 12 6 13Z\"/></g><path fill=\"#fff8e4\" d=\"M7 67Q16 62 32 67T73 65V83H7Z\"/><rect fill=\"#834735\" x=\"42\" y=\"42\" width=\"6\" height=\"13\" rx=\"0\"/><path fill=\"none\" d=\"M41 42h8\" stroke=\"#fff8e4\" stroke-width=\"3\"/><path fill=\"none\" d=\"M45 38q-5-5-2-8t-1-5\" stroke=\"#fff8e4\" stroke-width=\"1.7\"/><path fill=\"#c3503d\" d=\"M20 58 33 46 46 58V72H20Z\"/><path fill=\"#8d352e\" d=\"M44 58H57V71H44Z\"/><path fill=\"#d0e7ec\" d=\"M33 44H48L61 59H45Z\"/><path fill=\"none\" d=\"M17 60 33 44 46 59H60\" stroke=\"#633a38\" stroke-width=\"2.4\"/><path fill=\"none\" d=\"M17 57 33 43 46 56 M34 43H49L60 56\" stroke=\"#fff8e4\" stroke-width=\"4\"/><rect fill=\"#592d2c\" x=\"31\" y=\"60\" width=\"7\" height=\"12\" rx=\"1\"/><rect fill=\"#ffe080\" x=\"23\" y=\"61\" width=\"5\" height=\"6\" rx=\"0\"/><rect fill=\"#ffc258\" x=\"49\" y=\"61\" width=\"5\" height=\"6\" rx=\"0\"/><circle fill=\"#ffbf43\" cx=\"33\" cy=\"54\" r=\"1.8\"/><path fill=\"#b4d6e6\" d=\"M7 74Q18 68 32 73Q44 76 23 83H7ZM73 71Q55 70 42 82H73Z\"/><circle fill=\"#fff8e4\" cx=\"10\" cy=\"27\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"17\" cy=\"31\" r=\"1.5\"/><circle fill=\"#fff8e4\" cx=\"51\" cy=\"24\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"57\" cy=\"44\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"70\" cy=\"31\" r=\"1.5\"/><circle fill=\"#fff8e4\" cx=\"64\" cy=\"26\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"12\" cy=\"48\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"53\" cy=\"34\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"70\" cy=\"48\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"36\" cy=\"38\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"25\" cy=\"44\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"18\" cy=\"67\" r=\"1\"/><text fill=\"#215064\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"红围巾猫","en":"Cat in a red scarf","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#fee3b7\" stroke=\"#874137\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#874137\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">MINOU</text><circle fill=\"#ea964b\" cx=\"41\" cy=\"50\" r=\"26\"/><path fill=\"#2e3848\" d=\"M18 83Q15 75 26 63L23 59Q11 52 17 38L16 24 31 30Q38 28 47 30L60 23 63 39Q69 54 54 62Q62 72 59 83Z\"/><path fill=\"#f39e8f\" d=\"M20 30 28 33 21 38ZM52 33 58 29 59 38Z\"/><path fill=\"#fff8e4\" d=\"M29 56Q25 49 32 48L39 42 46 48Q55 53 47 59Q34 64 29 56Z\"/><ellipse fill=\"#ffe2a6\" cx=\"28\" cy=\"43\" rx=\"4.2\" ry=\"4.8\"/><ellipse fill=\"#ffe2a6\" cx=\"51\" cy=\"43\" rx=\"4.2\" ry=\"4.8\"/><ellipse fill=\"#121e2b\" cx=\"29\" cy=\"43\" rx=\"1.8\" ry=\"3.8\"/><ellipse fill=\"#121e2b\" cx=\"52\" cy=\"43\" rx=\"1.8\" ry=\"3.8\"/><path fill=\"#dd705b\" d=\"M35 49Q39 47 43 49L39 52Z\"/><path fill=\"none\" d=\"M39 52Q37 55 34 53M39 52Q41 55 44 53\" stroke=\"#553738\" stroke-width=\"1.4\"/><path fill=\"none\" d=\"M9 50 14 51M9 56 16 54M64 50 71 48M63 54 70 55\" stroke=\"#80543e\" stroke-width=\"1.2\"/><path fill=\"none\" d=\"M16 51H24M16 54 24 53M55 51 64 50M55 53 63 54\" stroke=\"#fff1cc\" stroke-width=\"1.1\"/><path fill=\"#ae3323\" d=\"M50 64Q56 69 67 65L69 75Q61 80 50 73Z\"/><path fill=\"#f0dfc7\" d=\"M32 70L47 70L52 83H26Z\"/><path fill=\"#b9282e\" d=\"M22 58Q37 66 56 58Q61 60 57 68Q42 76 23 68Q19 66 22 58\"/><path fill=\"none\" d=\"M24 62Q40 69 55 62\" stroke=\"#fb6d3c\" stroke-width=\"3.4\"/><path fill=\"#e84c33\" d=\"M45 66Q42 76 43 82H52Q49 77 53 64Z\"/><path fill=\"none\" d=\"M44 77H50M44 80H50M64 68l1 6\" stroke=\"#ffce83\" stroke-width=\"1.6\"/><g transform=\"translate(10 35) scale(0.7)\"><path fill=\"#fff8e7\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(69 27) scale(0.76)\"><path fill=\"#fff8e7\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(11 69) scale(0.74)\"><path fill=\"#fff8e7\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#874137\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"飞往远方的信鸽","en":"Carrier pigeon","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#afdbdd\" stroke=\"#325a71\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#325a71\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">AVION</text><circle fill=\"#e96942\" cx=\"55\" cy=\"38\" r=\"12\"/><path fill=\"#d3ece1\" d=\"M8 68Q16 56 30 68T51 70Q60 60 72 68V82H8Z\"/><path fill=\"#92bbbb\" d=\"M40 49Q54 36 47 23Q65 26 55 55Z\"/><path fill=\"#fffbed\" d=\"M8 59 27 55Q14 40 17 23Q20 32 29 35L28 27Q32 36 40 39L41 32Q50 44 42 51Q44 51 48 46Q58 34 63 49Q62 54 56 54Q53 54 51 60Q46 71 26 65L12 75 16 66 9 67 15 62Z\" stroke=\"#2a5569\" stroke-width=\"1.6\"/><path fill=\"none\" d=\"M23 40Q28 48 35 49M22 46Q25 50 32 52M27 60Q35 64 42 58\" stroke=\"#7d9eaf\" stroke-width=\"1.4\"/><circle fill=\"#193952\" cx=\"56\" cy=\"47\" r=\"1.6\"/><path fill=\"#bb4a2b\" d=\"M62 47 71 50 62 52Z\"/><path fill=\"none\" d=\"M63 50 55 59M63 50 68 64\" stroke=\"#712e27\" stroke-width=\"1\"/><g transform=\"rotate(12 56 66)\"><path fill=\"#fae9be\" d=\"M43 59H70V77H43Z\" stroke=\"#ad4431\" stroke-width=\"1.6\"/><path fill=\"none\" d=\"M43 59 57 70 70 59M44 76 52 67M69 76 61 67\" stroke=\"#ad4431\" stroke-width=\"1.6\"/><g transform=\"translate(56.5 68) scale(0.5875)\"><path fill=\"#cd4536\" d=\"M0 6 C-5 2 -9 -1 -7 -5 Q-4 -9 0 -4 Q4 -9 7 -5 C9 -1 5 3 0 6Z\"/></g></g><g transform=\"translate(12 44) scale(0.7)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(35 25) scale(0.6)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(69 35) scale(0.76)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#325a71\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"街角红邮筒","en":"Red postbox","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#c1d7ad\" stroke=\"#1b5b52\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#1b5b52\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">POSTE</text><rect fill=\"#8ab995\" x=\"8\" y=\"22\" width=\"64\" height=\"61\" rx=\"0\"/><circle fill=\"#d6e4ae\" cx=\"42\" cy=\"49\" r=\"29\"/><path fill=\"#2a725a\" d=\"M7 76V49Q19 47 20 57Q27 52 32 68L38 82H7ZM50 82Q50 60 65 55Q69 42 73 43V82Z\"/><path fill=\"#7c2f25\" d=\"M23 77H57L60 82H20Z\"/><rect fill=\"#cc302c\" x=\"24\" y=\"36\" width=\"32\" height=\"42\" rx=\"3\"/><rect fill=\"#94282a\" x=\"46\" y=\"37\" width=\"10\" height=\"40\" rx=\"2\"/><path fill=\"#eb4936\" d=\"M21 36Q23 25 41 25Q57 25 59 36Z\"/><circle fill=\"#a02b26\" cx=\"40\" cy=\"25\" r=\"3.3\"/><rect fill=\"#842e25\" x=\"18\" y=\"35\" width=\"44\" height=\"4\" rx=\"1\"/><path fill=\"none\" d=\"M26 32Q29 29 35 29M27 42V70\" stroke=\"#ffad80\" stroke-width=\"2\"/><rect fill=\"#701f24\" x=\"30\" y=\"43\" width=\"20\" height=\"6\" rx=\"1\"/><path fill=\"none\" d=\"M30 43H50\" stroke=\"#ffe1ae\" stroke-width=\"1.4\"/><rect fill=\"#f9ebc9\" x=\"31\" y=\"53\" width=\"15\" height=\"15\" rx=\"0.3\"/><path fill=\"none\" d=\"M34 57H43M34 61H40M34 64H42\" stroke=\"#656b61\" stroke-width=\"1.35\"/><path fill=\"#fff8e4\" d=\"M42 56 56 42 69 55 55 69Z\" stroke=\"#8c422a\" stroke-width=\"1.3\"/><path fill=\"none\" d=\"M42 56 57 57 56 42\" stroke=\"#b2634a\" stroke-width=\"1.4\"/><g transform=\"translate(56 56) scale(0.5625)\"><path fill=\"#d6402a\" d=\"M0 6 C-5 2 -9 -1 -7 -5 Q-4 -9 0 -4 Q4 -9 7 -5 C9 -1 5 3 0 6Z\"/></g><path fill=\"none\" d=\"M28 73H43\" stroke=\"#ffd4aa\" stroke-width=\"1\"/><rect fill=\"#362e30\" x=\"22\" y=\"77\" width=\"36\" height=\"4\" rx=\"1\"/><circle fill=\"#fff0ca\" cx=\"11\" cy=\"61\" r=\"1.8\"/><circle fill=\"#fff0ca\" cx=\"17\" cy=\"69\" r=\"1.6\"/><circle fill=\"#fff0ca\" cx=\"60\" cy=\"75\" r=\"1.8\"/><circle fill=\"#fff0ca\" cx=\"67\" cy=\"65\" r=\"1.4\"/><g transform=\"translate(14 32) scale(0.8)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(65 25) scale(0.7)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#1b5b52\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"月夜灯塔","en":"Moonlit lighthouse","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#293f66\" stroke=\"#242f47\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#fff8e4\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">PHARE</text><circle fill=\"#ffda83\" cx=\"24\" cy=\"35\" r=\"10\"/><circle fill=\"#293f66\" cx=\"28\" cy=\"31\" r=\"9\"/><path fill=\"#e7be6e\" d=\"M8 49 45 37 49 42 8 58Z\"/><path fill=\"#74a7bc\" d=\"M7 63Q25 58 42 64T73 62V83H7Z\"/><path fill=\"#356582\" d=\"M7 66Q21 69 33 66T73 70V83H7Z\"/><path fill=\"none\" d=\"M10 64H22M16 71H29M8 77H23M59 70H70M64 78H72M25 80H29\" stroke=\"#d5d9c8\" stroke-width=\"1.4\"/><path fill=\"#171f39\" d=\"M16 83 33 72 41 70 50 63 72 83Z\"/><path fill=\"#fff8e4\" d=\"M42 44 53 44 59 72H36Z\"/><path fill=\"#dc4e38\" d=\"M42 44H53L54 50 39 56ZM38 63 55 56 57 63 36 71Z\"/><path fill=\"#1b2e46\" d=\"M44 72V67Q47 63 50 67V72Z\"/><rect fill=\"#121e35\" x=\"37\" y=\"43\" width=\"21\" height=\"3\" rx=\"1\"/><rect fill=\"#473443\" x=\"40\" y=\"34\" width=\"15\" height=\"10\" rx=\"0\"/><rect fill=\"#ffda72\" x=\"42\" y=\"35\" width=\"11\" height=\"8\" rx=\"0\"/><path fill=\"none\" d=\"M47 35V43\" stroke=\"#a15842\" stroke-width=\"1.4\"/><path fill=\"#eb6644\" d=\"M37 35 47 26 58 35Z\"/><path fill=\"none\" d=\"M47 26V22\" stroke=\"#ffcc80\" stroke-width=\"1.7\"/><g transform=\"translate(66 27) scale(0.6)\"><path fill=\"#ffe7ad\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(34 23) scale(0.5599999999999999)\"><path fill=\"#ffe7ad\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(65 52) scale(0.8)\"><path fill=\"#ffe7ad\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(27 54) scale(0.5)\"><path fill=\"#ffe7ad\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><circle fill=\"#fff8e4\" cx=\"10\" cy=\"39\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"65\" cy=\"40\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"57\" cy=\"23\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"13\" cy=\"26\" r=\"1\"/><circle fill=\"#fff8e4\" cx=\"62\" cy=\"61\" r=\"1\"/><text fill=\"#fff8e4\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"鲸鱼来信","en":"Blue whale","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#cae6e8\" stroke=\"#20526d\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#20526d\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">OCEAN</text><circle fill=\"#f68654\" cx=\"26\" cy=\"36\" r=\"11\"/><path fill=\"#fffcf2\" d=\"M11 43Q12 38 17 39Q22 32 27 39Q31 37 35 43ZM44 32Q46 28 50 29Q54 23 58 28Q65 27 67 32Z\"/><path fill=\"#54a8ad\" d=\"M7 66Q13 60 27 65T55 64Q59 61 73 64V82H7Z\"/><path fill=\"#225478\" d=\"M10 60Q10 44 29 46Q41 45 52 57Q59 62 61 52Q51 51 50 41Q57 40 62 46Q63 36 72 37Q74 47 65 52Q66 70 46 74Q20 79 10 60Z\"/><path fill=\"#fff6d8\" d=\"M10 59Q16 65 28 60Q34 66 46 66T62 61Q58 73 42 75Q17 76 10 59Z\"/><path fill=\"none\" d=\"M17 63Q21 69 27 71M22 62Q25 68 32 71M27 62Q29 67 34 68\" stroke=\"#719aaf\" stroke-width=\"1.35\"/><path fill=\"#36769b\" d=\"M29 60Q31 71 47 68Q40 58 29 60Z\"/><path fill=\"none\" d=\"M18 50Q25 46 34 50\" stroke=\"#5087a8\" stroke-width=\"2\"/><circle fill=\"#fff8e4\" cx=\"21.5\" cy=\"56.2\" r=\"2.5\"/><circle fill=\"#131f33\" cx=\"21.5\" cy=\"56.2\" r=\"1.7\"/><g transform=\"translate(39 30) scale(0.6375)\"><path fill=\"#c83935\" d=\"M0 6 C-5 2 -9 -1 -7 -5 Q-4 -9 0 -4 Q4 -9 7 -5 C9 -1 5 3 0 6Z\"/></g><path fill=\"none\" d=\"M34 43Q32 34 27 36M36 42Q38 35 44 39\" stroke=\"#248e9e\" stroke-width=\"2\"/><path fill=\"#287b8a\" d=\"M7 72Q13 79 23 76T43 77T63 74Q70 73 73 75V83H7Z\"/><path fill=\"none\" d=\"M10 74 15 76M46 79Q56 79 64 75\" stroke=\"#dff3eb\" stroke-width=\"1.6\"/><text fill=\"#20526d\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"一杯早安","en":"Morning coffee","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#efd4ae\" stroke=\"#6a3728\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#6a3728\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">CAFFÈ</text><rect fill=\"#e8b78e\" x=\"8\" y=\"22\" width=\"64\" height=\"60\" rx=\"0\"/><path fill=\"none\" d=\"M13 23V81M25 23V81M37 23V81M49 23V81M61 23V81M9 29H71M9 41H71M9 53H71M9 65H71M9 77H71\" stroke=\"#f3d1a7\" stroke-width=\"3.4\"/><ellipse fill=\"#95573a\" cx=\"41\" cy=\"70\" rx=\"28\" ry=\"8\"/><ellipse fill=\"#fff5db\" cx=\"38\" cy=\"68\" rx=\"26\" ry=\"7.5\"/><ellipse fill=\"#a45a40\" cx=\"37\" cy=\"67\" rx=\"22\" ry=\"5.3\"/><path fill=\"none\" d=\"M54 48C71 40 72 59 52 59\" stroke=\"#793630\" stroke-width=\"7\"/><path fill=\"none\" d=\"M54 47C71 39 72 58 52 58\" stroke=\"#fff8e9\" stroke-width=\"3.6\"/><path fill=\"#ffffe9\" d=\"M14 44 59 44Q56 68 39 69Q17 71 14 44Z\" stroke=\"#793630\" stroke-width=\"1.5\"/><path fill=\"#e5cfb4\" d=\"M55 50Q52 63 40 68Q57 66 59 46Z\"/><ellipse fill=\"#fff4d5\" cx=\"36.5\" cy=\"44\" rx=\"22.5\" ry=\"7.7\"/><ellipse fill=\"#6d3927\" cx=\"36.5\" cy=\"44\" rx=\"19.2\" ry=\"5.9\"/><path fill=\"none\" d=\"M23 45Q32 49 43 46M38 40Q45 39 50 43\" stroke=\"#b97544\" stroke-width=\"1.4\"/><g transform=\"translate(36.5 59) scale(0.9875)\"><path fill=\"#cb4136\" d=\"M0 6 C-5 2 -9 -1 -7 -5 Q-4 -9 0 -4 Q4 -9 7 -5 C9 -1 5 3 0 6Z\"/></g><path fill=\"none\" d=\"M32 34Q36 30 31 27M42 34Q37 32 42 27Q44 25 41 23\" stroke=\"#ffffed\" stroke-width=\"2.4\"/><g transform=\"translate(17 31) scale(0.8)\"><path fill=\"#8b4937\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(54 30) scale(0.6)\"><path fill=\"#8b4937\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(65 34) scale(0.7)\"><path fill=\"#8b4937\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#6a3728\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"草莓季","en":"Strawberry season","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#f4ddcc\" stroke=\"#963537\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#963537\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">FRAISE</text><rect fill=\"#f8eecd\" x=\"8\" y=\"22\" width=\"64\" height=\"60\" rx=\"0\"/><path fill=\"#418060\" d=\"M36 44Q13 47 9 32Q21 24 36 44M43 39Q54 17 69 28Q62 43 43 39M43 40Q43 23 53 22Q54 33 43 40\"/><path fill=\"none\" d=\"M15 34 27 39M58 32 63 29\" stroke=\"#afe1ba\" stroke-width=\"1.3\"/><path fill=\"#d7343b\" d=\"M21 43Q27 34 38 40Q59 30 61 48Q64 62 45 77Q36 86 26 69Q14 56 21 43Z\" stroke=\"#b73333\" stroke-width=\"1.4\"/><path fill=\"#f46051\" d=\"M25 46Q37 39 47 45Q56 51 43 65Q29 78 23 57Q20 51 25 46\"/><path fill=\"#236046\" d=\"M39 39Q31 27 25 28L31 38 22 43 35 42 37 49 42 42 53 45 48 38 54 32Q45 28 39 39Z\"/><path fill=\"none\" d=\"M39 38Q41 29 35 24\" stroke=\"#257351\" stroke-width=\"3\"/><path fill=\"none\" d=\"M26 48v2M47 49v2M55 46v2M33 53v2M40 51v2M25 57v2M38 60v2M47 58v2M55 55v2M32 64v2M43 66v2M51 63v2M38 72v2\" stroke=\"#ffe7a6\" stroke-width=\"2\"/><circle fill=\"#fff8e4\" cx=\"13\" cy=\"70\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"21\" cy=\"70\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"17\" cy=\"66\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"17\" cy=\"74\" r=\"3\"/><circle fill=\"#e4a22e\" cx=\"17\" cy=\"70\" r=\"2.4\"/><circle fill=\"#fff8e4\" cx=\"58\" cy=\"66\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"66\" cy=\"66\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"62\" cy=\"62\" r=\"3\"/><circle fill=\"#fff8e4\" cx=\"62\" cy=\"70\" r=\"3\"/><circle fill=\"#e4a22e\" cx=\"62\" cy=\"66\" r=\"2.4\"/><g transform=\"translate(67 46) scale(0.6)\"><path fill=\"#ecaa44\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(14 49) scale(0.8)\"><path fill=\"#ecaa44\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#963537\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"山茶花","en":"Camellia","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#f5dac8\" stroke=\"#1c5348\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#1c5348\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">TSUBAKI</text><path fill=\"#255441\" d=\"M40 56Q11 60 9 80Q30 81 40 56M46 45Q45 24 71 23Q70 43 46 45M44 53Q68 50 73 69Q56 71 44 53M35 42Q17 46 9 24Q30 24 35 42Z\"/><path fill=\"none\" d=\"M43 54Q44 73 35 82\" stroke=\"#467c58\" stroke-width=\"2.6\"/><path fill=\"none\" d=\"M25 37 14 29M55 36 65 28M26 66 15 75M53 58 67 66\" stroke=\"#99b879\" stroke-width=\"1.2\"/><path fill=\"#b82c31\" d=\"M17 51Q13 39 23 37Q20 26 37 26Q51 22 52 34Q67 31 63 47Q64 58 53 59Q45 71 32 62Q16 63 17 51Z\"/><path fill=\"#f77167\" d=\"M31 45Q21 34 33 32Q44 25 49 40Q62 38 57 50Q60 59 43 56Q33 64 31 53Q18 54 24 44L31 45Z\"/><path fill=\"#e74643\" d=\"M34 39Q40 31 46 41Q55 41 50 50Q43 58 39 54Q27 54 30 46Z\"/><circle fill=\"#ffd875\" cx=\"34\" cy=\"42\" r=\"2\"/><circle fill=\"#ffd875\" cx=\"39\" cy=\"39\" r=\"1.8\"/><circle fill=\"#ffd875\" cx=\"44\" cy=\"42\" r=\"2\"/><circle fill=\"#ffd875\" cx=\"44\" cy=\"48\" r=\"2\"/><circle fill=\"#ffd875\" cx=\"35\" cy=\"49\" r=\"2\"/><circle fill=\"#ffd875\" cx=\"39\" cy=\"52\" r=\"1.6\"/><circle fill=\"#ffeb9e\" cx=\"39\" cy=\"45\" r=\"4.5\"/><circle fill=\"#fff8e4\" cx=\"17\" cy=\"57\" r=\"1.4\"/><circle fill=\"#fff8e4\" cx=\"53\" cy=\"72\" r=\"2\"/><circle fill=\"#fff8e4\" cx=\"65\" cy=\"47\" r=\"1.5\"/><circle fill=\"#fff8e4\" cx=\"58\" cy=\"24\" r=\"1.7\"/><g transform=\"translate(13 42) scale(0.8)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(60 77) scale(0.8)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#1c5348\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"热气球旅行","en":"Balloon voyage","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#ffedcd\" stroke=\"#435783\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#435783\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">VOYAGE</text><rect fill=\"#91c5de\" x=\"8\" y=\"22\" width=\"64\" height=\"60\" rx=\"0\"/><circle fill=\"#fdebb4\" cx=\"21\" cy=\"38\" r=\"9\"/><path fill=\"#fff8ec\" d=\"M8 52Q9 48 15 47Q22 41 28 50L30 52ZM47 59Q49 52 57 53Q65 45 72 55V59Z\"/><path fill=\"#46768a\" d=\"M8 76 22 59 34 73 54 62 72 76V83H8Z\"/><path fill=\"#6f9a8b\" d=\"M8 74Q29 61 43 74L51 83H8Z\"/><path fill=\"#25566b\" d=\"M24 83Q51 78 60 72L72 68V83Z\"/><path fill=\"none\" d=\"M51 75 63 70\" stroke=\"#fff2bb\" stroke-width=\"1.2\"/><path fill=\"none\" d=\"M35 55 38 64M47 55 44 64\" stroke=\"#5f342c\" stroke-width=\"1.6\"/><rect fill=\"#723d30\" x=\"36\" y=\"62\" width=\"10\" height=\"7\" rx=\"1\"/><path fill=\"none\" d=\"M37 64H44\" stroke=\"#f3ac4c\" stroke-width=\"1.5\"/><path fill=\"#e44c38\" d=\"M34 57Q20 46 22 35Q25 23 41 23Q57 22 60 35Q63 45 48 57Z\" stroke=\"#993c3d\" stroke-width=\"1.2\"/><path fill=\"#fff0c9\" d=\"M36 57Q19 31 39 24Q32 35 39 57ZM46 57Q63 31 43 24Q50 35 43 57Z\"/><path fill=\"none\" d=\"M34 57H48\" stroke=\"#b63334\" stroke-width=\"2\"/><circle fill=\"#fff8e4\" cx=\"65\" cy=\"37\" r=\"2\"/><circle fill=\"#fff8e4\" cx=\"13\" cy=\"27\" r=\"1.3\"/><circle fill=\"#fff8e4\" cx=\"57\" cy=\"26\" r=\"1\"/><g transform=\"translate(17 58) scale(0.7)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(68 27) scale(0.6)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><text fill=\"#435783\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"},{"zh":"星月兔","en":"Moon rabbit","svg":"<svg viewBox=\"0 0 80 102\"><rect fill=\"#fff8e4\" x=\"0\" y=\"0\" width=\"80\" height=\"102\" rx=\"0\"/><rect x=\"5\" y=\"5\" width=\"70\" height=\"92\" fill=\"#66517e\" stroke=\"#514269\" stroke-width=\"2\"/><g font-family=\"Georgia,serif\" text-anchor=\"middle\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text fill=\"#fff8e4\" x=\"40\" y=\"18\" font-size=\"10\" font-weight=\"bold\" letter-spacing=\"1.35\">LUNA</text><path fill=\"#ffda88\" d=\"M52 23Q22 32 33 57Q40 74 66 61Q53 83 31 76Q6 65 14 40Q22 18 52 23Z\"/><circle fill=\"#e9b361\" cx=\"20\" cy=\"54\" r=\"4\"/><circle fill=\"#edb969\" cx=\"29\" cy=\"31\" r=\"2.4\"/><circle fill=\"#ebb667\" cx=\"27\" cy=\"62\" r=\"2.5\"/><path fill=\"#fff9e8\" d=\"M35 69Q31 58 42 53Q35 48 40 41Q34 27 40 27Q45 25 47 39Q49 24 55 28Q59 30 53 41Q64 48 54 54Q58 60 52 69Q43 74 35 69Z\" stroke=\"#493b58\" stroke-width=\"1.5\"/><path fill=\"none\" d=\"M40 31 43 39M53 32 50 38\" stroke=\"#f29a9c\" stroke-width=\"2.1\"/><circle fill=\"#443842\" cx=\"42\" cy=\"47\" r=\"1.35\"/><circle fill=\"#443842\" cx=\"52\" cy=\"47\" r=\"1.35\"/><path fill=\"#b55c63\" d=\"M45 49H49L47 51Z\"/><ellipse fill=\"#f5b5ac\" cx=\"41\" cy=\"50\" rx=\"2\" ry=\"1.2\"/><ellipse fill=\"#f5b5ac\" cx=\"54\" cy=\"50\" rx=\"2\" ry=\"1.2\"/><circle fill=\"#fff8e4\" cx=\"34\" cy=\"63\" r=\"3.3\"/><g transform=\"translate(46 60) scale(0.75)\"><path fill=\"#e55157\" d=\"M0 6 C-5 2 -9 -1 -7 -5 Q-4 -9 0 -4 Q4 -9 7 -5 C9 -1 5 3 0 6Z\"/></g><path fill=\"none\" d=\"M38 58Q38 63 42 61M54 58Q54 63 50 61\" stroke=\"#c8a291\" stroke-width=\"1.3\"/><g transform=\"translate(12 26) scale(0.6)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(63 27) scale(0.8)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(66 52) scale(1)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(62 74) scale(0.6)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><g transform=\"translate(21 77) scale(0.7)\"><path fill=\"#fff8e4\" d=\"M0 -5 Q.7 -.8 4.5 0 Q.6 .8 0 5 Q-.8 1 -4.5 0 Q-.8 -1 0 -5Z\"/></g><circle fill=\"#ffbf43\" cx=\"60\" cy=\"36\" r=\"1\"/><circle fill=\"#ffbf43\" cx=\"69\" cy=\"39\" r=\"1.4\"/><circle fill=\"#ffbf43\" cx=\"14\" cy=\"72\" r=\"1\"/><circle fill=\"#ffbf43\" cx=\"30\" cy=\"81\" r=\"1\"/><circle fill=\"#ffbf43\" cx=\"57\" cy=\"79\" r=\"1\"/><text fill=\"#fff8e4\" x=\"40\" y=\"93\" font-size=\"7.8\" font-weight=\"bold\" letter-spacing=\"1.6\">POSTA · 50</text></g></svg>"}]
 function stampLabels(){return [
 [t('lemon'),'ITALIA','#256184','#fff1b6','<path fill="#36735a" d="M29 52Q5 48 13 25q25-4 26 23Q47 20 70 24q-2 22-31 29Z"/><path fill="#fece3b" stroke="#d3892c" d="M30 49Q45 34 62 45T54 77L46 83Q21 82 23 62Z"/><path stroke="#fff9cb" fill="none" stroke-width="3" d="M32 58q4-9 14-10"/><g fill="#fff5e3"><circle cx="21" cy="47" r="4"/><circle cx="26" cy="42" r="4"/><circle cx="31" cy="47" r="4"/><circle cx="26" cy="52" r="4"/></g><circle cx="26" cy="47" r="3" fill="#ffa935"/>'],
 [t('bloom'),'FLORA','#a53f30','#ffdbce','<path d="M38 45Q41 66 30 86Q51 78 57 60Q40 61 34 81M37 74Q17 72 17 56Q35 57 37 74" fill="#547750" stroke="#547750" stroke-width="2"/><path d="M40 51Q5 57 19 37Q14 22 32 27Q41 13 49 27Q71 23 62 40Q70 60 47 52Q40 65 31 53Z" fill="#d14b36"/><circle cx="40" cy="40" r="7" fill="#ffcf55"/>'],
 [t('sail'),'MARINE','#174961','#b2d6d9','<circle cx="57" cy="32" r="10" fill="#d9653f"/><path fill="#fffbed" d="M39 22L16 63H39ZM43 35v28h19Z"/><path d="M41 20v49M11 68h58l-9 8H21Z" stroke="#18435d" stroke-width="2" fill="#b34830"/><path d="M15 82h43m-20 4h22" stroke="#1e536c" stroke-width="2"/>'],
-[t('mountain'),'ALPINE','#41624e','#d6dcaf','<circle cx="27" cy="37" r="10" fill="#ec9154"/><path d="M10 74l19-32 12 16 10-27 20 42Z" fill="#496859"/><path d="M41 58l10-27 9 20-9-6-4 9Z" fill="#fff"/><path d="M12 80q14-19 30-9T68 62V86H12" fill="#7a985d"/>']]
+[t('mountain'),'ALPINE','#41624e','#d6dcaf','<circle cx="27" cy="37" r="10" fill="#ec9154"/><path d="M10 74l19-32 12 16 10-27 20 42Z" fill="#496859"/><path d="M41 58l10-27 9 20-9-6-4 9Z" fill="#fff"/><path d="M12 80q14-19 30-9T68 62V86H12" fill="#7a985d"/>']].concat(postalStamps.map(v=>[words(v.zh,v.en)]))
 }
 let stamps=stampLabels()
-function stamp(n){let [name,word,col,bg,art]=stamps[n];return '<span class="stamp"><svg viewBox="0 0 80 102"><rect x="5" y="5" width="70" height="92" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/><g font-family="Georgia" text-anchor="middle" fill="'+col+'"><text x="40" y="18" font-size="10" font-weight="bold" letter-spacing="1.6">'+word+'</text>'+art+'<text x="40" y="93" font-size="8" letter-spacing="1.5">POSTA · 50</text></g></svg></span>'}
+function stamp(n){
+ if(postalStamps[n-4])return '<span class="stamp">'+postalStamps[n-4].svg+'</span>'
+ let [name,word,col,bg,art]=stamps[n];return '<span class="stamp"><svg viewBox="0 0 80 102"><rect x="5" y="5" width="70" height="92" fill="'+bg+'" stroke="'+col+'" stroke-width="2"/><g font-family="Georgia" text-anchor="middle" fill="'+col+'"><text x="40" y="18" font-size="10" font-weight="bold" letter-spacing="1.6">'+word+'</text>'+art+'<text x="40" y="93" font-size="8" letter-spacing="1.5">POSTA · 50</text></g></svg></span>'}
 function marks(d){return '<div class="postage">'+stamp(d.stamp)+'</div><div class="cancel"><svg viewBox="0 0 225 105" fill="none" stroke="currentColor" stroke-width="2"><g stroke-dasharray="21 1 10 2 45 1"><circle cx="166" cy="52" r="48"/><circle cx="166" cy="52" r="43"/><path id="curve" d="M130 53a36 36 0 1 1 72 0" stroke="none"/><path d="M132 39h68M132 65h68"/>'+[31,40,49,58,67,76].map(y=>'<path d="M2 '+y+'q16 -9 32 0t32 0t32 0t23 0"/>').join('')+'</g><g stroke="none" fill="currentColor" font-family="Georgia" text-anchor="middle"><text x="166" y="32" font-size="12" letter-spacing="2">AVION</text><text x="166" y="56" font-size="10" font-weight="bold">'+esc(d.date)+'</text><text x="166" y="83" font-size="15">✶</text></g></svg></div>'}
 function media(d){return d.video?'<video playsinline preload="auto" muted loop src="'+d.src+'"></video>':'<img alt="'+esc(d.cn||d.place)+'" draggable="false" src="'+d.src+'">'}
 function sheet(d,back=false){
@@ -1622,12 +1721,47 @@ const frontArt=(!src||f.lines[0].length)?ink[0].toDataURL('image/png'):''
  if(frontArt.length+backArt.length>8400000)throw Error(t('artBig'))
  const localDrawing=structuredClone({...f,src:'',future:[[],[]],blank:!f.src,side:f.side});return {localDrawing,id:'mine'+Date.now(),place:place.trim()||t('somewhere'),from,to,note,date,stamp,video:!!video,src:src||stockImage(stocks[stock][1]),source,plain,frontArt,backArt,stock,public:false}
 }
+function words(zh,en){return locale==='zh'?zh:en}
+function postDate(){return new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}
+function sentCard(x){return !!(x.key||x.public||/^received[a-f0-9]{32}$/.test(x.id))}
+function imprint(date){
+ const m=String(date).toUpperCase().replace(" SEPT "," SEP ").match(/^(\d\d?) ([A-Z]{3}) (\d{4})$/)
+ if(!m)return ''
+ const paper=m[1]+' '+m[2]+' '+m[3]
+ return '<svg class="ps-imprint" viewBox="0 0 260 128" xmlns="http://www.w3.org/2000/svg" width="520" height="256" role="img" aria-label="'+paper+'">'+
+ '<g fill="none" stroke="#342a2b" opacity=".88" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="61 2 28 1 32 1.5 7 1">'+
+ [38,52,66,80,94].map(y=>'<path d="M5 '+y+'q16 -10 32 0t32 0t32 0t32 0"/>').join('')+
+ '<circle cx="195" cy="64" r="60" fill="#fff8df" fill-opacity=".18"/><rect x="142" y="49" width="106" height="30" rx="2" fill="#fff9de" fill-opacity=".96" stroke="none"/><circle cx="195" cy="64" r="53" stroke-width="1.5"/><path d="M145 49h100M145 79h100"/></g>'+
+ '<g fill="#30262a" text-anchor="middle" font-weight="bold" font-family="Georgia,serif">'+
+ '<text x="195" y="40" font-size="15" letter-spacing="2.4">AIR MAIL</text><text x="195" y="71" textLength="101" lengthAdjust="spacingAndGlyphs" font-family="monospace" font-size="21">'+paper+'</text>'+
+ '<text x="195" y="98" font-size="13" letter-spacing="2">P · S</text><path d="m162 86 2.4 4.6 5.2.9-3.8 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1-3.8-3.6 5.2-.9zM228 86l2.4 4.6 5.2.9-3.8 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1-3.8-3.6 5.2-.9z"/></g></svg>'
+}
+function postScene(x,delivered=false){
+ if(reduced||!pop.open||pop.dataset.kind!=='ready')return
+ const zone=$('.sendpic')
+ $('.ps-scene',zone)?.remove()
+ const scene=document.createElement('div')
+ scene.className='ps-scene';scene.setAttribute('aria-hidden','true')
+ const shot=$('.ministage .photo').cloneNode(true)
+ shot.className='ps-shot'
+ for(const video of all('video',shot)){video.muted=true;video.autoplay=false;video.controls=false}
+ if(!x.backArt)shot.insertAdjacentHTML('beforeend','<div class="postage">'+stamp(x.stamp)+'</div>'+imprint(x.date))
+ const handle='<svg class="ps-handle" viewBox="0 0 120 170"><defs><linearGradient id="ps-birch"><stop stop-color="#6c2b1c"/><stop offset=".26" stop-color="#d58147"/><stop offset=".4" stop-color="#b9592c"/><stop offset="1" stop-color="#531e19"/></linearGradient></defs><g stroke="#51211b" stroke-width="2.4"><path fill="url(#ps-birch)" d="M34 132C57 81 24 69 24 40C24 -3 96 -3 96 40C96 69 63 81 86 132Z"/><rect x="32" y="111" width="56" height="15" rx="6" fill="#dda64b"/><rect x="10" y="124" width="100" height="27" rx="7" fill="url(#ps-birch)"/><path fill="#34252c" d="M14 151h92v10H14z"/></g><path d="M39 39q1-15 17-17" stroke="#f1b777" stroke-linecap="round" stroke-width="6" fill="none"/></svg>'
+ const seal='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#9e2e21"/><circle cx="30" cy="30" r="22" fill="#b7442c" stroke="#d97c5c" stroke-width="2"/><path fill="#ffe5c1" d="M30 44C8 27 21 16 30 24C39 16 52 27 30 44"/></svg>'
+ scene.innerHTML='<div class="ps-stage"><div class="ps-air"><div class="ps-envelope"></div><div class="ps-paper"></div><div class="ps-sleeve"></div><div class="ps-flap">'+seal+'</div></div>'+handle+'</div><strong>'+
+ (delivered?words('回信已投进对方信箱','Reply delivered'):words('邮戳盖好啦，链接可以分享了','Stamped and ready to share'))+'</strong>'+
+ (matchMedia('(max-width:780px)').matches?'<small>'+words('轻点跳过','Tap to skip')+'</small>':'')
+ $('.ps-paper',scene).append(shot)
+ scene.onclick=()=>scene.remove()
+ scene.addEventListener('animationend',e=>{if(e.target===scene)scene.remove()})
+ zone.append(scene);setTimeout(()=>scene.remove(),2700)
+}
 function craftSheet(x,back){
  const art=x.frontArt?'<img class="thumbPaint" src="'+esc(x.frontArt)+'" alt="" draggable="false">':''
  const mark=x.plain?'':'<div class="postage">'+stamp(x.stamp)+'</div>'
- return '<div class="sheet inked '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(x.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(x)+art+mark+'</div><div class="caption"><div class="place"><span>'+esc(x.place)+'</span></div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back writtenFace"><div class="letterArt"><img alt="'+t('handNote')+'" src="'+esc(x.backArt)+'" draggable="false"><span class="note">'+esc(x.note)+'</span></div><div class="addressLine"><div class="names"><b>To '+esc(x.to||t('dear'))+' · From '+esc(x.from||t('anon'))+'</b><br>'+esc(x.date)+'</div><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(x.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')
+ return '<div class="sheet inked '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(x.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(x)+art+mark+(sentCard(x)?imprint(x.date):'')+'</div><div class="caption"><div class="place"><span>'+esc(x.place)+'</span></div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back writtenFace"><div class="letterArt"><img alt="'+t('handNote')+'" src="'+esc(x.backArt)+'" draggable="false"><span class="note">'+esc(x.note)+'</span></div><div class="addressLine"><div class="names"><b>To '+esc(x.to||t('dear'))+' · From '+esc(x.from||t('anon'))+'</b><br>'+esc(x.date)+'</div><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(x.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')
 }
-function newDraft(){return {place:'',from:'',to:'',note:'',stamp:0,public:false,plain:true,src:'',date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),side:0,lines:[[],[]],future:[[],[]],tool:'penTool',size:66,face:0,letter:0,stock:0,color:1,width:9}}
+function newDraft(){return {place:'',from:'',to:'',note:'',stamp:6,public:false,plain:false,src:'',date:postDate(),side:0,lines:[[],[]],future:[[],[]],tool:'penTool',size:66,face:0,letter:0,stock:0,color:1,width:9}}
 function reply(){
  if(!guest||d!==guest)return
  if(!draft||replyFor!==guest){
@@ -1644,7 +1778,7 @@ const penButtons=['penTool','markerTool','eraserTool'].map(artButton).join('')
 const historyButtons=['undo','redo','wipe'].map(artButton).join('')
 const samplesRow=samples.slice(0,5).map((x,i)=>'<button aria-label="'+x.cn+'"><img src="'+x.src+'" alt="'+x.cn+'"></button>').join('')
 const rows=['place','from','to'].map((id,i)=>'<label>'+t(['shortPlace','signature','recipient'][i])+'<input id="'+id+'" type="text" maxlength="'+(i?18:24)+'" placeholder="'+t(['placeHint','optional','dear'][i])+'"></label>').join('')
-const stampsRow=stamps.map((x,i)=>'<button aria-label="'+x[0]+t('stamp')+'">'+stamp(i)+'</button>').join('')
+const stampsRow=stamps.map((x,i)=>'<button title="'+esc(x[0])+'" aria-label="'+esc(x[0]+t('stamp'))+'">'+stamp(i)+'</button>').join('')
 const html=[
  '<div class="studio"><div class="bench">',
  '<div class="benchTop"><div class="sideTabs"><button id="frontTab">'+t('drawFront')+'</button><button id="backTab">'+t('drawBack')+'</button></div><div class="journalButtons"><span class="soundControl"><button class="soundBtn" type="button"></button><span class="soundMenu"><select class="soundSelect"></select></span></span><button class="sketchAction" id="expand"></button></div></div>',
@@ -1676,7 +1810,7 @@ function toolState(){
  $('#frontTab').setAttribute('aria-pressed',f.side===0);$('#backTab').setAttribute('aria-pressed',f.side===1)
  $('#paperBlank').setAttribute('aria-pressed',!f.src)
  all('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',f.src===samples[i].src))
- all('.stampGrid button').forEach((b,i)=>{let selected=(f.plain?4:f.stamp)===i;b.classList.toggle('sel',selected);b.setAttribute('aria-pressed',selected)})
+ all('.stampGrid button').forEach((b,i)=>{let selected=(f.plain?stamps.length:f.stamp)===i;b.classList.toggle('sel',selected);b.setAttribute('aria-pressed',selected)})
  const large=pop.classList.contains('enlarged')
  $('#expand').innerHTML=glyph(large?'shrink':'enlarge')+'<span>'+t(large?'shrink':'enlarge')+'</span>'
 }
@@ -1777,7 +1911,7 @@ for(const key of ['place','from','to','note']){
  let input=$('#'+key);input.value=f[key];input.oninput=()=>{f[key]=input.value;if(key==='note'){if(!f.side)preview(1);else{pageText();state()}}}
 }
 $('#note').onfocus=()=>{if(!f.side)preview(1)}
-all('.stampGrid button').forEach((b,i)=>b.onclick=()=>{f.plain=i===4;if(!f.plain)f.stamp=i;preview(0);pop.scrollTop=0})
+all('.stampGrid button').forEach((b,i)=>b.onclick=()=>{f.plain=i===stamps.length;if(!f.plain)f.stamp=i;preview(0);pop.scrollTop=0})
 all('.choices button').forEach((b,i)=>b.onclick=()=>{version++;let swap=!f.place||samples.some(x=>x.place===f.place);f.src=samples[i].src;f.video=false;f.source=samples[i].source;if(swap)f.place=$('#place').value=samples[i].place;$('#fail').textContent='';preview(0)})
 async function choose(file){
 if(!file)return
@@ -1801,6 +1935,7 @@ $('#finish').onclick=async()=>{
  if(!f.src&&!f.note.trim()&&!f.lines.some(hasInk)){$('#fail').textContent=t('noEmpty');return}
  let x
  try{const pending=f.lines.flatMap(l=>pieceList(l).map(a=>decodeAsset(artSource(f,a)))).filter(im=>!im.naturalWidth);if(pending.length){writing=true;await Promise.all(pending.map(im=>im.decode()));writing=false;if(!canvas.isConnected)return}x=makeCard(f)}catch(e){writing=false;$('#fail').textContent=e.message||t('artFailed');return}
+ if(replyFor&&/^received[a-f0-9]{32}$/.test(replyFor.id))x.replyParent=replyFor.id.slice(8)
  writing=true;let persisted=false;const finish=$('#finish');finish.disabled=true
  try{if(db){await record(x);persisted=true}}catch{}finally{writing=false}
  const replying=!!replyFor;mine.unshift(x);draft=null;replyFor=null;stack=[];if(finish.isConnected)ready(x,persisted,replying)
@@ -1821,7 +1956,13 @@ async function artPoster(x){
  if(!x.plain){
  const svg=stamp(x.stamp).match(/<svg.*<\/svg>/)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="230" ')
  const im=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))
- g.translate(W*.9075,H*.04+115);g.rotate(7*Math.PI/180);g.fillStyle='#fffefa';g.fillRect(-90,-115,180,230);g.drawImage(im,-90,-115,180,230)
+  g.save();g.translate(W*.9075,H*.04+115);g.rotate(7*Math.PI/180);g.fillStyle='#fffefa';g.fillRect(-90,-115,180,230);g.drawImage(im,-90,-115,180,230);g.restore()
+ }
+ if(sentCard(x)&&imprint(x.date)){
+  const stampInk=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(imprint(x.date)))
+  const w=W*.35,h=w*128/260
+  g.save();g.translate(W*.783,H*.09+h/2);g.rotate(-10*Math.PI/180)
+  g.drawImage(stampInk,-w/2,-h/2,w,h);g.restore()
  }
  g.restore();g.fillStyle='#17324a';g.font='italic 49px Georgia,KaiTi,serif';g.fillText(x.place,62,1080,1030)
  g.textAlign='right';g.font='29px monospace';g.fillText(x.date,1490,1076)
@@ -1902,7 +2043,7 @@ async function uploadHeaders(){
 }
 async function upload(x){
 if(x.key)return
-const {place,date,from,to,note,stamp}=x
+const {place,from,to,note,stamp}=x,date=postDate()
 const media=await (await fetch(x.src)).blob()
 let result
 if(x.backArt){
@@ -1918,7 +2059,7 @@ result=await api('cards',{method:'POST',headers:await uploadHeaders(),body})
 }
 const {key,ownerToken}=result
 if(!/^[a-f0-9]{32}$/.test(key)||!/^[a-f0-9]{64}$/.test(ownerToken))throw Error(t('linkFail'))
-x.key=key;x.ownerToken=ownerToken;await remember(x)}
+x.key=key;x.ownerToken=ownerToken;x.date=date;await remember(x)}
 function letterURL(x){return location.origin+'/#card/'+x.key}
 function message(x){return t('mailText')+'\n\n'+letterURL(x)}
 function mailDraft(x,addr){
@@ -1932,6 +2073,7 @@ return new File([lines.join('\r\n')],'PostcardSwap.eml',{type:'message/rfc822'})
 const symbols=['M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5','M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2','M2 5h20v14H2zM2 6l10 8 10-8']
 const symbol=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>'
 function ready(x,persisted=true,replying=false){
+replying=replying||!!x.replyParent
 const online=service.online,tabnames=[t('download'),t('link'),t('email')]
 openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><div id="verification" hidden></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
 wire($('.ministage'))
@@ -1947,13 +2089,59 @@ const tip=s=>'<small>'+s+'</small>'
 const still=x.video?t('still'):''
 const offline=t('offline')
 const action=(q,fn)=>{let b=$(q);if(!b)return;b.onclick=async()=>{
+if(q==='#copy'||q==='#share'){
+ try{await fn()}catch(e){if(e.name!=='AbortError')log.textContent=t('retry')}
+ return
+}
 if(working)return
 working=true;b.disabled=true;log.textContent=''
 const toggle=$('#public')
 if(toggle)toggle.disabled=true
-try{await fn()}catch(e){if(x.key&&panel.isConnected&&!$('#url'))render();if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false;if(toggle)toggle.disabled=false}
+try{await fn()}catch(e){if(x.key&&panel.isConnected&&!$('#url'))render();if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false;if(toggle)toggle.disabled=false
+ if(panel.isConnected&&$('#public'))$('#public').disabled=false
+ if(panel.isConnected&&$('#deliverReply'))$('#deliverReply').disabled=false
+}
 }}
-const gen=async()=>{await upload(x);if(panel.isConnected)render()}
+let pollId,pollStep=0,revision=0
+const automatic=words('链接已可分享。公开申请正在后台审核，你可以关掉这个窗口。','Public review is running in the background. Share your link now or close this window.')
+const refreshCard=()=>{
+ if(!panel.isConnected)return
+ const stage=$('.ministage');stage.innerHTML=sheet(x);wire(stage)
+}
+const ensureLink=async(mode)=>{
+ const fresh=!x.key
+ await upload(x)
+ if(!panel.isConnected)return
+ if(mode==='publish')tab=1
+ if(fresh)refreshCard()
+ if(fresh||mode==='publish'){
+  render()
+  if(matchMedia('(max-width:780px)').matches)pop.scrollTop=0
+ }
+ if(fresh&&mode!=='reply')postScene(x)
+}
+const gen=()=>ensureLink('link')
+const canDeliver=online&&/^[a-f0-9]{32}$/.test(x.replyParent||'')
+function replyOptions(){
+ if(!canDeliver)return replying&&online?tip(t('replyHint')):''
+ if(x.delivered)return '<div class="ps-return" role="status"><strong>'+words('已投进对方的信箱','Delivered to their mailbox')+'</strong>'+tip(words('对方可以在寄信时用的浏览器里拆信。','They can read it in the browser they sent from.'))+'</div>'
+ return '<div class="ps-return">'+btn('deliverReply',words('投回对方信箱','Deliver to their mailbox'))+
+ tip(words('上传这张卡，投给原卡的寄件人。也可以只生成链接，自己转发。','Upload and deliver this card to the original sender. Or just create a link and share it yourself.'))+'</div>'
+}
+async function deliverReply(){
+ const parent=x.replyParent
+ await ensureLink('reply')
+ if(panel.isConnected)log.textContent=words('回信投递中…','Delivering your reply…')
+ try{
+  const result=await manage(x,'deliver',{parent,consent:true})
+  if(!result.delivered)throw Error()
+ }catch{
+  throw Error(words('这次没投进信箱，链接已保留。可以重试，也可以直接把链接发给对方。','Delivery failed. You can retry or send the link yourself.'))
+ }
+ x.delivered=true;await remember(x)
+ if(!panel.isConnected)return
+ log.textContent='';render();postScene(x,true)
+}
 function render(){
 if(!panel.isConnected)return
 all('[data-method]').forEach((b,i)=>{b.setAttribute('aria-pressed',tab===i);b.onclick=()=>{if(working)return;tab=i;log.textContent='';$('#result').replaceChildren();render()}})
@@ -1962,12 +2150,14 @@ panel.innerHTML=btn('image',t('jpg'))+btn('export',t('html'),'soft')+tip(still+t
 action('#image',async()=>{let jpg=await poster(x);if(!jpg||!panel.isConnected)return;download(new File([await (await fetch(jpg)).blob()],'PostcardSwap.jpg',{type:'image/jpeg'}));$('#result').innerHTML='<p class="muted">'+t('fallbackSave')+'</p><img style="width:100%" alt="'+t('image')+'" src="'+jpg+'">';$('#result').scrollIntoView({block:'start'})})
 action('#export',()=>download(createFile(x)))
 }else if(tab===1){
-panel.innerHTML=(replying&&online?tip(t('replyHint')):'')+(online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t(replying?'replyCopy':'copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+(x.ownerToken?btn('revoke',t('revoke'),'soft')+tip(t('localManage')):''):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead')))
+panel.innerHTML=replyOptions()+(online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t(replying?'replyCopy':'copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+(x.ownerToken?btn('revoke',t('revoke'),'soft')+tip(t('localManage')):''):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead')))
+action('#deliverReply',deliverReply)
+if($('#deliverReply'))$('#deliverReply').disabled=working
 action('#fallback',()=>{tab=0;render()})
 action('#gen',gen)
 action('#copy',async()=>{try{await navigator.clipboard.writeText(letterURL(x));notice(t('copied'))}catch{$('#url').select();log.textContent=t('copyManual')}})
 action('#share',()=>navigator.share({title:t('inbox'),url:letterURL(x)}))
-action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});delete x.key;delete x.ownerToken;delete x.gallery;delete x.review;await remember(x);render();notice(t('revoked'))})
+action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});revision++;clearTimeout(pollId);delete x.key;delete x.ownerToken;delete x.gallery;delete x.review;delete x.checking;delete x.delivered;await remember(x);refreshCard();render();notice(t('revoked'))})
 }else{
 panel.innerHTML='<label for="email">'+t('emailTo')+'</label><input type="email" id="email" maxlength="254" autocomplete="off" required placeholder="friend@example.com" value="'+esc(addr)+'">'+(online&&!x.key?tip(t('mailUpload'))+btn('gen',t('generate')):online&&x.key?tip(t('mailInfo'))+(service.email?btn('deliver',t('mailConfirm')):'')+btn('draft',t('ownMail'),service.email?'soft':'dark'):tip(t('offlineMail')+still)+btn('eml',t('eml'))+btn('draft',t('manual'),'soft'))
 const input=$('#email');input.oninput=()=>{addr=input.value.trim();input.setCustomValidity('')}
@@ -1977,44 +2167,68 @@ action('#draft',()=>{if(valid())location.href=mailDraft(x,addr)})
 action('#eml',async()=>{if(!valid())return;const dest=addr,jpg=await poster(x);if(jpg&&panel.isConnected){download(eml(x,dest,jpg));notice(t('draftSaved'))}})
 action('#deliver',async()=>{if(!valid()||!confirm(t('confirmTo')+addr+t('question')))return;const receipt=await manage(x,'email',{address:addr,confirm:true,locale});if(receipt.accepted){panel.innerHTML=tip(t('accepted'));addr=''}})
 }
+renderPermit()
+}
+function renderPermit(){
 if(x.key&&!x.ownerToken){permit.innerHTML=tip(t('ownerOnly'));return}
 const review=x.gallery?'approved':x.review==='pending'?'pending':x.review==='rejected'?'rejected':'private'
 const active=review==='approved'||review==='pending'
-const statusText={approved:t('published'),pending:t('reviewPending'),rejected:t('reviewRejected'),private:''}[review]
+const statusText={approved:t('published'),pending:x.checking?automatic:t('reviewPending'),rejected:t('reviewRejected'),private:''}[review]
 permit.innerHTML=(x.key&&unsavedAccess.has(x)?tip(t('lostAccess')):'')+
  '<div id="reviewStatus" data-review="'+review+'" role="status" '+(statusText?'':'hidden')+'>'+statusText+'</div>'+
  '<label><input id="public" type="checkbox" '+(active?'checked':'')+'>'+t('allow')+'</label>'+
  tip(online?t('publicInfo')+' '+t('hideDrawing'):t('localOnly'))+'<div id="approve" hidden></div>'
+$('#public').disabled=working
 $('#public').onchange=e=>{
  const yes=e.target.checked,box=$('#approve');box.hidden=yes===active
  if(box.hidden){box.replaceChildren();return}
  const consent=yes?tip(t('aiConsent')+' '+(x.video||!service.ai?t('manualConsent'):'')):''
  box.innerHTML=online?consent+btn('apply',yes?t('authorize'):review==='pending'?t('reviewCancel'):t('unpublish'),'soft'):tip(t('previewOnly'))
  action('#apply',async()=>{
-  if(yes)await upload(x)
-  if(panel.isConnected)log.textContent=t('reviewBusy')
+  if(yes)await ensureLink('publish')
+  if(panel.isConnected)log.textContent=yes?words('正在提交公开申请，链接已可使用。','Submitting for review. Your link is ready.'):t('reviewBusy')
   const status=await manage(x,'visibility',yes?{publish:true,consent:true,policy:'public-v2'}:{publish:false,consent:false})
+   revision++;clearTimeout(pollId);pollStep=0
   await updateReview(status)
   if(!panel.isConnected)return
   log.textContent=''
   const msg=yes?(x.gallery?'published':x.review==='rejected'?'reviewRejected':'reviewPending'):(review==='pending'?'reviewCancelled':'unpublished')
-  notice(t(msg))
+   if(!x.checking)notice(t(msg))
  })
 }
 }
 async function updateReview(status){
  x.gallery=status.gallery||null
  x.review=status.review||(x.gallery?'approved':'private')
+ x.checking=x.review==='pending'&&status.checking===true
+ if(panel.isConnected)renderPermit()
  await remember(x)
- if(panel.isConnected)render()
+ if(x.checking&&panel.isConnected)schedulePoll()
+}
+function schedulePoll(){
+ clearTimeout(pollId)
+ const delays=[1400,2000,3200,4800,7000,10000,12000,10000]
+ if(!x.checking||!x.key||!panel.isConnected||pollStep>=delays.length)return
+ const key=x.key,seq=revision
+ pollId=setTimeout(async()=>{
+  if(!panel.isConnected||!x.checking||seq!==revision||key!==x.key)return
+  if(working||!$('#approve')?.hidden){pollStep--;return schedulePoll()}
+  try{
+   const status=await manage(x,'status',{})
+   if(!panel.isConnected||seq!==revision||key!==x.key)return
+   if(working||!$('#approve')?.hidden){pollStep--;return schedulePoll()}
+   if(status.checking){schedulePoll();return}
+   await updateReview(status)
+  }catch{if(panel.isConnected&&seq===revision)schedulePoll()}
+ },delays[pollStep++])
 }
 render()
 if(online&&x.key&&x.ownerToken){
- const key=x.key,checkbox=$('#public')
+ const key=x.key,checkbox=$('#public'),seq=revision
  if(checkbox)checkbox.disabled=true
  manage(x,'status',{}).then(status=>{
-  if(panel.isConnected&&x.key===key&&!working)return updateReview(status)
- }).catch(()=>{if(panel.isConnected&&x.key===key&&!working)log.textContent=t('refreshFailed')})
+  if(panel.isConnected&&x.key===key&&revision===seq&&$('#approve')?.hidden)return updateReview(status)
+ }).catch(()=>{if(panel.isConnected&&x.key===key&&!working){log.textContent=t('refreshFailed');schedulePoll()}})
  .finally(()=>{if(checkbox)checkbox.disabled=false})
 }
 }
@@ -2100,12 +2314,94 @@ if(!m)return
 const code=m[1]
 try{
 const a=await api('cards/'+code)
-guest={...a,...remoteInk(a,'/api/cards/'+code),id:'received'+code,src:'/api/cards/'+code+'/media'}
+if(location.hash!==m[0])return
+guest=arrived(a,code)
 showLetter(guest)
 }catch{guest=null;noLetter()}}
+const mailboxArt="<div class=\"ps-mailart\" aria-hidden=\"true\">\n<svg viewBox=\"0 0 260 210\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n<clipPath id=\"psm26-slot\" clipPathUnits=\"userSpaceOnUse\"><rect x=\"-160\" y=\"-150\" width=\"580\" height=\"234\"/></clipPath>\n<linearGradient id=\"psm26-shell\"><stop stop-color=\"#862c2a\"/><stop offset=\".09\" stop-color=\"#da4530\"/><stop offset=\".23\" stop-color=\"#f46140\"/><stop offset=\".47\" stop-color=\"#e3482c\"/><stop offset=\".77\" stop-color=\"#ca3724\"/><stop offset=\".94\" stop-color=\"#932b23\"/><stop offset=\"1\" stop-color=\"#702629\"/></linearGradient>\n<linearGradient id=\"psm26-visor\" x1=\"0\" y1=\"0\" x2=\".14\" y2=\"1\"><stop stop-color=\"#fc9364\"/><stop offset=\".45\" stop-color=\"#ed5937\"/><stop offset=\".85\" stop-color=\"#cd3827\"/><stop offset=\"1\" stop-color=\"#8d3027\"/></linearGradient>\n<linearGradient id=\"psm26-letter\" x1=\"0\" y1=\"0\" x2=\".3\" y2=\"1\"><stop stop-color=\"#fffdf1\"/><stop offset=\".8\" stop-color=\"#ffefc7\"/><stop offset=\"1\" stop-color=\"#ecd4a9\"/></linearGradient>\n<linearGradient id=\"psm26-gold\" x2=\".3\" y2=\"1\"><stop stop-color=\"#ffeab0\"/><stop offset=\".5\" stop-color=\"#ffd675\"/><stop offset=\"1\" stop-color=\"#edab55\"/></linearGradient>\n<pattern id=\"psm26-air\" width=\"21\" height=\"21\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(32)\"><path d=\"M3 0v21\" stroke=\"#c74733\" stroke-width=\"6\"/><path d=\"M13.5 0v21\" stroke=\"#426078\" stroke-width=\"6\"/></pattern>\n<pattern id=\"psm26-grain\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><circle cx=\".8\" cy=\".8\" r=\".55\" fill=\"#551b19\"/><circle cx=\"3.3\" cy=\"3.3\" r=\".55\" fill=\"#551b19\"/></pattern>\n<g id=\"psm26-daisy\"><path d=\"M0 0Q-8-12-1-13T1-2Q9-13 12-7T2 0Q15 1 10 7T1 2Q7 14 0 13T-1 2Q-9 13-12 6T-2 0Q-16-1-11-7T0 0Z\" fill=\"#fffdf1\" stroke=\"#c8954f\" stroke-width=\".65\"/><circle r=\"4.3\" fill=\"#e8a233\"/><path d=\"M-2-1l2-1\" stroke=\"#ffe696\" stroke-width=\"2.6\"/></g>\n<g id=\"psm26-star\"><path d=\"M0-8Q1-1 6 0Q.8 1 0 8Q-1 1-6 0Q-1-1 0-8\" fill=\"#e3a13a\"/></g>\n</defs>\n<g class=\"psm26-scene\">\n<ellipse cx=\"130\" cy=\"193\" rx=\"95\" ry=\"8\" fill=\"#766237\" opacity=\".10\"/>\n<ellipse cx=\"131\" cy=\"192\" rx=\"70\" ry=\"5.7\" fill=\"#432727\" opacity=\".14\"/>\n<g fill=\"#436c51\">\n<path d=\"M76 181Q47 157 52 131Q71 139 74 164Q68 137 78 121Q91 151 76 181M188 182Q177 136 209 114Q213 138 196 157Q207 144 224 142Q220 166 188 182\"/>\n<path fill=\"#809452\" d=\"M68 175Q35 171 30 137Q53 143 68 175M193 181Q202 161 236 158Q223 186 193 181M196 145Q186 119 194 109Q204 118 196 145\"/>\n<path d=\"M64 171Q42 150 38 146M80 180Q57 157 55 140M193 172Q213 168 227 163M194 156Q203 136 205 124\" stroke=\"#e1ca77\" stroke-width=\"1.2\" opacity=\".8\"/>\n<path d=\"M49 184Q31 189 23 172Q40 169 49 184M196 186Q218 171 231 186Q217 194 196 186\"/>\n<path d=\"M54 186Q43 149 17 154Q39 181 54 186\" fill=\"#6b844a\"/>\n</g>\n<g stroke=\"#762921\" stroke-width=\"1.6\">\n<path d=\"M74 82L75 178Q75 186 84 187H176Q185 186 185 178L186 82Z\" fill=\"url(#psm26-shell)\"/>\n<path d=\"M76 87H184V183H76z\" fill=\"url(#psm26-grain)\" stroke=\"none\" opacity=\".19\"/>\n<path d=\"M79 100V167\" stroke=\"#ffb07a\" stroke-width=\"1.1\" opacity=\".58\"/>\n<path d=\"M83 100V166\" stroke=\"#ffc18e\" stroke-width=\"3.4\" opacity=\".36\"/>\n<path d=\"M175 99V168\" stroke=\"#752117\" stroke-width=\"4\" opacity=\".35\"/>\n<path d=\"M70 173Q129 177 190 173L192 184Q193 191 183 192Q125 195 76 192Q67 191 68 185Z\" fill=\"url(#psm26-shell)\"/>\n<path d=\"M69 185Q126 190 191 185L190 190Q144 197 69 191Z\" fill=\"#4f3f33\" stroke=\"#502722\"/>\n<path d=\"M72 176Q127 180 186 176\" stroke=\"#ffad67\" stroke-width=\"2\"/>\n<path d=\"M87 108Q87 103 93 103H167Q173 103 173 108V163Q173 169 167 169H93Q87 169 87 163Z\" stroke=\"#ffa363\" fill=\"#9c3123\" stroke-width=\"1.15\"/>\n<path d=\"M89 108Q89 105 93 105H166Q170 105 170 108V162Q170 165 166 165H93Q89 165 89 162Z\" fill=\"#d74026\" stroke=\"#8a2924\" stroke-width=\"1\"/>\n<path d=\"M96 110H164V160H96Z\" stroke=\"#ffb567\" stroke-width=\"1.1\"/>\n<path d=\"M90 116v10m0 19v10\" stroke=\"#873021\" stroke-width=\"5\"/>\n<path d=\"M89 115v10m0 19v10\" stroke=\"#f58145\" stroke-width=\"1.6\"/>\n<circle cx=\"163\" cy=\"136\" r=\"3.7\" fill=\"#ffd282\"/><path d=\"M163 135v2.8\" stroke=\"#4b3224\"/>\n<path d=\"M92 94V70C92 32 168 32 168 70V94Z\" fill=\"#a62924\"/>\n<path d=\"M72 86C61 28 197 28 188 86Z\" fill=\"url(#psm26-visor)\"/>\n<path d=\"M77 68Q89 50 115 51\" stroke=\"#ffc79c\" stroke-width=\"3.5\"/>\n<path d=\"M70 94H190L185 101H75Z\" fill=\"#7e261f\" opacity=\".56\" stroke=\"none\"/>\n<path d=\"M69 69Q129 65 191 69L193 91Q192 96 185 96H75Q68 96 67 91Z\" fill=\"url(#psm26-shell)\"/>\n<rect x=\"75\" y=\"73\" width=\"110\" height=\"16\" rx=\"5\" fill=\"#5a2927\" stroke=\"#ff9660\"/>\n<rect x=\"77\" y=\"75\" width=\"106\" height=\"11\" rx=\"4\" fill=\"#3b2626\" stroke=\"none\"/>\n<path d=\"M70 92Q112 95 187 92\" stroke=\"#f67d52\" stroke-width=\"2\"/>\n</g>\n<g transform=\"rotate(-9 127 134)\">\n<path d=\"M114 143Q117 150 113 154M138 145Q143 153 140 156M115 146Q126 155 140 147\" stroke=\"#9a3123\" stroke-width=\"3\"/>\n<path d=\"M114 142Q117 149 113 153M138 144Q143 152 140 155M115 145Q126 154 140 146\" stroke=\"#f7c479\" stroke-width=\"2.1\"/>\n<path d=\"M107 126Q117 128 117 136C117 154 142 152 141 137Q140 124 127 127Q117 130 119 138C120 146 131 147 134 138C137 132 134 126 147 119L153 139Q143 137 140 141C133 156 114 153 111 138Q110 132 106 131Z\" fill=\"#8b3026\" transform=\"translate(1 1.8)\"/>\n<path d=\"M107 126Q117 128 117 136C117 154 142 152 141 137Q140 124 127 127Q117 130 119 138C120 146 131 147 134 138C137 132 134 126 147 119L153 139Q143 137 140 141C133 156 114 153 111 138Q110 132 106 131Z\" fill=\"url(#psm26-gold)\" stroke=\"#a73a22\" stroke-width=\".8\"/>\n<path d=\"M146 119l7 20m-47-14-1 7\" stroke=\"#ffe19b\" stroke-width=\"3\"/>\n<path d=\"M116 133Q122 121 134 126\" stroke=\"#fff1b9\" stroke-width=\"1.5\"/>\n</g>\n<g class=\"psm26-sprig\">\n<path d=\"M75 190Q68 164 55 161M82 190Q64 185 48 187M185 187Q196 151 212 135\" stroke=\"#476848\" stroke-width=\"2\"/>\n<path d=\"M72 185Q61 153 35 163Q43 182 72 185M79 189Q65 177 45 191Q56 201 79 189M76 189Q75 165 85 165Q91 178 76 189\" fill=\"#557d53\"/>\n<path d=\"M182 190Q168 174 178 162Q190 169 182 190M186 191Q185 164 209 159Q206 175 186 191M191 190Q208 175 224 190Q210 199 191 190\" fill=\"#59794d\"/>\n<path d=\"M68 184L44 166M83 170L78 184M73 189L54 191M187 188L204 165M194 189H215\" stroke=\"#dfc872\" stroke-width=\"1\" opacity=\".75\"/>\n<use href=\"#psm26-daisy\" transform=\"translate(55 158) rotate(17) scale(.9)\"/><use href=\"#psm26-daisy\" transform=\"translate(38 179) rotate(-8) scale(.52)\"/>\n<use href=\"#psm26-daisy\" transform=\"translate(195 167) rotate(-18) scale(.82)\"/><use href=\"#psm26-daisy\" transform=\"translate(216 137) rotate(13) scale(.66)\"/>\n</g>\n<g class=\"psm26-sparks\">\n<use href=\"#psm26-star\" transform=\"translate(45 83) scale(1.12)\"/><use href=\"#psm26-star\" transform=\"translate(218 57) scale(.78)\"/><use href=\"#psm26-star\" transform=\"translate(202 47) scale(.47)\"/>\n<path d=\"M55 55l-9-3m14-3-6-8m145 46 11-4m-10 11 7 1\" stroke=\"#bc4731\" stroke-width=\"2.2\"/>\n</g>\n</g>\n<g class=\"psm26-window\">\n<g class=\"psm26-flying\">\n<g transform=\"translate(84 23) rotate(-8 46 34)\">\n<rect width=\"92\" height=\"67\" x=\"1\" y=\"2\" rx=\"3\" fill=\"#5a301f\" opacity=\".25\"/>\n<rect width=\"92\" height=\"67\" rx=\"2.4\" fill=\"url(#psm26-letter)\" stroke=\"#926947\" stroke-width=\"1.1\"/>\n<rect x=\"3\" y=\"3\" width=\"86\" height=\"61\" rx=\".8\" stroke=\"url(#psm26-air)\" stroke-width=\"3.8\"/>\n<path d=\"M5 61L38 31Q45 24 54 31L87 61Z\" fill=\"#fff7df\" stroke=\"#d6ae79\"/>\n<path d=\"M4 7L42 41Q46 45 50 41L89 7\" fill=\"#b7774e\" opacity=\".30\"/>\n<path d=\"M3 5L42 37Q46 41 50 37L89 5\" fill=\"url(#psm26-letter)\" stroke=\"#c39664\" stroke-width=\"1\"/>\n<path d=\"M44 38l-22-18\" stroke=\"#fff9ed\" stroke-width=\"2.1\"/>\n<path d=\"M46 49C43 46 33 39 38 34Q42 30 46 35Q50 29 55 34C60 38 52 46 46 49Z\" fill=\"#a23627\" stroke=\"#922d1f\"/>\n<path d=\"M46 47C41 43 33 37 39 33Q42 31 46 35Q51 29 55 34C58 38 51 44 46 47Z\" fill=\"#de452c\"/>\n<path d=\"M39 37q0-3 3-3\" stroke=\"#ff956d\" stroke-width=\"2\"/>\n</g>\n</g>\n</g>\n<g class=\"psm26-lip\">\n<rect x=\"72\" y=\"84\" width=\"116\" height=\"6\" rx=\"3\" fill=\"#9d3023\" stroke=\"#742521\"/>\n<path d=\"M75 85H185\" stroke=\"#f4794b\" stroke-width=\"2\"/>\n<path d=\"M79 85h28\" stroke=\"#ffac6e\" stroke-width=\"1.4\"/>\n</g>\n</svg>\n</div>"
+function mailSeen(){
+ const data=get('openedReplies')
+ return Array.isArray(data)?data:[]
+}
+function markOpened(id){
+ if(!id)return
+ try{localStorage.setItem('ps1.openedReplies',JSON.stringify([id,...mailSeen().filter(k=>k!==id)].slice(0,300)))}catch{}
+}
+function arrived(a,code){
+ return {...a,...remoteInk(a,'/api/cards/'+code),id:'received'+code,src:'/api/cards/'+code+'/media'}
+}
+async function mailbox(){
+ openPanel(words('我的信箱','My mailbox'),'mailbox','<div class="ps-tray" aria-live="polite"></div><div class="ps-actions"><button class="textlink" id="refreshMail">'+words('再收一次信','Check again')+'</button><button class="textlink" data-act="make">'+t('write')+' ↗</button></div><p class="ps-instructions">'+words('用寄信时的浏览器来收信，清除网站数据会丢失收信凭据。拿到分享链接的人都能回寄，请留意陌生来信。','Check on the browser you sent from. Clearing site data removes access. Anyone with the link can reply, so take care with unfamiliar mail.')+'</p>')
+ const tray=$('.ps-tray'),refresh=$('#refreshMail')
+ refresh.onclick=mailbox
+ refresh.disabled=true
+ const cards=mine.filter(x=>x.key&&x.ownerToken),letters=[]
+ const read=new Set(mailSeen())
+ let misses=0
+ const pending=()=>{tray.innerHTML='<div class="ps-empty">'+mailboxArt+'<p>'+words('正在收信…','Collecting replies…')+'</p></div>'}
+ pending()
+ if(service.online){
+  async function check(){
+   while(tray.isConnected&&pop.open&&cards.length){
+    const x=cards.shift()
+    try{
+     const {replies}=await manage(x,'replies',{})
+     if(!Array.isArray(replies))throw Error()
+     for(const r of replies)if(/^[a-f0-9]{32}$/.test(r.key)&&Number.isFinite(r.at)){
+      letters.push({...r,parent:x,id:x.id+'.'+r.at})
+     }
+
+    }catch{misses++}
+   }
+  }
+  await Promise.all([check(),check(),check()])
+ }
+ if(!tray.isConnected||!pop.open)return
+ refresh.disabled=false
+ letters.sort((a,b)=>b.at-a.at)
+ const retry=words('有些信还没查到，请稍后再试。','Some replies could not be checked. Try again later.')
+ if(!letters.length){
+  const empty=!service.online||misses?words('暂时连不上邮局','Could not reach the post office'):words('还没有回信','No replies yet')
+  tray.innerHTML='<div class="ps-empty">'+mailboxArt+'<h3>'+empty+'</h3><p>'+(!service.online||misses?retry:words('把明信片链接发给朋友。对方拆信后点「回寄一张」，写完选择「投回对方信箱」，回信就会出现在这里。','Share a postcard link. Your friend can open it, write a reply and select “Deliver to their mailbox” to send it here.'))+'</p></div>'
+  return
+ }
+ const envelope='<svg viewBox="0 0 50 40" aria-hidden="true"><g stroke="#814430" stroke-width="1.4"><rect x="2" y="5" width="46" height="30" rx="2" fill="#eace9e"/><path fill="#fff5dc" d="M3 34l22-18 22 18M3 6l22 19 22-19Z"/></g><circle cx="25" cy="23" r="4" fill="#ac3c2c"/></svg>'
+ tray.innerHTML=(misses?'<p class="ps-warn">'+retry+'</p>':'')+letters.map(r=>{
+  const when=new Date(r.at).toLocaleString(locale==='zh'?'zh-CN':'en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+  const recipient=esc(r.parent.to||r.parent.place||t('friend'))
+  return '<button class="ps-reply">'+envelope+'<span><strong>'+words('回信 · 原卡寄给「'+recipient+'」','Reply to your card for '+recipient)+'</strong><small>'+esc(when)+'</small></span><em>'+(read.has(r.id)?words('再读','Read'):words('未读','New'))+' ↗</em></button>'
+ }).join('')
+ let reading=false
+ all('.ps-reply',tray).forEach((b,i)=>b.onclick=async()=>{
+  if(reading)return
+  const r=letters[i];reading=true;b.disabled=true
+  try{
+   const a=await api('cards/'+r.key)
+   if(!tray.isConnected||!pop.open)return
+   guest=arrived(a,r.key)
+   guest.receipt=r.id
+   showLetter(guest)
+  }catch{if(tray.isConnected)notice(words('暂时打不开这封回信，请刷新信箱。','Could not open this reply. Check your mailbox again.'))}
+  finally{b.disabled=false;reading=false}
+ })
+}
+$('#mailbox').onclick=mailbox
 function showLetter(a){
-openPanel(t('inbox'),'inbox','<div class="letterOpen">'+symbol(2)+'<h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
-$('#openCard').onclick=()=>{pop.close();seen=[];stack=[];display(guest);if(!reduced)current.animate([{opacity:0,transform:'translateY(50px) rotate(5deg)'},{opacity:1,transform:'none'}],{duration:600});history.replaceState(null,'',location.pathname)}
+ openPanel(t('inbox'),'inbox','<div class="letterOpen ps-incoming"><button class="ps-open-art" aria-label="'+esc(t('open'))+'">'+mailboxArt+'</button><h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
+ const packet=$('.ps-incoming')
+ const open=()=>{
+  if(packet.classList.contains('is-opening'))return
+  packet.classList.add('is-opening')
+  const finish=()=>{
+   if(!packet.isConnected||!pop.open||a!==guest)return
+   markOpened(a.receipt)
+   pop.close();seen=[];stack=[];display(a)
+   if(!reduced)current.animate([{opacity:0,transform:'translateY(42px) rotate(5deg) scale(.87)'},{opacity:1,transform:'none'}],{duration:540,easing:'cubic-bezier(.17,.76,.27,1)'})
+   if(location.hash.startsWith('#card/'))history.replaceState(null,'',location.pathname+location.search)
+  }
+  if(reduced)finish();else setTimeout(finish,850)
+ }
+ $('#openCard').onclick=open;$('.ps-open-art').onclick=open
 }
 function noLetter(){openPanel(t('closed'),'inbox','<p>'+t('check')+'</p>')}
 async function connect(){

@@ -66,15 +66,16 @@ export async function moderate(env,key,m){
     const imgs=[['media',m.type]]
     if(m.ink)imgs.push(['back','image/png'])
     if(m.overlay)imgs.push(['front','image/png'])
-    const images=[]
+    // At most three immutable, server-selected layers. Fetch concurrently,
+    // then validate every layer before allocating any base64 strings.
+    const layers=await Promise.all(imgs.map(([part])=>env.CARDS.get(part+'/'+key,'arrayBuffer')))
     let total=0
-    for(const [part,type] of imgs){
-      const bytes=await env.CARDS.get(part+'/'+key,'arrayBuffer')
+    for(const [i,bytes] of layers.entries()){
       if(!bytes?.byteLength)return hold('ai_unavailable')
       total+=bytes.byteLength
-      if(bytes.byteLength>4*1024*1024||total>8*1024*1024||!isStill(bytes,type))return hold('unsupported')
-      images.push(embedded(bytes,type))
+      if(bytes.byteLength>4*1024*1024||total>8*1024*1024||!isStill(bytes,imgs[i][1]))return hold('unsupported')
     }
+    const images=layers.map((bytes,i)=>embedded(bytes,imgs[i][1]))
     const {note,from,place,date}=m
     let timer
     try{

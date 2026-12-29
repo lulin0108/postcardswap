@@ -3,7 +3,16 @@
 const MiB=1024*1024
 export const limits={maxCards:50,maxBytes:64*MiB,maxStored:700*MiB,maxReviews:60}
 const id=()=>crypto.randomUUID().replaceAll('-','')
-const state=row=>({review:row?.ticket&&row.review==='approved'?'pending':row?.review||'private',gallery:row?.review==='approved'&&!row.ticket?row.alias:null})
+// A lost background task becomes eligible for manual review. Keep the
+// sender's optional polling hint in sync with the moderation queue.
+const checkingMs=45000
+const maxReplies=50
+function state(row){
+  const review=row?.ticket&&row.review==='approved'?'pending':row?.review||'private'
+  const result={review,gallery:review==='approved'?row.alias:null}
+  if(review==='pending'&&!row.ticket&&row.reason==='checking'&&row.requested>=Date.now()-checkingMs)result.checking=true
+  return result
+}
 
 export class SafetyDesk {
   constructor(ctx) {
@@ -21,6 +30,8 @@ export class SafetyDesk {
       complaint TEXT, reported INTEGER, reports INTEGER DEFAULT 0)`)
     this.exec('CREATE INDEX IF NOT EXISTS wall ON records(review,requested)')
     this.exec('CREATE INDEX IF NOT EXISTS reports ON records(reported)')
+    this.exec('CREATE TABLE IF NOT EXISTS deliveries (reply TEXT PRIMARY KEY, parent TEXT, at INTEGER NOT NULL)')
+    this.exec('CREATE INDEX IF NOT EXISTS inbox ON deliveries(parent,at DESC)')
   }
   async fetch(req) {
     const data=await req.json()
@@ -37,7 +48,7 @@ export class SafetyDesk {
     const {cards,bytes,reviews,stored}=cur
     return {...limits,cards,bytes,reviews,stored}
   }
-  dispatch({op,key,bytes,video,alias,caseId,decision,reason,application,verdict}) {
+  dispatch({op,key,bytes,video,alias,caseId,decision,reason,application,verdict,parent,allow}) {
     const now=Date.now(),run=this.exec,get=this.one
     const lookup=()=>get('SELECT * FROM records WHERE k=?',key)
     if(op==='reserve'){
@@ -56,11 +67,33 @@ export class SafetyDesk {
       // A missing row is allowed for pre-migration private links only.
       return row?.removed||(alias&&(!row||!state(row).gallery))?{}:{key:row?.k||key,...state(row)}
     }
+    if(op==='deliver'){
+      // Both private IDs must still be active at commit time. Concurrent
+      // requests can neither double-deliver nor redirect the same reply.
+      const prior=get('SELECT parent FROM deliveries WHERE reply=?',key)
+      if(!allow&&!prior)return {limited:true}
+      if(prior&&prior.parent!==parent)return {conflict:true}
+      const active=get(`SELECT count(*) AS n FROM records WHERE k IN (?,?)
+        AND size>0 AND removed=0 AND ticket IS NULL`,key,parent)
+      if(active.n!==2)return {missing:true}
+      if(!prior){
+        if(get('SELECT count(*) AS n FROM deliveries WHERE parent=?',parent).n>=maxReplies)return {limited:true}
+        run('INSERT INTO deliveries(reply,parent,at) VALUES(?,?,?)',key,parent,now)
+      }
+      return {delivered:true}
+    }
+    if(op==='replies'){
+      const replies=run(`SELECT d.reply AS key,d.at FROM deliveries d
+        JOIN records p ON p.k=d.parent JOIN records r ON r.k=d.reply
+        WHERE d.parent=? AND p.removed=0 AND r.removed=0 AND p.ticket IS NULL AND r.ticket IS NULL
+        ORDER BY d.at DESC,d.rowid DESC LIMIT ?`,key,maxReplies).toArray()
+      return {replies}
+    }
     if(op==='queue'){
       const complaints=run(`SELECT ticket AS id,'report' AS kind,complaint AS reason,reported AS createdAt,
         video,reports AS count FROM records WHERE reported IS NOT NULL ORDER BY reported LIMIT 100`).toArray()
       const pending=run(`SELECT application AS id,'review' AS kind,reason,requested AS createdAt,video,1 AS count
-        FROM records WHERE review='pending' AND ticket IS NULL AND (reason!='checking' OR requested<?) ORDER BY requested LIMIT 100`,now-45000).toArray()
+        FROM records WHERE review='pending' AND ticket IS NULL AND (reason!='checking' OR requested<?) ORDER BY requested LIMIT 100`,now-checkingMs).toArray()
       return {quota:this.usage(now),items:[...complaints,...pending].map(x=>({...x,reason:x.reason==='checking'?'ai_unavailable':x.reason,video:!!x.video}))}
     }
     if(op==='case'||op==='resolve'){
@@ -95,6 +128,10 @@ export class SafetyDesk {
     if(row.removed)return {missing:true}
     if(op==='remove'){
       // Pin the denial even if KV still serves cached files after deletion.
+      run('DELETE FROM deliveries WHERE reply=?',key)
+      // Forget this address without permitting a previously delivered card
+      // to be sent to another original card.
+      run('UPDATE deliveries SET parent=NULL WHERE parent=?',key)
       run(`UPDATE records SET removed=1,review='private',alias=NULL,application=NULL,
         ticket=NULL,reported=NULL,reason=NULL,complaint=NULL WHERE k=?`,key)
       return {ok:true,key}

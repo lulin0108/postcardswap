@@ -107,7 +107,12 @@ async function admin(req,env,k,action){
   const m=await env.CARDS.get(metaKey(key),'json')
   return m?readCard(req,env.CARDS,key,m,action):fail('未找到卡片',404)
 }
-async function route(req,env){
+async function finishReview(env,key,m,application){
+  const outcome=await moderate(env,key,m)
+  // The desk only applies this result if the same request is still pending.
+  return desk(env,'finish',{key,application,...outcome})
+}
+async function route(req,env,ctx){
   const u=new URL(req.url),p=u.pathname,read=req.method==='GET',r=env.CARDS
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(req)
   if(!r||!env.CARD_LIMIT||!env.SAFETY)return fail('云端分享尚未配置',503)
@@ -146,7 +151,7 @@ async function route(req,env){
         }else{m=JSON.parse(decodeURIComponent(req.headers.get('X-Card')));payload=await req.arrayBuffer()}
       }catch{return fail('卡片信息有误')}
       if(!mime.includes(type)||!validMedia(payload,type)||!payload.byteLength||payload.byteLength>25*1024*1024)return fail('文件格式或大小不符合要求')
-      if(!m||!Number.isInteger(m.stamp)||m.stamp<0||m.stamp>3)return fail('请检查邮票')
+      if(!m||!Number.isInteger(m.stamp)||m.stamp<0||m.stamp>15)return fail('请检查邮票')
       const data={stamp:m.stamp,video:type.startsWith('video/'),type,ink:mult,overlay:!!front,plain:m.plain===true}
       for(const [field,max] of Object.entries({place:24,date:30,note:120,from:18,to:18})){
         if(typeof m[field]!=='string'||m[field].length>max)return fail('请检查卡片文字')
@@ -196,7 +201,25 @@ async function route(req,env){
       return result.ok?response({ok:true}):fail('卡片已撤回',404)
     }
     if(!await isCreator(req,m,env))return fail('只能在创建这张卡的浏览器中管理',403)
-    if(action==='status')return response({gallery:entry.gallery,review:entry.review})
+    // A link identifies the original card, never its owner's inbox. Only
+    // per-card credentials can read replies or opt a reply into delivery.
+    if(action==='replies'||action==='deliver'){
+      if(!m.ownerHash)return fail('需要这张卡的管理凭据',403)
+      if(action==='replies')return response(await desk(env,'replies',{key}))
+      const data=await req.json().catch(()=>null)
+      const parent=data?.parent
+      if(data?.consent!==true||typeof parent!=='string'||!cardID.test(parent)||parent===key)
+        return fail('请确认回寄授权与原信链接')
+      const allow=await allowed(req,env,'deliver')
+      // Rate-limited retries can confirm an existing delivery only. They
+      // neither read a new target from KV nor create any relationship.
+      if(allow&&!(await r.get(metaKey(parent),'json'))?.ownerHash)return fail('无法投递这封回信',404)
+      const result=await desk(env,'deliver',{key,parent,allow})
+      if(result.limited)return fail('回寄太频繁或信箱已满',429)
+      if(result.conflict)return fail('这张卡已回寄给其他人',409)
+      return result.delivered?response({delivered:true}):fail('无法投递这封回信',404)
+    }
+    if(action==='status')return response({gallery:entry.gallery,review:entry.review,checking:entry.checking})
     if(action==='revoke'){
       await desk(env,'remove',{key})
       return erase(env,key)
@@ -212,8 +235,17 @@ async function route(req,env){
       const result=await desk(env,'apply',{key,video:!!m.video})
       if(result.missing)return fail('卡片已撤回',404)
       if(!result.application)return response(result)
-      const outcome=await moderate(env,key,m)
-      const published=await desk(env,'finish',{key,application:result.application,...outcome})
+      // Consent has been checked and the desk has persisted this application.
+      // Complete the review even if the sender closes the page immediately.
+      const task=finishReview(env,key,m,result.application)
+      if(typeof ctx?.waitUntil==='function'){
+        ctx.waitUntil(task.catch(()=>{
+          // A failed final write stays private and enters the manual queue.
+          console.error('Postcard review could not be recorded')
+        }))
+        return response({review:'pending',gallery:null,checking:true},202)
+      }
+      const published=await task
       return published.missing?fail('卡片已撤回',404):response(published)
     }
     if(action==='email'){
@@ -230,7 +262,7 @@ async function route(req,env){
   }
   return fail('没有这个操作',404)
 }
-export default {async fetch(req,env){try{return await route(req,env)}catch(err){
+export default {async fetch(req,env,ctx){try{return await route(req,env,ctx)}catch(err){
   const status=/429|limit exceeded|too many requests/i.test(String(err))?429:503
   return fail('暂时无法确认操作结果，请稍后检查',status)
 }}}
