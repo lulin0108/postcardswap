@@ -1,6 +1,8 @@
 # PostcardSwap
 
-PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links, an opt-in public collection and optional email delivery. The current beta requires a sender code for uploads. Recipients can open a link without an account.
+PostcardSwap lets you write, save and share photo or video postcards. Open `dist/index.html` for the offline editor. The Worker adds unlisted links and an opt-in gallery. Open a received link and choose Reply. Only the sender's signature is copied to the new recipient field. Generate a fresh link and share it through chat or your own mail app. There are no accounts or automatic inboxes.
+
+打开朋友发来的链接，拆信后点「回寄一张」。收件人栏会填入对方的署名，可以自行修改。写好后点「生成链接」，把回信链接发回原来的聊天窗口，或用自己的邮箱发送。回信和来信是两张独立的卡片，默认都不进公共卡墙。
 
 ## Travel journal / 旅行手帐
 
@@ -26,24 +28,24 @@ Choose a photo or start with a blank card. Both sides support pen, highlighter, 
 
 在「明信片册 → 我写的 → 分享与管理 → 编辑副本」中可以继续修改这版保存的卡片。编辑记录只保存在当前浏览器。收件人会看到最终笔迹和文字，无法从收信链接取回原始笔画。公开展示会隐藏收件人栏与邮箱，画面中手写的姓名仍可见。
 
-For local tests, run `node tests/drawing.cjs` with Playwright and Chromium. The drawing test exercises a mouse and an emulated touch screen. The sharing test uses simulated storage and email delivery.
+For local tests, run `node tests/drawing.cjs` with Playwright and Chromium. The drawing test exercises a mouse and an emulated touch screen. The sharing test uses simulated storage and checks email drafts without sending any messages.
 
 ## Languages / 语言
 
 The interface, seven sample notes and email templates are available in Simplified Chinese and English. The browser sets the initial language. A manual choice on the home or arrival screen is remembered on that device. Personal notes keep their original wording.
 
-首访按浏览器首选语言选择中文或英文。首页和拆信页都可以切换语言。收件人的界面独立于寄件人，邮件通知跟随寄件界面。用户填写的姓名、地点和留言保留原文。
+首访按浏览器首选语言选择中文或英文。首页和拆信页都可以切换语言。收件人的界面独立于寄件人，邮件草稿跟随寄件界面。用户填写的姓名、地点和留言保留原文。
 
-新增语言时，先在 `dist/index.html` 的 `strings` 中补齐同名文案，再扩展语言选择与回退逻辑、`worker.mjs` 的通知模板和 `tests/sharing.cjs` 的跨语言拆信测试。无须复制整套页面。
+新增语言时，先在 `dist/index.html` 的 `strings` 中补齐同名文案，再扩展语言选择与回退逻辑和 `tests/sharing.cjs` 的跨语言拆信测试。无须复制整套页面。
 
 ## 部署到 Workers Free
 
-内测使用 Cloudflare Workers 和 Workers KV，页面与 API 一起部署。打开 `dist/index.html` 仍可离线制作和保存卡片。仓库中不保存寄件码，无需开通 R2。
+内测使用 Cloudflare Workers 和 Workers KV，页面与 API 一起部署。打开 `dist/index.html` 仍可离线制作和保存卡片。无需开通 R2，也无需设置共享密码。
 
 1. 在 Cloudflare 的 Workers & Pages 选择 Create application，导入 GitHub 仓库 `lulin0108/postcardswap`。使用 Workers 项目，名称为 `postcardswap`。选择 main 分支和仓库根目录。静态资源已在 dist 中，构建命令留空，部署命令用 `npx wrangler deploy`。
 2. 首次部署时，Wrangler 根据 `wrangler.jsonc` 自动创建 KV 命名空间并绑定为 `CARDS`。部署后检查 Worker 的 Bindings 是否有 CARDS。若手动选择已有命名空间，须为本项目单独创建并在配置中固定其 ID。修改绑定前确认原数据仍能读取。
-3. 在 Worker 的 Settings → Variables and Secrets 添加 `POST_KEY`，类型选 Secret，值使用密码管理器生成的长随机字符串，保存并部署。只有站点维护者用它上传和管理卡片，收件人不需要寄件码。未绑定 KV 或未设置密钥时仅提供本地功能。
-4. 打开 Worker 网址下的 `/api/status`，确认 online 为 true。未启用代发时 email 为 false，仍可复制链接或用自己的邮箱分享。内测先不配置代发服务。
+3. 使用 Wrangler 4.36 或更新版本。检查配置中的 CARD_LIMIT 是否已绑定，当前对同一网络出口的创建请求设置每 60 秒约 4 次的限制。同一 Wi-Fi 下的用户可能共用限额，稍后可以重试。这个限制在各 Cloudflare 节点分别生效，不能保证总用量。参见 [Cloudflare 速率限制说明](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)。
+4. 检查 /api/status 是否返回 online 为 true、sharing 为 per-card。email 为 false 表示没有启用后台代发。前端仍支持打开本机邮件应用。
 5. 先用不含隐私的测试照片生成链接，换一个浏览器打开，确认卡片正反面正确。依次测试公开授权、取消公开和撤销链接。KV 跨地区同步可能需要 60 秒或更久，撤回后旧副本可能暂时可见。
 
 ## 免费版容量
@@ -55,12 +57,12 @@ The interface, seven sample notes and email templates are available in Simplifie
 
 ## 隐私与范围
 
-- 链接可被转发。公开展示需另行勾选并确认授权。公开版隐藏收件人栏和邮箱，仍显示照片或视频、留言、署名、地点与日期。邮箱用于单次投递，应用不将它写入卡片存储。
+- 链接可被转发。公开展示需另行勾选并确认授权。公开版隐藏收件人栏和邮箱，仍显示照片或视频、留言、署名、地点与日期。邮箱地址只用来打开本机邮件草稿，应用不将它写入卡片存储。
 - 上传的短视频可能有定位等元数据。文字、图片和视频中出现的人名不会自动打码。离线勾选只是预览。
 - 公开副本与私人链接使用不同的标识。撤下公开版后，原来的私人链接继续有效。撤销链接会删除云端媒体和卡片，但不能收回已经被别人保存的副本。
-- 当前浏览器保存管理记录，请在清空本机存储前撤销不再需要的链接。收藏和送花保存在本机。公开浏览每次加载抽取至多十张授权卡片。
-- 内测寄件码只供站点维护者使用。正式开放陌生人寄件前，应增加独立的用户身份、上传与发信限额、内容审核与举报、数据清理和补救机制。
+- 每张卡的管理凭据只返回给创建它的浏览器，保存在该浏览器的 IndexedDB 中。服务端保存摘要。凭据不会写入分享链接、卡墙、回信或导出文件。换设备、结束无痕浏览或清除网站数据会失去管理权限，请先在「我写的」中撤销不再需要的链接。收藏和送花保存在本机。公开浏览每次加载抽取至多十张授权卡片。
+- 任何能打开站点的人都能创建链接。限频仅减少连续上传，不能杜绝滥用。广泛推广前应考虑内容审核与举报、存储清理和管理权限恢复。旧版 POST_KEY 仅用于管理以往没有独立凭据的卡片，不适用于新卡。
 
 ## 测试
 
-运行 node tests/kv.cjs 检查 KV 接口、失败清理、公开权限、撤回和视频分段读取。安装 Playwright 并配置 Chromium 后执行 node tests/sharing.cjs。可通过 CHROME_PATH 指定 Chrome 路径。测试使用模拟的 KV 和邮件服务，不连接真实邮箱。
+运行 node tests/kv.cjs 检查 KV 接口、失败清理、公开权限、撤回和视频分段读取。安装 Playwright 并配置 Chromium 后执行 node tests/sharing.cjs。可通过 CHROME_PATH 指定 Chrome 路径。测试使用模拟的 KV 和限频接口，覆盖双语拆信、手机回寄、跨卡权限和本机邮件草稿，不连接真实邮箱。

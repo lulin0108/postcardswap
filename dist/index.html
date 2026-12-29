@@ -123,7 +123,7 @@ dialog{max-height:94dvh;border-radius:12px}.tabs{gap:15px;font-size:14px}.stampG
 .sendpanel{padding:18px 0;display:grid;gap:12px}
 .sendpanel p,.permit p{margin:0;line-height:1.65}
 .sendpanel .action,.permit .action{padding:11px 15px;font-size:15px}
-.sendpanel input,.permit input[type=password]{font-size:16px;width:100%;min-width:0;padding:10px;border:1px solid #b9bcad;background:#fffef9;border-radius:6px}
+.sendpanel input{font-size:16px;width:100%;min-width:0;padding:10px;border:1px solid #b9bcad;background:#fffef9;border-radius:6px}
 .permit{padding:16px 0 0;border-top:1px dashed #a9b3a2;display:grid;gap:9px}
 .permit label{display:flex;align-items:flex-start;gap:9px;font-size:15px;font-weight:600}
 .permit input[type=checkbox]{flex:none;margin-top:3px;accent-color:#a64033}
@@ -133,7 +133,6 @@ dialog{max-height:94dvh;border-radius:12px}.tabs{gap:15px;font-size:14px}.stampG
 .sendbottom{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}
 #log{color:#a5382c;font-size:14px;overflow-wrap:anywhere}
 #log:empty{display:none}
-.keybox{margin-top:14px}.keybox summary{font-size:14px;cursor:pointer}.keybox input{margin:7px 0}
 .letterOpen{padding:35px 15px;text-align:center;border:7px double var(--line)}.letterOpen button{margin:auto}.letterOpen h3{font-size:25px;font-family:Georgia,KaiTi,serif;margin-bottom:18px}.letterOpen svg{width:57px;margin:0 auto 20px}
 @media(max-width:780px){.sendlayout{display:flex;flex-direction:column;gap:10px}.sendpic,.sendmain{width:100%}.sendpic .ministage{width:min(100%,385px);margin:auto;aspect-ratio:1.54!important}.sendpic .muted{margin:15px 0 0;font-size:13px}.methods button{font-size:14px}.sendpanel{gap:10px;padding:14px 0}.sendbottom{margin-top:15px}}
 
@@ -417,7 +416,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "intro": "给远方的人，寄去你眼前的片刻。",
   "help": "点照片翻面，左右轻扫换卡。点小花，留一朵在卡片上。键盘也可以用左右方向键和空格。",
   "privacy": "关于寄送与隐私",
-  "aboutText": "无需登录。送花只在本机可见。生成链接时，明信片会上传到邮局。收藏、送花和新卡保存在当前浏览器，清除数据可能丢失。",
+  "aboutText": "无需登录，拆信后点「回寄一张」就能写回信。生成链接时会上传卡片，只有你另行确认公开，才会加入公共卡墙。收藏、送花和卡片管理权限保存在当前浏览器，清除网站数据会丢失。",
   "aboutSend": "写完可以导出文件亲自发给朋友。收到文件的人可以保存、转发它，请只选有权分享的内容。",
   "sourceTitle": "关于样卡配图",
   "likes": "我的收藏",
@@ -464,7 +463,6 @@ html:lang(en) .studio .form input{font-size:15px}
   "tap": "点一下翻面",
   "credit": "照片来源",
   "offlineError": "暂时连不上邮局，请稍后重试。",
-  "needKey": "请先输入寄件码。",
   "linkFail": "未能生成链接",
   "mailText": "给你寄了一张明信片，点开看看吧。",
   "mailAttachment": "给你寄了一张明信片，请看附件。",
@@ -476,15 +474,10 @@ html:lang(en) .studio .form input{font-size:15px}
   "stored": "已存入「我写的」。",
   "failedStore": "未能存入本机，请先下载。",
   "review": "点卡片可翻面检查留言。",
-  "beta": "内测寄件码",
-  "keyPlaceholder": "仅寄件时需要",
-  "key": "寄件码",
-  "keyInfo": "只在当前页面使用，朋友收信无需填写。",
   "viewOwn": "查看我写的",
   "another": "再写一张",
   "still": "长图仅包含视频的当前画面。",
   "offline": "离线版尚未连接云端，暂时不能生成收信链接。",
-  "keyHelp": "先输入寄件码，收信人无需填写。",
   "retry": "操作未完成，请重试。",
   "jpg": "保存正反面长图",
   "html": "保存可翻面的 HTML",
@@ -509,7 +502,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "revoked": "已撤回",
   "emailTo": "收件人邮箱",
   "mailUpload": "先上传明信片，再选择如何发送。邮件里会附上收信链接。",
-  "mailInfo": "收件人打开链接即可读信。邮箱不会展示在卡片上。",
+  "mailInfo": "请在自己的邮件应用里发送链接。邮箱不会显示在卡片上。",
   "mailConfirm": "确认邮箱并寄出",
   "ownMail": "用自己的邮箱发送",
   "offlineMail": "离线版可保存带长图附件的邮件草稿，用支持 .eml 的邮件客户端打开后发送。",
@@ -540,7 +533,6 @@ html:lang(en) .studio .form input{font-size:15px}
   "somewhere": "某个地方",
   "changeLanguage": "切换到英文",
   "notConfigured": "云端分享尚未配置",
-  "badCode": "寄件码不正确，请重新输入",
   "postOnly": "只接受 POST",
   "badSize": "文件格式或大小不符合要求",
   "badInfo": "卡片信息有误",
@@ -680,7 +672,14 @@ html:lang(en) .studio .form input{font-size:15px}
   "quiet": "关闭声音",
   "stockStamp": "角落邮票",
   "saveDrawing": "即将保留你贴好的装饰和笔迹。",
-  "stretch": "长度"
+  "stretch": "长度",
+  "reply": "回寄一张",
+  "replyHint": "写好后，把新链接发给对方，回信才会送到。",
+  "replyCopy": "复制回信链接",
+  "ownerOnly": "请用生成链接时的浏览器管理这张卡。",
+  "localManage": "要撤回链接，请回到这个浏览器的「我写的」。清除网站数据会丢失管理权限。",
+  "lostAccess": "无法保存管理权限。离开此页面后，你可能无法撤回这张卡。",
+  "slowDown": "这会儿生成的链接有点多，请等一分钟再试。你也可以先下载明信片。"
  },
  "en": {
   "title": "PostcardSwap · A postcard for you",
@@ -737,7 +736,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "intro": "Send someone far away a moment from where you are.",
   "help": "Tap a photo to flip it. Swipe to browse, or tap the flower to leave one on the card. You can also use the arrow keys and space bar.",
   "privacy": "Sharing and privacy",
-  "aboutText": "No sign-in needed. Flowers are visible only to you. Creating a link uploads your postcard. This browser stores your album, flowers and cards. Clearing its data can erase them.",
+  "aboutText": "Open a card and tap Reply. No sign-in needed. Creating a link uploads your card. It only appears in the public collection if you confirm. Clearing site data removes favorites, flowers and access to your card controls.",
   "aboutSend": "You can export a card and send it yourself. Recipients can save and forward it. Only share content you have permission to use.",
   "sourceTitle": "About the sample images",
   "likes": "Saved",
@@ -784,7 +783,6 @@ html:lang(en) .studio .form input{font-size:15px}
   "tap": "Tap to flip",
   "credit": "Photo credit",
   "offlineError": "Can’t reach the post office. Try again later.",
-  "needKey": "Enter the sender code first.",
   "linkFail": "Couldn’t create a link.",
   "mailText": "I sent you a postcard. Open it here.",
   "mailAttachment": "I’ve attached a postcard for you.",
@@ -796,15 +794,10 @@ html:lang(en) .studio .form input{font-size:15px}
   "stored": "Saved to My cards. ",
   "failedStore": "Couldn’t save locally. Download a copy first. ",
   "review": "Flip the card to check your note.",
-  "beta": "Beta sender code",
-  "keyPlaceholder": "Only needed to send",
-  "key": "Sender code",
-  "keyInfo": "For this page only. Recipients don’t need a code.",
   "viewOwn": "My cards",
   "another": "Write another",
   "still": "The image uses the current video frame. ",
   "offline": "Links require the online version. ",
-  "keyHelp": "Enter the sender code. Recipients don’t need it.",
   "retry": "Something went wrong. Try again.",
   "jpg": "Save both sides as a JPG",
   "html": "Save interactive HTML",
@@ -829,7 +822,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "revoked": "Link revoked",
   "emailTo": "Recipient’s email",
   "mailUpload": "Upload your card first, then choose how to send it. The email will include a link.",
-  "mailInfo": "The recipient can read the card via the link. Their email won’t appear on the card.",
+  "mailInfo": "Send this link from your own mail app. The address won’t appear on the postcard.",
   "mailConfirm": "Confirm and send",
   "ownMail": "Open my email app",
   "offlineMail": "Save an email draft with the JPG attached. Open it in an email app that supports .eml files. ",
@@ -860,7 +853,6 @@ html:lang(en) .studio .form input{font-size:15px}
   "somewhere": "Somewhere",
   "changeLanguage": "Switch to Chinese",
   "notConfigured": "Online sharing isn’t configured.",
-  "badCode": "Incorrect sender code. Try again.",
   "postOnly": "Only POST is supported.",
   "badSize": "Check the file format and size.",
   "badInfo": "Invalid card information.",
@@ -1000,10 +992,17 @@ html:lang(en) .studio .form input{font-size:15px}
   "quiet": "Mute sound",
   "stockStamp": "Corner stamp",
   "saveDrawing": "Your ink and decorations will be saved.",
-  "stretch": "Length"
+  "stretch": "Length",
+  "reply": "Reply",
+  "replyHint": "Send the new link to your friend to deliver your reply.",
+  "replyCopy": "Copy reply link",
+  "ownerOnly": "Use the browser where you created this link to manage the card.",
+  "localManage": "To revoke this link, open your own cards in this browser. Clearing site data removes your access to these controls.",
+  "lostAccess": "This browser couldn’t save your access. You may lose the option to revoke this link when you leave.",
+  "slowDown": "Too many links at once. Try again in a minute or download your card now."
  }
 }
-const errorKeys={"云端分享尚未配置":"notConfigured","寄件码不正确，请重新输入":"badCode","只接受 POST":"postOnly","文件格式或大小不符合要求":"badSize","卡片信息有误":"badInfo","请检查邮票":"badStamp","请检查卡片文字":"badText","未找到卡片":"notFound","操作无效":"badAction","卡片已撤回":"cardRevoked","媒体已撤回":"mediaRevoked","内容过长":"tooLong","需要确认公开授权":"consent","邮件服务尚未启用":"noMail","请检查邮箱地址":"badEmail","发信域名配置不一致":"domain","未能确认投递，请先核对收件箱":"noReceipt","没有这个操作":"missingAction","暂时无法确认操作结果，请稍后检查":"unknown"}
+const errorKeys={"云端分享尚未配置":"notConfigured","只能在创建这张卡的浏览器中管理":"ownerOnly","生成链接太频繁":"slowDown","只接受 POST":"postOnly","文件格式或大小不符合要求":"badSize","卡片信息有误":"badInfo","请检查邮票":"badStamp","请检查卡片文字":"badText","未找到卡片":"notFound","操作无效":"badAction","卡片已撤回":"cardRevoked","媒体已撤回":"mediaRevoked","内容过长":"tooLong","需要确认公开授权":"consent","邮件服务尚未启用":"noMail","请检查邮箱地址":"badEmail","发信域名配置不一致":"domain","未能确认投递，请先核对收件箱":"noReceipt","没有这个操作":"missingAction","暂时无法确认操作结果，请稍后检查":"unknown"}
 function translateError(m){return errorKeys[m]?t(errorKeys[m]):m}
 
 // UI text is resolved by key. Never translate a sender's words or names.
@@ -1090,7 +1089,12 @@ function keep(){try{localStorage.setItem('ps1.save',JSON.stringify(saved));local
 function notice(message){let t=$('#toast');(pop.open?pop:document.body).append(t);t.textContent=message;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2900)}
 const pool=()=>samples.concat(other),library=()=>pool().concat(mine,guest?[guest]:[])
 function flags(){let likes=saved.includes(d.id),gave=sent.includes(d.id);$('#save').setAttribute('aria-pressed',likes);$('#save').dataset.tip=likes?t('unsave'):t('save');$('#flower').setAttribute('aria-pressed',gave);$('#flower').dataset.tip=gave?t('sent'):t('flower');$('#prev').disabled=!seen.length;$('#album b').hidden=!saved.length;$('#album b').textContent=saved.length;$('.gift',current)?.remove();if(gave){let g=document.createElement('div');g.className='gift';g.innerHTML=icons.tulip;$('.front',current).append(g)}}
-function display(x){$('video',current)?.pause();d=x;current.innerHTML=sheet(x);wire(current);flags()}
+function display(x){
+ $('video',current)?.pause();d=x;current.innerHTML=sheet(x);wire(current);flags()
+ const b=$('#write'),replying=guest&&x===guest,label=t(replying?'reply':'write')
+ b.dataset.act=replying?'reply':'make'
+ $('span',b).textContent=label;b.setAttribute('aria-label',label)
+}
 async function move(x,back=false){paperFx('flip');
 if(!x||busy)return;busy=true;let sign=back?1:-1
 if(!back&&d.id!==x.id)seen.push(d.id)
@@ -1121,13 +1125,13 @@ let list=[saved.map(id=>library().find(x=>x.id===id)).filter(Boolean),mine,sent.
 openPanel(t('album'),'album','<div class="tabs">'+[t('likes'),t('own'),t('flowers')].map((v,i)=>'<button class="'+(i===tab?'on':'')+'" data-tab="'+i+'">'+v+'</button>').join('')+'</div>'+(list.length?'<div class="cards">'+list.map((x,i)=>'<div><button class="mini" style="width:100%" data-i="'+i+'"><div class="thumb inkThumb">'+media(x)+(x.frontArt?'<img class="thumbPaint" alt="" src="'+esc(x.frontArt)+'">':'')+'</div><span>'+esc(x.place)+'</span></button>'+(tab===1?'<div class="row" style="margin-top:10px"><button class="textlink" data-out="'+i+'">'+t('manage')+'</button><button class="textlink" data-del="'+i+'">'+t('delete')+'</button></div>':'')+'</div>').join('')+'</div>':'<div class="empty">'+[icons.heart,icons.pen,icons.tulip][tab]+'<p>'+[t('emptyLikes'),t('emptyOwn'),t('emptyFlowers')][tab]+'</p><button class="action dark" data-act="'+(tab===1?'make':'close')+'">'+(tab===1?t('write'):t('browse'))+'</button></div>'))
 all('[data-tab]').forEach(b=>b.onclick=()=>album(+b.dataset.tab));all('[data-i]').forEach(b=>b.onclick=()=>{let x=list[+b.dataset.i];pop.close();if(d.id!==x.id)move(x)})
 all('[data-out]').forEach(b=>b.onclick=()=>ready(list[+b.dataset.out]))
-all('[data-del]').forEach(b=>b.onclick=async()=>{let x=list[+b.dataset.del];if(x.key)return notice(t('beforeDelete'));if(!confirm(t('deleteConfirm')))return;try{if(db)await record(x,true)}catch{return notice(t('deleteError'))}mine=mine.filter(y=>y.id!==x.id);stack=[];saved=saved.filter(id=>id!==x.id);sent=sent.filter(id=>id!==x.id);seen=seen.filter(id=>id!==x.id);keep();if(d.id===x.id)display(samples[0]);flags();album(1)})}
+all('[data-del]').forEach(b=>b.onclick=async()=>{let x=list[+b.dataset.del];if(x.key&&x.ownerToken)return notice(t('beforeDelete'));if(!confirm(t('deleteConfirm')))return;try{if(db)await record(x,true)}catch{return notice(t('deleteError'))}mine=mine.filter(y=>y.id!==x.id);stack=[];saved=saved.filter(id=>id!==x.id);sent=sent.filter(id=>id!==x.id);seen=seen.filter(id=>id!==x.id);keep();if(d.id===x.id)display(samples[0]);flags();album(1)})}
 function record(x,del=false){return new Promise((resolve,reject)=>{let tr=db.transaction('cards','readwrite'),s=tr.objectStore('cards');if(del)s.delete(x.id);else s.put(x);tr.oncomplete=resolve;tr.onabort=reject;tr.onerror=reject})}
 async function init(){
 saved=get('save');sent=get('sent');display(d)
 try{let req=indexedDB.open('postcardswap-1',1);req.onupgradeneeded=()=>req.result.createObjectStore('cards',{keyPath:'id'});req.onerror=()=>storage=false;req.onsuccess=()=>{db=req.result;let q=db.transaction('cards').objectStore('cards').getAll();q.onsuccess=()=>{mine=q.result.reverse();stack=[]}}}catch{storage=false}
 }
-let draft=null,writing=false,version=0
+let draft=null,replyFor=null,writing=false,version=0
 
 // Personal stationery. Each side has a fixed writing area and a separate stroke history.
 const W=1440,H=960
@@ -1551,6 +1555,14 @@ function craftSheet(x,back){
  return '<div class="sheet inked '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(x.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(x)+art+mark+'</div><div class="caption"><div class="place"><span>'+esc(x.place)+'</span></div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back writtenFace"><div class="letterArt"><img alt="'+t('handNote')+'" src="'+esc(x.backArt)+'" draggable="false"><span class="note">'+esc(x.note)+'</span></div><div class="addressLine"><div class="names"><b>To '+esc(x.to||t('dear'))+' · From '+esc(x.from||t('anon'))+'</b><br>'+esc(x.date)+'</div><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(x.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')
 }
 function newDraft(){return {place:'',from:'',to:'',note:'',stamp:0,public:false,plain:true,src:'',date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),side:0,lines:[[],[]],future:[[],[]],tool:'penTool',size:66,face:0,letter:0,stock:0,color:1,width:9}}
+function reply(){
+ if(!guest||d!==guest)return
+ if(!draft||replyFor!==guest){
+  if(draft&&!confirm(t('discardExisting')))return
+  version++;draft=newDraft();draft.to=(guest.from||'').trim();replyFor=guest
+ }
+ make()
+}
 function make(){
 draft??=newDraft()
 const f=draft
@@ -1575,7 +1587,7 @@ const html=[
  '<div><div class="field">'+t('stockStamp')+'</div><div class="stampGrid">'+stampsRow+'<button class="noneStamp" aria-label="'+t('off')+'">'+t('noStamp')+'</button></div></div>',
  '<div><small>'+t('privateFirst')+'</small><p id="fail" class="hint" role="alert"></p></div><div class="studioFoot"><button id="reset" class="textlink">'+t('reset')+'</button><button id="finish" class="action dark">'+icons.pen+t('continue')+'</button></div></div></div>'
 ].join('')
-openPanel(t('newNote'),'make',html);showSound()
+openPanel(t(replyFor?'reply':'newNote'),'make',html);showSound()
 const canvas=$('#inkCanvas'),g=canvas.getContext('2d'),letters=$('#letters').getContext('2d')
 const base=artCanvas(),prior=base.getContext('2d')
 let line=null,pointer=null,frame=null,valid=true
@@ -1709,7 +1721,7 @@ if(samples.some(s=>s.src===f.src&&s.place===f.place))f.place=$('#place').value='
 }catch(e){if(seq===version&&$('#fail'))$('#fail').textContent=e.message}}
 $('#file').onchange=e=>{choose(e.target.files[0]);e.target.value=''}
 $('#spot').ondragover=e=>e.preventDefault();$('#spot').ondrop=e=>{e.preventDefault();choose(e.dataTransfer.files[0])}
-$('#reset').onclick=()=>{if(!confirm(t('clearConfirm')))return;version++;draft=null;make()}
+$('#reset').onclick=()=>{if(!confirm(t('clearConfirm')))return;version++;draft=null;replyFor=null;make()}
 $('#finish').onclick=async()=>{
  if(writing||$('#fail').textContent===t('loading'))return
  endLine()
@@ -1718,7 +1730,7 @@ $('#finish').onclick=async()=>{
  try{const pending=f.lines.flatMap(l=>pieceList(l).map(a=>decodeAsset(artSource(f,a)))).filter(im=>!im.naturalWidth);if(pending.length){writing=true;await Promise.all(pending.map(im=>im.decode()));writing=false;if(!canvas.isConnected)return}x=makeCard(f)}catch(e){writing=false;$('#fail').textContent=e.message||t('artFailed');return}
  writing=true;let persisted=false;const finish=$('#finish');finish.disabled=true
  try{if(db){await record(x);persisted=true}}catch{}finally{writing=false}
- mine.unshift(x);draft=null;stack=[];if(finish.isConnected)ready(x,persisted)
+ const replying=!!replyFor;mine.unshift(x);draft=null;replyFor=null;stack=[];if(finish.isConnected)ready(x,persisted,replying)
 }
 const journal=mountJournal(f,()=>{state();journal.show()})
 preview()}
@@ -1751,38 +1763,43 @@ let js='const $=(q,el=document)=>el.querySelector(q),current=null,noTap=0,icons=
 let html='<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+t('cardTitle')+'</title><style>'+style+'body{background:#d9e2ce}main{min-height:100svh;padding:44px 0}.sheet{z-index:2}.stage:after,.stage:before{pointer-events:none}</style><main><div class="stage">'+sheet(x)+'</div><small class="msg">PostcardSwap · '+t('tap')+(x.source?' · <a href="'+esc(x.source)+'">'+t('credit')+'</a>':'')+'</small></main><script>'+js+'<\/script></html>'
 return new File([html],'PostcardSwap.html',{type:'text/html'})}
 function download(file){let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-let service={online:false,email:false},passcode=''
+let service={online:false,email:false}
 const onWeb=/^https?:$/.test(location.protocol)
 async function api(path,options){
 const resp=await fetch('/api/'+path,{cache:'no-store',...options})
 let ans=await resp.json().catch(()=>null)
 if(!resp.ok||!ans)throw Error((ans?.error&&translateError(ans.error))||t('offlineError'))
 return ans}
-async function post(path,data,meta){
-if(!passcode)throw Error(t('needKey'))
-const headers={Authorization:'Bearer '+passcode}
-if(meta){headers['X-Card']=encodeURIComponent(JSON.stringify(meta));headers['Content-Type']=data.type}
-else headers['Content-Type']='application/json'
-return api(path,{method:'POST',headers,body:meta?data:JSON.stringify(data)})}
-async function remember(x){if(db)await record(x)}
+async function manage(card,action,data){
+ if(!card.ownerToken)throw Error(t('ownerOnly'))
+ const headers={'Content-Type':'application/json',Authorization:'Bearer '+card.ownerToken}
+ return api('cards/'+card.key+'/'+action,{method:'POST',headers,body:JSON.stringify(data)})
+}
+const unsavedAccess=new WeakSet()
+async function remember(x){
+ try{if(db){await record(x);unsavedAccess.delete(x);return}}catch{}
+ unsavedAccess.add(x)
+}
 function remoteInk(a,path){return a.ink?{backArt:path+'/back',frontArt:a.overlay?path+'/front':''}:{}}
 async function upload(x){
 if(x.key)return
 const {place,date,from,to,note,stamp}=x
 const media=await (await fetch(x.src)).blob()
-let key
+let result
 if(x.backArt){
-if(!passcode)throw Error(t('needKey'))
 const body=new FormData()
 body.append('meta',JSON.stringify({place,date,from,to,note,stamp,plain:!!x.plain}))
 body.append('media',media,'card')
 body.append('back',await (await fetch(x.backArt)).blob(),'back.png')
 if(x.frontArt)body.append('front',await (await fetch(x.frontArt)).blob(),'front.png')
-const result=await api('cards',{method:'POST',headers:{Authorization:'Bearer '+passcode},body})
-key=result.key
-}else key=(await post('cards',media,{place,date,from,to,note,stamp})).key
-if(!/^[a-f0-9]{32}$/.test(key))throw Error(t('linkFail'))
-x.key=key;await remember(x)}
+result=await api('cards',{method:'POST',body})
+}else{
+ const headers={'X-Card':encodeURIComponent(JSON.stringify({place,date,from,to,note,stamp})),'Content-Type':media.type}
+ result=await api('cards',{method:'POST',headers,body:media})
+}
+const {key,ownerToken}=result
+if(!/^[a-f0-9]{32}$/.test(key)||!/^[a-f0-9]{64}$/.test(ownerToken))throw Error(t('linkFail'))
+x.key=key;x.ownerToken=ownerToken;await remember(x)}
 function letterURL(x){return location.origin+'/#card/'+x.key}
 function message(x){return t('mailText')+'\n\n'+letterURL(x)}
 function mailDraft(x,addr){
@@ -1795,27 +1812,25 @@ const lines=['X-Unsent: 1','To: '+addr,'Subject: =?UTF-8?B?'+base64(t('subject')
 return new File([lines.join('\r\n')],'PostcardSwap.eml',{type:'message/rfc822'})}
 const symbols=['M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5','M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2','M2 5h20v14H2zM2 6l10 8 10-8']
 const symbol=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>'
-function ready(x,persisted=true){
+function ready(x,persisted=true,replying=false){
 const online=service.online,tabnames=[t('download'),t('link'),t('email')]
-openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><p role="status" id="log"></p>'+(online?'<details class="keybox"><summary>'+t('beta')+'</summary><input type="password" id="key" autocomplete="off" placeholder="'+t('keyPlaceholder')+'" aria-label="'+t('key')+'"><small>'+t('keyInfo')+'</small></details>':'')+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
+openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
 wire($('.ministage'))
 if(x.localDrawing){
  const edit=document.createElement('button');edit.id='copyDesign';edit.className='textlink';edit.textContent=t('editSaved')
- edit.onclick=()=>{if(draft&&!confirm(t('discardExisting')))return;draft=structuredClone(x.localDrawing);draft.src=draft.blank?'':x.src;make()}
+ edit.onclick=()=>{if(draft&&!confirm(t('discardExisting')))return;replyFor=null;draft=structuredClone(x.localDrawing);draft.src=draft.blank?'':x.src;make()}
  $('.sendbottom').prepend(edit)
 }
-let addr='',tab=0,working=false
-const panel=$('.sendpanel'),permit=$('.permit'),log=$('#log'),key=$('#key')
-if(key){key.value=passcode;key.oninput=()=>passcode=key.value.trim()}
+let addr='',tab=replying&&online?1:0,working=false
+const panel=$('.sendpanel'),permit=$('.permit'),log=$('#log')
 const btn=(id,label,style='dark')=>'<button class="action '+style+'" id="'+id+'">'+label+'</button>'
 const tip=s=>'<small>'+s+'</small>'
 const still=x.video?t('still'):''
 const offline=t('offline')
-const action=(q,fn,needsKey=false)=>{let b=$(q);if(!b)return;b.onclick=async()=>{
+const action=(q,fn)=>{let b=$(q);if(!b)return;b.onclick=async()=>{
 if(working)return
-if(needsKey&&!passcode){$('.keybox').open=true;key.focus();log.textContent=t('keyHelp');return}
 working=true;b.disabled=true;log.textContent=''
-try{await fn()}catch(e){if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false}
+try{await fn()}catch(e){if(x.key&&panel.isConnected&&!$('#url'))render();if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false}
 }}
 const gen=async()=>{await upload(x);if(panel.isConnected)render()}
 function render(){
@@ -1826,26 +1841,27 @@ panel.innerHTML=btn('image',t('jpg'))+btn('export',t('html'),'soft')+tip(still+t
 action('#image',async()=>{let jpg=await poster(x);if(!jpg||!panel.isConnected)return;download(new File([await (await fetch(jpg)).blob()],'PostcardSwap.jpg',{type:'image/jpeg'}));$('#result').innerHTML='<p class="muted">'+t('fallbackSave')+'</p><img style="width:100%" alt="'+t('image')+'" src="'+jpg+'">';$('#result').scrollIntoView({block:'start'})})
 action('#export',()=>download(createFile(x)))
 }else if(tab===1){
-panel.innerHTML=online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t('copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+btn('revoke',t('revoke'),'soft'):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead'))
+panel.innerHTML=(replying&&online?tip(t('replyHint')):'')+(online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t(replying?'replyCopy':'copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+(x.ownerToken?btn('revoke',t('revoke'),'soft')+tip(t('localManage')):''):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead')))
 action('#fallback',()=>{tab=0;render()})
-action('#gen',gen,true)
+action('#gen',gen)
 action('#copy',async()=>{try{await navigator.clipboard.writeText(letterURL(x));notice(t('copied'))}catch{$('#url').select();log.textContent=t('copyManual')}})
 action('#share',()=>navigator.share({title:t('inbox'),url:letterURL(x)}))
-action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await post('cards/'+x.key+'/revoke',{});delete x.key;delete x.gallery;await remember(x);render();notice(t('revoked'))},true)
+action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});delete x.key;delete x.ownerToken;delete x.gallery;await remember(x);render();notice(t('revoked'))})
 }else{
 panel.innerHTML='<label for="email">'+t('emailTo')+'</label><input type="email" id="email" maxlength="254" autocomplete="off" required placeholder="friend@example.com" value="'+esc(addr)+'">'+(online&&!x.key?tip(t('mailUpload'))+btn('gen',t('generate')):online&&x.key?tip(t('mailInfo'))+(service.email?btn('deliver',t('mailConfirm')):'')+btn('draft',t('ownMail'),service.email?'soft':'dark'):tip(t('offlineMail')+still)+btn('eml',t('eml'))+btn('draft',t('manual'),'soft'))
 const input=$('#email');input.oninput=()=>{addr=input.value.trim();input.setCustomValidity('')}
 function valid(){if(!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(addr))input.setCustomValidity(t('invalid'));return input.reportValidity()}
-action('#gen',gen,true)
+action('#gen',gen)
 action('#draft',()=>{if(valid())location.href=mailDraft(x,addr)})
 action('#eml',async()=>{if(!valid())return;const dest=addr,jpg=await poster(x);if(jpg&&panel.isConnected){download(eml(x,dest,jpg));notice(t('draftSaved'))}})
-action('#deliver',async()=>{if(!valid()||!confirm(t('confirmTo')+addr+t('question')))return;const receipt=await post('cards/'+x.key+'/email',{address:addr,confirm:true,locale});if(receipt.accepted){panel.innerHTML=tip(t('accepted'));addr=''}},true)
+action('#deliver',async()=>{if(!valid()||!confirm(t('confirmTo')+addr+t('question')))return;const receipt=await manage(x,'email',{address:addr,confirm:true,locale});if(receipt.accepted){panel.innerHTML=tip(t('accepted'));addr=''}})
 }
-permit.innerHTML='<label><input id="public" type="checkbox" '+(x.gallery?'checked':'')+'>'+t('allow')+'</label>'+tip(online?t('publicInfo')+' '+t('hideDrawing'):t('localOnly'))+'<div id="approve" hidden></div>'
+if(x.key&&!x.ownerToken){permit.innerHTML=tip(t('ownerOnly'));return}
+permit.innerHTML=(x.key&&unsavedAccess.has(x)?tip(t('lostAccess')):'')+'<label><input id="public" type="checkbox" '+(x.gallery?'checked':'')+'>'+t('allow')+'</label>'+tip(online?t('publicInfo')+' '+t('hideDrawing'):t('localOnly'))+'<div id="approve" hidden></div>'
 $('#public').onchange=e=>{
 let yes=e.target.checked,box=$('#approve');box.hidden=yes===!!x.gallery
 box.innerHTML=online?btn('apply',yes?t('authorize'):t('unpublish'),'soft'):tip(t('previewOnly'))
-action('#apply',async()=>{if(yes)await upload(x);const out=await post('cards/'+x.key+'/visibility',{publish:yes,consent:yes});x.gallery=out.gallery;await remember(x);render();notice(yes?t('published'):t('unpublished'))},true)}
+action('#apply',async()=>{if(yes)await upload(x);const out=await manage(x,'visibility',{publish:yes,consent:yes});x.gallery=out.gallery;await remember(x);render();notice(yes?t('published'):t('unpublished'))})}
 }
 render()}
 
@@ -1863,7 +1879,7 @@ g.font=Math.min(44,dy*.78)+'px KaiTi,serif';lines.forEach((l,i)=>g.fillText(l,74
 return c.toDataURL('image/jpeg',.93)}
 pop.onclose=()=>{version++;$('video',article)?.pause();article.replaceChildren();$('#toast').hidden=true;document.body.append($('#toast'))}
 pop.onclick=e=>{if(e.target===pop){let r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}}
-let actions={next,prev,flower,save,info,make,album:()=>album(),mine:()=>album(1),close:()=>pop.close()}
+let actions={next,prev,flower,save,info,make,reply,album:()=>album(),mine:()=>album(1),close:()=>pop.close()}
 document.addEventListener('click',e=>{let el=e.target.closest('[data-act]');if(el)actions[el.dataset.act]()})
 document.addEventListener('keydown',e=>{if(pop.open||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.code==='Space'&&!e.target.closest('button,.sheet')){e.preventDefault();$('.sheet',current).click()}})
 

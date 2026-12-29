@@ -2,6 +2,26 @@
   "name": "postcardswap",
   "main": "worker.mjs",
   "compatibility_date": "2026-10-01",
-  "assets": {"directory":"./dist","binding":"ASSETS","run_worker_first":["/api/*"]},
-  "kv_namespaces": [{"binding":"CARDS"}]
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CARDS"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CARD_LIMIT",
+      "namespace_id": "28716539",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ]
 }
