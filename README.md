@@ -5,11 +5,23 @@ PostcardSwap lets you write, save and share photo or video postcards. Open `dist
 ## 寄信和收信
 
 1. 选择 16 枚角落邮票中的一枚，也可以选「无」或从手帐工具里制作邮票。创建链接时会按寄件设备的当地日期盖戳。普通链接需自己转发，生成链接不会自动给朋友发邮件。
-2. 打开朋友发来的链接，点红色信箱或「拆开看看」，再点「回寄一张」。选「投回对方信箱」才会投递。只生成链接、另存、申请公开都不会自动回寄。
+2. 打开朋友发来的链接，点信箱插画或「拆开看看」，再点「回寄一张」。选「投回对方信箱」才会投递。只生成链接、另存、申请公开都不会自动回寄。
 3. 用生成原卡链接的浏览器打开「信箱」，点击回信拆开。收信时按原卡管理凭据查询，只在打开时加载内容。不用注册账户。换设备、清除网站数据、退出无痕浏览会失去收信权限。每张原卡最多接收 50 封回信，仍受全站上传额度约束。
 4. 拿到原卡链接的人都可以回寄，名称由写信人自填。撤销链接会移除相关信箱记录。单独撤下公开展示不影响私人回信。收发双方的作品默认都不进公开卡墙。系统的「减少动态效果」偏好可关闭收发动画。
 
 Run `node tests/mailbox.cjs`, `node tests/postal.cjs` and `node tests/review-ui.cjs` for delivery permissions, browser flows, postmarks, public review and cancellation. All use local fixtures. The browser tests need Playwright and Chromium.
+
+## 信封、火漆与跨年特邮 / New Year’s Post
+
+1. 点选角落邮票，按「试盖邮戳」查看当天印记。试盖只在本机预览。贴纸和胶带仍可拖动、旋转和缩放。
+2. 任意组合 4 款信封与 4 枚火漆。收件人打开分享链接或在信箱里拆回信时可以看到这份搭配。下载长图或可翻面的 HTML 保留卡片本身。
+3. 寄件人当地时间 2026 年 12 月 24 日至 2027 年 1 月 4 日（含）可从首页或 `/#newyear` 写跨年卡。换掉默认照片、邮票、信封或火漆后仍有跨年纪念戳。「换一个开头」只更换提示，不替你写入留言。普通写信照常使用。
+4. 用「再写一张」沿用上一张的信封、火漆和角落邮票，另起空白卡。照片、留言、收件人、署名和回寄关系都会清空。活动期间可点「换回普通款」保留手头的内容，去掉跨年纪念样式。
+5. 活动结束后，已寄出的跨年卡继续保留纪念样式，可以正常打开和回寄。回寄仍需本人点击投递，公开展示仍需另行授权。
+
+Choose a stamp and try a local postmark, then mix four envelopes with four wax seals. Your selections travel with links and mailbox replies. The seasonal entry is available from December 24, 2026 through January 4, 2027 in the writer’s local time. Open `/#newyear` to compose a card. To share it, copy its own link after saving. Write another keeps your stationery and starts a blank card without a recipient. The seasonal entry closes without expiring those cards.
+
+Run `node tests/stationery.cjs` and `node tests/newyear.cjs` to check allowed styles, legacy data, both upload formats, mobile editing, date boundaries and opening delivered cards after the event.
 
 ## Travel journal / 旅行手帐
 

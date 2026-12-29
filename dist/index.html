@@ -180,7 +180,7 @@ html:lang(en) .langSwitch{font-family:"PingFang SC","Microsoft Yahei",sans-serif
 .sideTabs button{border-radius:20px;font-size:14px;line-height:1;padding:8px 17px}
 .sideTabs button[aria-pressed=true]{color:white;background:var(--ink)}
 .sketchAction{font-size:14px;gap:6px}
-.studio svg:not(.stamp svg){width:20px;height:20px}
+.studio svg:not(.stamp svg,.ny-wrap svg,.ny-dry svg){width:20px;height:20px}
 .studio .markSample svg{width:100%;height:auto}
 .sketchAction svg{width:19px;height:19px}
 .boardEdge{background:#fffdf5;margin:16px auto 13px;padding:10px;box-shadow:0 3px 4px #43332025,0 11px 17px #31342620;rotate:-.45deg}
@@ -454,6 +454,128 @@ html:lang(en) .studio .form input{font-size:15px}
  .ps-stage{width:72%}.ps-scene strong{font-size:16px;bottom:7%}
 }
 @media(max-width:780px){.ps-scene{pointer-events:auto;cursor:pointer}.ps-scene strong{bottom:12%}.ps-scene small{position:absolute;bottom:5%;font-size:13px}}
+/* Holiday ticket, stationery desk and postmark preview */
+.ny-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;contain:strict}
+.ny-snow i{position:absolute;top:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fffff2;box-shadow:0 0 3px #ffffed;opacity:.82;animation:ny-fall var(--time) var(--delay) linear infinite}
+@keyframes ny-fall{from{transform:translate3d(-22px,0,0)}50%{transform:translate3d(19px,60vh,0)}to{transform:translate3d(-4px,120vh,0)}}
+.home.ny-live{grid-template-rows:auto auto 1fr auto}
+#newYear{z-index:1;align-self:center;justify-self:center;width:min(94vw,480px);min-height:66px;display:flex;align-items:center;gap:14px;text-align:left;background:#192f45;color:#fff6dc;padding:7px 17px;border-radius:5px;position:relative;margin:3px 0 5px;box-shadow:0 4px 11px #1821323b;isolation:isolate}
+#newYear:hover{color:#fff9df;transform:rotate(-1deg)}
+#newYear:before{content:"";position:absolute;inset:4px;border-radius:2px;border:1px solid #e6c18373;z-index:-1}
+#newYear .stamp{width:38px;rotate:-8deg;flex:none}
+#newYear .stamp svg{width:100%;height:auto}
+#newYear .ny-title{flex:1}
+#newYear strong{font:600 19px/1.25 Georgia,STKaiti,KaiTi,serif;display:block;letter-spacing:.01em}
+#newYear small{display:block;line-height:1.5;font-size:13px;color:#e4d7b5;margin-top:2px}
+#newYear .ny-go{font-size:14px;white-space:nowrap;border-left:1px dashed #eed4a781;padding:8px 0 8px 15px;color:#ffdc97;font-weight:600}
+html:lang(en) #newYear strong{font-size:17px}
+html:lang(en) #newYear small{font-size:12px}
+.ny-live main{padding-block:31px 14px;gap:clamp(24px,4.65vh,52px)}
+@media(min-width:621px){
+ .ny-live .stage{width:min(73vw,820px,max(402px,calc((100svh - 340px)*1.53)))}
+ .ny-live .stage:has(.inked){width:min(73vw,820px,max(380px,calc((100svh - 340px)*1.3)))}
+ .ny-live header{padding-top:clamp(14px,2.2vh,28px)}
+}
+@media(max-width:620px){
+ .ny-live header{padding-block:15px 10px}
+ #newYear{max-width:425px;padding:8px 12px;gap:9px;min-height:60px}
+ #newYear .ny-go{padding:7px 0 7px 9px;font-size:13px}
+ #newYear .stamp{width:32px}
+ #newYear strong,html:lang(en) #newYear strong{font-size:16px}
+ #newYear small{font-size:12px}
+ .ny-live main{gap:32px;padding:22px 0 10px}
+}
+@media(max-width:385px){#newYear .stamp{display:none}#newYear{gap:6px}#newYear strong,html:lang(en) #newYear strong{font-size:15px}#newYear small{font-size:11px}}
+.ny-edition{display:flex;align-items:center;gap:10px;border-bottom:1px dashed #99704573;padding-bottom:10px;margin-bottom:-3px}
+.ny-edition strong,.ny-inside{font:italic 600 18px Georgia,KaiTi,serif;color:#974127}
+.ny-edition small{display:block;margin-top:2px;font-size:13px;line-height:1.55}
+.ny-edition button,.ny-openers{white-space:nowrap;margin-left:auto;text-decoration:underline;text-underline-offset:3px;font-size:13px;color:#8b3e28}
+.ny-openers{display:block;margin-top:5px}
+.ny-edition .ny-star{color:#ae6d20;font-size:23px}
+#pop[data-kind=make]:not(.enlarged) .studio{background:#e1e4d5}
+#pop[data-kind=make] .studio .form{background:#faf8f0;position:relative}
+@media(min-width:851px){
+ #pop[data-kind=make]:not(.enlarged) .bench{position:sticky;top:65px;align-self:start}
+}
+.ny-season .bench{isolation:isolate;position:relative;background:#e2ebe4}
+.ny-season .bench .ny-snow{opacity:.85}
+.ny-row{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#tryPress{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border:1px solid #90412a8c;border-radius:20px;color:#913c27;font-size:14px;line-height:1.5;min-height:35px}
+#tryPress svg{width:18px}
+#tryPress:hover{background:#f9e9d7}
+.studio .stampGrid .sel{transform:rotate(-4deg)}
+.studio .stampGrid button{position:relative}
+.studio .stampGrid .sel:after,.ny-picker [aria-pressed=true]:after{content:'✓';background:#a4402a;color:#fff8eb;border-radius:20px;position:absolute;right:-4px;top:-4px;width:17px;line-height:17px;text-align:center;font-size:12px;font-weight:700}
+.ny-press-name{font-size:12px;color:#6a594c}
+.ny-glide{position:fixed;pointer-events:none;transform-origin:center;z-index:59;filter:drop-shadow(3px 8px 5px #2b20204d)}
+.ny-glide svg{width:100%;height:auto}
+.ny-proof{position:relative;aspect-ratio:1.5;width:min(100%,288px);margin:12px auto 15px;background:var(--stock,#fffaf0);isolation:isolate;box-shadow:0 0 0 5px ivory,1px 3px 14px #45392947;overflow:hidden;pointer-events:none}
+.ny-proof canvas,.ny-proof>video,.ny-proof>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ny-proof .ny-tile{width:15.5%;position:absolute;top:5%;right:3%;rotate:7deg;filter:drop-shadow(1px 3px 2px #19283f38)}
+.ny-tile svg{width:100%;height:auto}
+.ny-proof .ps-imprint{width:42%;top:11%}
+@media(min-width:851px) and (min-height:610px){.ny-proof{display:none}}
+.ny-dry{position:absolute;inset:0;z-index:7;pointer-events:none}
+.ny-dry .ps-handle{width:23%;top:-25%;z-index:7;animation:ny-tap .7s both}
+.ny-dry .ps-imprint{z-index:6;animation:ny-print .7s steps(1) both}
+@keyframes ny-print{0%{opacity:0}44%,100%{opacity:1}}
+@keyframes ny-tap{0%{opacity:0;transform:translate(15%,-50%) rotate(15deg)}21%{opacity:1;transform:translate(0,-22%) rotate(7deg);animation-timing-function:ease-in}44%,51%{opacity:1;transform:rotate(-4deg)}77%{opacity:1;transform:translate(-3%,-32%) rotate(-9deg)}100%{opacity:0;transform:translate(-15%,-70%) rotate(-14deg)}}
+.ny-wrap{border-top:1px dashed #9c734969;margin-top:4px;padding-top:13px}
+.ny-wrap .ny-choice{margin-bottom:9px}
+.ny-wrap .ny-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:3px 0 0}
+.ny-wrap .ny-waxes{height:56px;padding-top:0}
+.ny-picker button{position:relative;display:grid;align-items:center;justify-items:center;min-height:44px;min-width:0;border-radius:3px}
+.ny-picker button[aria-pressed=true]{outline:1.5px solid var(--red);outline-offset:2px}
+.ny-picker svg,.ny-pack svg,.ny-receipt svg{display:block;width:100%;height:auto;overflow:visible}
+.ny-picker .ps-cover{filter:drop-shadow(1px 2px 1.5px #442c1f35)}
+.ny-picker .ps-wax{width:min(46px,83%);filter:drop-shadow(1px 2px 1.5px #442c1f42)}
+.ny-picker button:hover{transform:translateY(-2px)}
+.ny-wrap .ny-row small{font-size:13px;color:#73533b}
+.ny-picker+.ny-row{margin-top:17px}
+.ny-pack{display:block;width:min(230px,79%);margin:21px auto 2px;rotate:-2deg;filter:drop-shadow(1px 4px 3px #57381e3b)}
+.ny-receipt{display:flex;align-items:center;gap:14px;border-top:1px dashed var(--line);padding:14px 2px 3px;margin-top:14px}
+.ny-receipt>svg{width:84px;rotate:-4deg;flex:none;filter:drop-shadow(0 2px 2px #432c1c30)}
+.ny-receipt strong,.ny-receipt small{display:block;font-size:14px}
+.ny-receipt small{font-size:13px;margin-top:3px;line-height:1.4}
+@media(max-width:780px){.ny-receipt{margin-top:10px;padding-top:10px}.ny-receipt>svg{width:65px}}
+.ny-inside{padding:5px;margin:0 0 5px;letter-spacing:.04em}
+.ps-incoming .ny-snow{z-index:0;opacity:.84}
+.ps-incoming.ny-winter{background:linear-gradient(#dee9e7,#fff9e9);isolation:isolate}
+.ny-winter>:not(.ny-snow){position:relative}
+.ps-incoming .psm26-flying .ps-cover{width:98px;height:63px;overflow:visible}
+.ps-incoming .psm26-flying .ps-cover .ps-wax{overflow:visible}
+.ps-incoming.is-opening .psm26-flying .ps-cover-wax{animation:ny-peel .35s .74s both;transform-box:fill-box;transform-origin:center}
+.ps-incoming.is-opening .psm26-flying .ps-cover-lid{animation:ny-lift .36s .9s both;transform-box:fill-box;transform-origin:center top}
+@keyframes ny-peel{to{opacity:0;scale:1.3;translate:0 9px}}
+@keyframes ny-lift{to{scale:1 -1}}
+.ps-air .ps-flap:before,.ps-air .ps-sleeve:before,.ps-air .ps-sleeve:after{display:none}
+.ps-air .ps-sleeve,.ps-air .ps-flap{background:none}
+.ps-air .ps-envelope{background:var(--wrap)}
+.ps-air .ps-envelope:before{background:var(--lining)}
+.ps-air .ps-flap{filter:none;animation:ny-unfold 2.52s both}
+.ps-air .ps-flap>.ps-cover,.ps-air .ps-sleeve>.ps-cover{position:absolute;width:100%;height:100%;inset:0;rotate:0deg}
+.ps-air .ps-sleeve .ps-cover-lid,.ps-air .ps-sleeve .ps-cover-wax{visibility:hidden}
+.ps-air .ps-flap .ps-cover-wax{transform-origin:center;transform-box:fill-box;animation:ny-seal 2.52s both}
+@keyframes ny-unfold{0%,68%{opacity:0;clip-path:inset(0 0 100% 0)}69%{opacity:1;clip-path:inset(0 0 100% 0)}77%,100%{opacity:1;clip-path:inset(0)}}
+@keyframes ny-seal{0%,75%{opacity:0;scale:1.6}79%{opacity:1;scale:.93}81%,100%{scale:1;opacity:1}}
+@media(prefers-reduced-motion:reduce){.ny-snow,.ny-glide,.ny-dry .ps-handle{display:none}.ny-dry .ps-imprint{animation:none}.ny-picker button:hover,#newYear:hover{transform:none}}
+
+@media(max-width:620px){
+ #pop[data-kind=make] .dhead{padding:12px 16px;gap:9px}
+ #pop[data-kind=make] .dhead h2{font-size:clamp(16px,5.2vw,21px);text-wrap:balance}
+ #pop[data-kind=make] .dhead .x{flex:none}
+}
+@media(min-width:851px) and (min-height:530px){
+ #pop[data-kind=make]{scroll-padding-block:70px 84px}
+ .studio .form>.studioFoot{position:sticky;bottom:0;z-index:3;background:#faf8f0;padding:12px 0 14px;box-shadow:0 -12px 12px -12px #462c201e}
+ #pop[data-kind=make] .studio .form{padding-bottom:0}
+}
+
+/* Keep the pointer inside the action when the footer changes to link controls. */
+.sendmain .dark:hover:not(:disabled){transform:none;box-shadow:0 4px 9px #18283136}
+@media(prefers-reduced-motion:reduce){.dark:hover:not(:disabled),.round:hover{transform:none}}
+@media(max-width:355px){html:lang(en) #tryPress{padding:5px 7px;gap:3px;font-size:13px;white-space:nowrap}}
+
 </style></head>
 <body>
 <div class="home">
@@ -461,6 +583,7 @@ html:lang(en) .studio .form input{font-size:15px}
 <button class="logo" data-act="info" aria-label="关于 PostcardSwap"><svg viewBox="0 0 58 39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h39l-3 27H13z" fill="#fffbed"/><path d="M16 7l17 15L55 7M14 33l15-15m23 15L39 18M3 12h8M1 19h9M4 26h5"/><path fill="#cb4c37" stroke="#cb4c37" d="M34 25c-12-6-6-13 0-8 6-5 10 3 0 8Z"/></svg>PostcardSwap</button>
 <div class="top"><button type="button" class="langSwitch" aria-label="切换到英文"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button><button type="button" class="action" id="mailbox" aria-label="信箱"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><rect x="2" y="5" rx="2" width="20" height="15"/><path d="m3 7 9 7 9-7M3 18l6-6m6 0 6 6"/></svg><span>信箱</span></button><button class="action" id="album" data-act="album" aria-label="明信片册"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 5q5-2 9 1v15q-4-3-9-1zM21 5q-5-2-9 1v15q4-3 9-1z"/></svg><span>明信片册</span><b hidden></b></button><button class="action dark" id="write" data-act="make"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M14 5l5 5M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19zM13 21h8"/></svg> <span>写明信片</span></button></div>
 </header>
+<button id="newYear" type="button" hidden></button>
 <main>
 <div class="stage"><div class="tilt" id="current"></div></div>
 <div class="tools"><button class="round" id="flower" aria-label="送一朵花" data-tip="送一朵花" data-act="flower"><svg viewBox="0 0 36 42" aria-hidden="true"><path d="M17 18q-1 13 4 22" stroke="#40684f" stroke-width="2.4" fill="none"/><path fill="#638252" d="M18 36Q3 32 4 19Q15 21 18 36M19 38Q20 18 32 20Q31 32 19 38"/><path d="M8 5Q10 3 14 9L18 2Q20 2 23 9Q28 3 28 7Q29 21 18 23Q7 22 8 5Z" fill="#e5614c"/><path d="M8 6q13 5 13 16Q8 25 8 6" fill="#f78869"/><path fill="#c44534" d="M27 6q-10 9-9 17Q30 21 27 6"/></svg></button><button class="action dark" id="next" data-act="next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg><span>换一张</span></button><button class="round" id="save" data-act="save" data-tip="收藏" aria-label="收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10 3.1C22 15 12 21 12 21Z"/></svg></button></div>
@@ -1166,7 +1289,7 @@ html:lang(en) .studio .form input{font-size:15px}
  }
 }
 const errorKeys={"存储空间已满，请先下载明信片":"cloudFull","验证服务暂不可用":"verifyUnavailable","请刷新页面并重新确认公开授权":"refreshConsent","今日寄件额度已用完":"dailyLimit","请重新完成验证":"verifyFail","云端分享尚未配置":"notConfigured","只能在创建这张卡的浏览器中管理":"ownerOnly","生成链接太频繁":"slowDown","只接受 POST":"postOnly","文件格式或大小不符合要求":"badSize","卡片信息有误":"badInfo","请检查邮票":"badStamp","请检查卡片文字":"badText","未找到卡片":"notFound","操作无效":"badAction","卡片已撤回":"cardRevoked","媒体已撤回":"mediaRevoked","内容过长":"tooLong","需要确认公开授权":"consent","邮件服务尚未启用":"noMail","请检查邮箱地址":"badEmail","发信域名配置不一致":"domain","未能确认投递，请先核对收件箱":"noReceipt","没有这个操作":"missingAction","暂时无法确认操作结果，请稍后检查":"unknown"}
-function translateError(m){return errorKeys[m]?t(errorKeys[m]):m}
+function translateError(m){if(m==="请检查信封和火漆")return words(m,"Check the envelope and wax seal.");return errorKeys[m]?t(errorKeys[m]):m}
 
 // UI text is resolved by key. Never translate a sender's words or names.
 const languages=['zh','en']
@@ -1174,6 +1297,7 @@ let locale=navigator.language?.toLowerCase().startsWith('zh')?'zh':'en'
 try{const userLanguage=localStorage.getItem('ps1.locale');if(languages.includes(userLanguage))locale=userLanguage}catch{}
 function t(key){return strings[locale][key]??strings.zh[key]??key}
 function setLabels(){
+ setHoliday()
  showSound()
  document.documentElement.lang=locale==='zh'?'zh-CN':'en'
  document.title=t('title')
@@ -1535,7 +1659,7 @@ function mountJournal(f,state){
    let x=kind==='stamp'?1170:kind==='tape'?610:820,y=kind==='stamp'?235:kind==='tape'?164:495
    if(i){x=limit(x+(i%3-1)*210,170,1220);y=limit(y+((i%4)*110),160,790)}
    items.push({kind,index,x,y,w,h,angle:kind==='tape'?-7:kind==='stamp'?8:i%2?-5:5})
-   active=items.length-1;commit();paperFx(kind==='stamp'?'stamp':'stick')
+   active=items.length-1;commit();animatePiece($('.decal.on img',overlay),kind);paperFx(kind==='stamp'?'stamp':'stick')
    if(board.getBoundingClientRect().top<pop.getBoundingClientRect().top)pop.scrollTop=0
  }
  function contents(){
@@ -1719,7 +1843,7 @@ function makeCard(f){
 const frontArt=(!src||f.lines[0].length)?ink[0].toDataURL('image/png'):''
  const backArt=back.toDataURL('image/png')
  if(frontArt.length+backArt.length>8400000)throw Error(t('artBig'))
- const localDrawing=structuredClone({...f,src:'',future:[[],[]],blank:!f.src,side:f.side});return {localDrawing,id:'mine'+Date.now(),place:place.trim()||t('somewhere'),from,to,note,date,stamp,video:!!video,src:src||stockImage(stocks[stock][1]),source,plain,frontArt,backArt,stock,public:false}
+ const localDrawing=structuredClone({...f,src:'',future:[[],[]],blank:!f.src,side:f.side});return {localDrawing,...packing(f),id:'mine'+Date.now(),place:place.trim()||t('somewhere'),from,to,note,date,stamp,video:!!video,src:src||stockImage(stocks[stock][1]),source,plain,frontArt,backArt,stock,public:false}
 }
 function words(zh,en){return locale==='zh'?zh:en}
 function postDate(){return new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}
@@ -1736,6 +1860,333 @@ function imprint(date){
  '<text x="195" y="40" font-size="15" letter-spacing="2.4">AIR MAIL</text><text x="195" y="71" textLength="101" lengthAdjust="spacingAndGlyphs" font-family="monospace" font-size="21">'+paper+'</text>'+
  '<text x="195" y="98" font-size="13" letter-spacing="2">P · S</text><path d="m162 86 2.4 4.6 5.2.9-3.8 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1-3.8-3.6 5.2-.9zM228 86l2.4 4.6 5.2.9-3.8 3.6.9 5.1-4.7-2.4-4.7 2.4.9-5.1-3.8-3.6 5.2-.9z"/></g></svg>'
 }
+const postalHandle='<svg class="ps-handle" viewBox="0 0 120 170"><defs><linearGradient id="ps-birch"><stop stop-color="#6c2b1c"/><stop offset=".26" stop-color="#d58147"/><stop offset=".4" stop-color="#b9592c"/><stop offset="1" stop-color="#531e19"/></linearGradient></defs><g stroke="#51211b" stroke-width="2.4"><path fill="url(#ps-birch)" d="M34 132C57 81 24 69 24 40C24 -3 96 -3 96 40C96 69 63 81 86 132Z"/><rect x="32" y="111" width="56" height="15" rx="6" fill="#dda64b"/><rect x="10" y="124" width="100" height="27" rx="7" fill="url(#ps-birch)"/><path fill="#34252c" d="M14 151h92v10H14z"/></g><path d="M39 39q1-15 17-17" stroke="#f1b777" stroke-linecap="round" stroke-width="6" fill="none"/></svg>'
+// The four papers and four seals can share a page, including inside the mailbox SVG.
+let psPaintSerial=0
+function psPaintRamp(id,col,slant=false){
+ return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(slant?'.55':'.13')+'" y2="1">'+col.map((c,i)=>'<stop offset="'+i/(col.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+}
+function psSealArt(x){
+ const id='pswax'+(++psPaintSerial)
+ const palettes={
+  red:['#f18b5b','#c7442c','#a2251b','#701517','#541718','#fff1cb','M32 44C30 42 18 34 18 27C18 19 27 17 32 24C37 16 46 20 46 27C46 34 34 43 32 44Z'],
+  gold:['#ffdf83','#d89a3a','#b46b25','#854921','#673415','#fff5c7','M32 16L36 26L47 27L38.5 34.5L41 45L32 39L23 45L25.5 34.5L17 27L28 26Z'],
+  green:['#85b39b','#387765','#205849','#173e35','#102b26','#ffe6a6','M43 18Q43 37 29 37L37 26Q27 34 24 45L21 44L25 36Q20 25 43 18Z'],
+  plum:['#c98496','#9d4569','#7c3156','#532540','#3b172b','#ffdca7','M32 31C16 11 48 11 32 31C46 10 56 40 32 31C57 38 30 55 32 31C34 55 7 38 32 31C8 40 18 10 32 31Z']
+ }
+ const [light,mid,base,dark,rim,foil,mark]=Object.hasOwn(palettes,x.wax)?palettes[x.wax]:palettes.red
+ const outline='M31 2C38 .6 40 5 45 5Q56 5 57 17C58 21 64 25 61 34Q59 37 60 42C60 48 55 49 52 54C48 60 44 57 38 60Q30 64 23 60C16 57 13 59 10 51C7 46 2 47 4 37C4 33 .2 28 4 22Q6 19 7 15C8 9 12 10 16 7C21 3 22 6 31 2Z'
+ return '<defs>'+psPaintRamp(id+'a',[light,mid,base,dark],true)+psPaintRamp(id+'b',[dark,base,mid],true)+'</defs>'+
+ '<g stroke="none"><path d="'+outline+'" fill="'+rim+'" transform="translate(.4 1.4)"/><path d="'+outline+'" fill="url(#'+id+'a)"/>'+
+ '<g fill="none" stroke-linecap="round"><path d="M9 20Q10 12 17 10M24 7L31 5M7 24L6 29M45 55Q54 51 56 43" stroke="'+foil+'" stroke-width="1.6" opacity=".6"/>'+
+ '<circle cx="32" cy="32.4" r="23.5" stroke="'+rim+'" stroke-width="2.5"/><circle cx="32" cy="31" r="23.5" stroke="'+light+'" stroke-width="2.4"/>'+
+ '<circle cx="32" cy="31.4" r="21.7" fill="url(#'+id+'b)" stroke="'+base+'" stroke-width="1.1"/>'+
+ '<circle cx="32" cy="31.6" r="18.7" stroke="'+foil+'" stroke-width="1.5" stroke-dasharray=".1 2.9" opacity=".64"/></g>'+
+ '<path d="'+mark+'" transform="translate(.5 1.6)" fill="'+rim+'" stroke="'+rim+'" stroke-width="1.2"/><path d="'+mark+'" fill="'+foil+'"/>'+
+ (x.wax==='plum'?'<circle cx="32" cy="31" r="2.5" fill="'+mid+'"/>':'')+'</g>'
+}
+function waxSvg(x={}){
+ return '<svg class="ps-wax" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+psSealArt(x)+'</svg>'
+}
+function envelopeSvg(x={}){
+ const id='pscover'+(++psPaintSerial)
+ const papers={
+  kraft:['#f7dcac','#cd975e','#ffefd2','#f1c994','#825432','#35576c','#c54932'],
+  pine:['#54917a','#1c4d41','#477664','#265045','#17382e','#f7dd9a','#eeeacd'],
+  midnight:['#354b70','#182641','#293b62','#182b47','#0b162f','#ffe0a0','#f4b95a'],
+  rose:['#e9b3ac','#bd7373','#ffdbcb','#eeb3a8','#964556','#964554','#fef0d6']
+ }
+ const paper=Object.hasOwn(papers,x.envelope)?x.envelope:'kraft'
+ const [a,b,c,d,shadow,foil,trim]=papers[paper]
+ const path=(v,fill,attr='')=>'<path d="'+v+'" fill="'+fill+'" '+attr+'/>'
+ const line=(v,color,w=1,attr='')=>path(v,'none','stroke="'+color+'" stroke-width="'+w+'" '+attr)
+ const group=(at,v)=>'<g transform="'+at+'">'+v+'</g>'
+ const at=(u,v,z,s)=>group('translate('+u+' '+v+') scale('+z+')',s)
+ const dot=(u,v,r,fill)=>'<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+fill+'"/>'
+ const spark=path('M0 -8Q.8 -.8 5.6 0Q.8 .8 0 8Q-.8 .8 -5.6 0Q-.8 -.8 0 -8',foil)
+ const mirror=v=>v+group('translate(320 0) scale(-1 1)',v)
+ const fan=(n,v)=>Array.from({length:n},(_,i)=>group('rotate('+i*360/n+')',v)).join('')
+ let border='',lids='',decor=''
+ if(paper==='kraft'){
+  const stripe='<path d="M-3 0H6L1 6H-8ZM29 0H38L33 6H24ZM61 0H70L65 6H56Z" fill="#b14634"/><path d="M13 0H22L17 6H8ZM45 0H54L49 6H40Z" fill="#2e526b"/>'
+  const tape='<rect width="320" height="6" fill="#ffebc4"/>'+[0,64,128,192,256].map(i=>at(i,0,1,stripe)).join('')
+  border='<g clip-path="url(#'+id+'edge)">'+at(0,3,1,tape)+at(0,196,1,tape)+group('translate(9 0) rotate(90)',tape)+group('translate(317 0) rotate(90)',tape)+'</g>'
+  lids=mirror(line('M24 14L144 103',foil,1.2,'stroke-dasharray="4 4"'))+
+   mirror(line('M99 40H130M105 45H132M115 50H135',foil,1.5))+
+   group('translate(160 44) rotate(-13)',path('M-23 -3L-26 -11H-22L-13 -5L-3 -5L-12 -19H-5L8 -5H18Q31 -1 18 2H7L-8 16H-15L-5 2H-15L-23 5H-26Z',foil)+dot(16,-2,1.6,c))+at(160,75,.64,path('M-10 -2C-10 -8 -4 -10 0 -5C4 -10 10 -8 10 -2Q10 3 0 10Q-10 3 -10 -2',trim))
+ }else if(paper==='midnight'){
+  const burst=fan(12,line('M0 -5V-28M0 -33V-36M3 -11L5 -20',foil,1.6)+dot(7,-27,1.5,trim))+dot(0,0,3,trim)
+  decor=at(47,149,.97,burst)+at(271,137,1.06,burst)+at(222,157,.44,burst)+at(79,103,.5,burst)
+  lids=mirror(line('M21 9L145 103M88 8V25M112 8V43M137 8V21',foil,.85))+mirror(at(88,26,.91,spark)+at(112,45,1.15,spark)+at(137,22,.65,spark))+
+   path('M164 24A18 18 0 1 0 177 50Q148 55 164 24',foil)+at(172,34,1,spark)+at(160,76,.85,spark)
+  border=Array.from({length:44},(_,i)=>dot(16+i*73%287,14+i*31%173,.4+i%4*.25,foil)).join('')
+ }else if(paper==='pine'){
+  const twig=line('M0 0Q12 -15 6 -51','#edc986',1.7)+Array.from({length:9},(_,i)=>{
+   const y=-i*4-2,v=2+i*1.45-i*i*.1
+   return at(v,y,1-i*.06,line('M0 0Q-4 -3 -11 -14M0 0Q7 -2 15 -10',i%2?'#d1daab':'#8eb399',2.3)+line('M0 0L-5 -14M0 0L8 -12','#aabe8a',1.2))
+  }).join('')
+  const berries=dot(0,0,4,'#c64a38')+dot(7,-4,4.3,'#eb7552')+dot(9,4,4,'#b73d30')+dot(6,-5,1.4,'#ffdeb0')+dot(-1,-1,1.2,'#ffdeb0')
+  const sprig=group('rotate(-18)',twig)+group('rotate(30)',twig)+group('rotate(62)',twig)+group('rotate(83)',twig)+at(5,-13,1,berries)+at(22,-2,.84,berries)
+  decor=mirror(at(28,177,1.28,sprig))+mirror(at(92,155,.8,spark)+at(37,84,.7,spark))
+  const snow=fan(6,line('M0 0V-20M-5 -13L0 -9L5 -13M-4 -18L0 -15L4 -18',trim,2))
+  lids=at(160,45,1,snow)+mirror(at(117,43,.83,spark)+at(130,33,.48,spark)+at(92,30,.67,spark)+line('M24 9L145 102',foil,.9))
+  border=Array.from({length:36},(_,i)=>dot(14+i*61%292,14+i*37%173,1+i%3*.35,trim)).join('')
+ }else{
+  const leaf=path('M0 0Q-14 -8 -2 -24Q10 -12 0 0','#5d7966')+line('M0 0L-2 -17','#aeb68b',1.25)
+  const blossom=fan(5,path('M0 0C-18 -18 -3 -25 0 -21C8 -27 15 -12 0 0','#fff1dc','stroke="#cf776e" stroke-width=".8"')+line('M0 0L-2 -14M0 0L5 -13','#e8afa0',1))+dot(0,0,6,'#b74753')+fan(8,dot(0,-4,1.15,'#ffcd74'))
+  const bud=fan(5,path('M0 0C-10 -11 9 -14 0 0','#bc4652'))+dot(0,0,2.3,'#ffe6a3')
+  const branch=line('M6 165Q53 164 50 103M10 174Q32 162 78 169T116 148','#6a835e',2)+group('translate(32 159) rotate(-36)',leaf)+group('translate(49 129) rotate(-38)',leaf)+group('translate(51 122) rotate(32)',leaf)+group('translate(91 165) rotate(106)',leaf)+group('translate(89 164) rotate(-9)',leaf)+group('translate(55 168) rotate(114)',leaf)+at(112,150,.66,bud)+at(31,174,.96,bud)+at(49,102,.92,bud)+at(59,148,1.16,blossom)
+  decor=mirror(branch)
+  lids=mirror(line('M22 8L145 102',trim,3.3,'stroke-dasharray=".1 5.8"')+line('M35 10L148 96',foil,.75)+group('translate(146 49) rotate(-69)',leaf)+at(112,34,.65,bud))+at(160,45,.85,blossom)
+ }
+ const lid='M3 5Q3 3 8 3H312Q317 3 317 5L173 117Q160 128 147 117Z'
+ const year=x.season==='ny2027'
+ const footer=year?mirror(line('M102 179H119',foil,1.25)+at(126,179,.54,spark))+'<text x="160" y="184" textLength="48" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="16" font-family="Georgia,serif" font-weight="bold" fill="'+foil+'" letter-spacing="3">2027</text>':mirror(line('M127 179H149',foil))+at(160,179,.75,spark)
+ return '<svg class="ps-cover" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 205" aria-hidden="true" focusable="false" stroke="none" stroke-linecap="round" stroke-linejoin="round">'+
+ '<defs>'+psPaintRamp(id+'s',[a,b],true)+psPaintRamp(id+'f',[d,c])+psPaintRamp(id+'l',[c,d])+'<clipPath id="'+id+'edge"><rect x="3" y="3" width="314" height="199" rx="5"/></clipPath>'+
+ '<pattern id="'+id+'silk" patternUnits="userSpaceOnUse" width="13" height="11"><path d="M1 1H6M5 6H11M2 9H3" stroke="'+shadow+'" stroke-width=".5" opacity=".23"/><path d="M7 2H10M1 5H3M7 10H12" stroke="#fff9e2" stroke-width=".6" opacity=".2"/></pattern></defs>'+
+ '<rect x="2" y="2" width="316" height="201" rx="6" fill="url(#'+id+'s)" stroke="'+shadow+'" stroke-width="1.5"/>'+
+ path('M4 201L149 90Q160 81 171 90L316 201Q315 202 313 202H7Q4 202 4 201','url(#'+id+'f)','stroke="'+shadow+'" stroke-width=".9"')+
+ mirror(line('M11 199L137 102','#fff2cf',1.5,'opacity=".5"'))+
+ group('translate(0 5)',path(lid,shadow,'opacity=".2"'))+group('translate(0 2)',path(lid,shadow,'opacity=".43"'))+
+ '<g class="ps-cover-lid">'+path(lid,'url(#'+id+'l)','stroke="'+shadow+'" stroke-width=".8"')+
+ mirror(line('M6 5L144 112',trim,1.5,'opacity=".84"'))+lids+'</g>'+decor+
+ '<rect x="3" y="3" width="314" height="199" rx="5" fill="url(#'+id+'silk)"/>'+
+ '<rect x="10" y="10" width="300" height="185" rx="3" stroke="'+foil+'" fill="none" opacity=".65" stroke-width=".8"/>'+border+footer+
+ '<g class="ps-cover-wax" transform="translate(128 90)"><ellipse cx="33" cy="36" rx="31" ry="30" fill="'+shadow+'" opacity=".42"/>'+psSealArt(x)+'</g></svg>'
+}
+
+// Seasonal entry uses the writer's local calendar. Existing cards keep their edition.
+function inNewYear(date=new Date()){
+ return date>=new Date(2026,11,24)&&date<new Date(2027,0,5)
+}
+function isWinter(card){return card?.season==='ny2027'}
+function snow(count){
+ if(reduced)return ''
+ return '<span class="ny-snow" aria-hidden="true">'+Array.from({length:count},(_,i)=>{
+  const duration=8+i*13%15
+  return '<i style="--x:'+((i*.61803399%1)*100).toFixed(1)+'%;--time:'+duration+'s;--delay:-'+((i*.351%1)*duration).toFixed(2)+'s;--s:'+(2+i*5%4)+'px"></i>'
+ }).join('')+'</span>'
+}
+function holidayTitle(){return words('2026 的最后一张明信片','The Last Postcard of 2026')}
+function setHoliday(){
+ const home=$('.home'),btn=$('#newYear')
+ const active=inNewYear()
+ btn.hidden=!active;home.classList.toggle('ny-live',active)
+ if(!active){$('.ny-snow',home)?.remove();return}
+ btn.innerHTML=stamp(4)+'<span class="ny-title"><strong>'+holidayTitle()+'</strong><small>'+
+  words('把今年舍不得删的照片，寄给想念的人。','Send a photo you couldn’t bear to delete.')+'</small></span><span class="ny-go">'+words('去写','Write')+' ↗</span>'
+ if(!$('.ny-snow',home))home.insertAdjacentHTML('afterbegin',snow(42))
+ btn.onclick=startHoliday
+}
+function holidayDraft(withScene){
+ const f={...newDraft(),season:'ny2027',envelope:'midnight',wax:'gold',stamp:4}
+ if(withScene)Object.assign(f,{src:samples[5].src,source:samples[5].source,place:samples[5].place})
+ return f
+}
+function startHoliday(){
+ if(!inNewYear()){setHoliday();notice(words('跨年活动已结束，仍可以写普通明信片。','The New Year edition has closed. You can still write a postcard.'));return}
+ if(!isWinter(draft)||replyFor){
+  if(draft&&!confirm(t('discardExisting')))return
+  version++;replyFor=null;draft=holidayDraft(true)
+ }
+ make()
+}
+function holidayLink(){
+ if(location.hash!=='#newyear')return
+ history.replaceState(null,'',location.pathname+location.search)
+ startHoliday()
+}
+function stationeryNames(){
+ return {
+  envelope:{kraft:words('牛皮航空','Airmail'),pine:words('冬日松枝','Evergreen'),midnight:words('午夜星空','Midnight'),rose:words('玫瑰花笺','Rose garden')},
+  wax:{red:words('朱红 · 心','Red heart'),gold:words('琥珀 · 星','Gold star'),green:words('松绿 · 叶','Jade leaf'),plum:words('梅紫 · 花','Plum blossom')}
+ }
+}
+function packing(x){
+ const {envelope,wax}=stationeryNames()
+ return {envelope:Object.hasOwn(envelope,x.envelope)?x.envelope:'kraft',
+  wax:Object.hasOwn(wax,x.wax)?x.wax:'red',...(isWinter(x)?{season:'ny2027'}:{})}
+}
+function wrapAttrs(x){
+ const c=packing(x)
+ return 'data-wrap="'+c.envelope+'" data-seal="'+c.wax+'"'
+}
+function packingName(x){
+ const label=stationeryNames(),c=packing(x)
+ return label.envelope[c.envelope]+' / '+label.wax[c.wax]
+}
+function packingFields(f){
+ const label=stationeryNames()
+ const row=(kind,title)=>'<div class="ny-row ny-choice"><div class="field">'+title+'</div><small data-chosen="'+kind+'" aria-live="polite"></small></div>'+
+  '<div class="ny-picker '+(kind==='wax'?'ny-waxes':'')+'" role="group" aria-label="'+title+'">'+
+  Object.entries(label[kind]).map(([name,text])=>'<button type="button" data-'+kind+'="'+name+'" title="'+text+'" aria-label="'+text+'">'+
+   (kind==='envelope'?envelopeSvg({...packing(f),envelope:name}):waxSvg({wax:name}))+'</button>').join('')+'</div>'
+ return '<div class="ny-wrap">'+row('envelope',words('选信封','Envelope'))+row('wax',words('选火漆','Wax seal'))+'<div class="ny-pack"></div></div>'
+}
+function bindPacking(f){
+ const label=stationeryNames(),wrap=$('.ny-pack')
+ Object.assign(f,packing(f))
+ function draw(which){
+  for(const kind of ['envelope','wax']){
+   $('[data-chosen="'+kind+'"]').textContent=label[kind][f[kind]]
+   for(const b of all('[data-'+kind+']')){
+    b.setAttribute('aria-pressed',b.dataset[kind]===f[kind])
+    if(which==='wax'&&kind==='envelope')b.innerHTML=envelopeSvg({...packing(f),envelope:b.dataset.envelope})
+   }
+  }
+  wrap.innerHTML=envelopeSvg(f);wrap.dataset.wrap=f.envelope;wrap.dataset.seal=f.wax
+  if(!which||reduced)return
+  if(which==='wax'){
+   const seal=$('.ps-cover-wax',wrap)
+   seal.style.transformBox='fill-box';seal.style.transformOrigin='center'
+   seal.animate([{scale:1.75,opacity:.1},{scale:.88,opacity:1,offset:.58},{scale:1.08,offset:.79},{scale:1}],{duration:345,easing:'ease-out'})
+  }else wrap.animate([{transform:'translateY(-9px) rotate(-4deg)',opacity:.62},{transform:'translateY(2px) rotate(1deg)',opacity:1,offset:.77},{transform:'none'}],{duration:310,easing:'ease-out'})
+ }
+ for(const kind of ['envelope','wax'])for(const b of all('[data-'+kind+']'))b.onclick=()=>{
+  f[kind]=b.dataset[kind];draw(kind);paperFx(kind==='wax'?'stamp':'flip')
+ }
+ draw()
+}
+function holidayHint(){
+ return '<div class="ny-edition"><span aria-hidden="true" class="ny-star">✦</span><div><strong>2026 → 2027</strong><small>'+
+  words('选张舍不得删的照片，写下那一刻。','Pick a photo you kept. Tell its story.')+'</small></div><button id="regularEdition" type="button">'+words('换回普通款','Standard card')+'</button></div>'
+}
+function holidayWriting(){
+ if(!$('#nyHint'))return
+ const prompts=locale==='zh'?[
+  '拍下这张照片的时候，我在想……',
+  '今年有那么一天，我特别想谢谢你……',
+  '如果能把这一刻装进口袋，我会……',
+  '明年，想和你一起去……'
+ ]:[
+  'When I took this photo, I was thinking about…',
+  'This year, I especially wanted to thank you for…',
+  'If I could keep this moment in my pocket…',
+  'Next year, let’s go to…'
+ ]
+ const note=$('#note'),b=$('#nyHint')
+ let cursor=0
+ note.placeholder=prompts[0];b.hidden=!!note.value
+ b.onclick=()=>{cursor=(cursor+1)%prompts.length;note.placeholder=prompts[cursor]}
+ note.addEventListener('input',()=>{b.hidden=!!note.value})
+}
+function packingReceipt(x){
+ if(!x.envelope)return ''
+ return '<div class="ny-receipt" '+wrapAttrs(x)+'>'+envelopeSvg(packing(x))+'<div><strong>'+packingName(x)+'</strong><small>'+
+ words('朋友点开链接，就会看到这封信。','This envelope will greet your friend when they open the link.')+'</small></div></div>'
+}
+function letterArt(x){
+ if(!x.envelope)return mailboxArt
+ const start=mailboxArt.indexOf('<g transform="translate(84 23)')
+ const end=mailboxArt.indexOf('<g class="psm26-lip">')
+ if(start<0||end<start)return mailboxArt
+ const cover=envelopeSvg(packing(x)).replace('<svg ','<svg x="81" y="24" width="98" height="63" ')
+ return mailboxArt.slice(0,start)+'<g transform="rotate(-8 130 56)" '+wrapAttrs(x)+'>'+cover+'</g></g></g>'+mailboxArt.slice(end)
+}
+function seasonalStamp(x){
+ const mark=imprint(x.date)
+ if(!isWinter(x))return mark
+ return mark.replace('AIR MAIL','★ 2027 ★').replace('P · S','NY').replaceAll('#342a2b','#762827').replaceAll('#30262a','#6d2022')
+}
+
+
+function stampDesk(){
+ return '<div class="ny-row"><div class="field">'+t('stockStamp')+'</div><span class="ny-press-name" aria-live="polite"></span><button id="tryPress" type="button">'+
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M4 18v-3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3ZM9 13c2-4-1-4-1-7a4 4 0 1 1 8 0c0 3-3 3-1 7"/></svg>'+
+ words('试盖邮戳','Try postmark')+'</button></div><div class="ny-proof" aria-hidden="true"><canvas width="480" height="320"></canvas><span class="ny-tile"></span></div>'
+}
+// At phone widths the writing surface may be several screens above the stamp tray.
+function previewCorner(f){
+ const proof=$('.ny-proof')
+ if(!proof)return
+ $('.ny-press-name').textContent=f.plain?t('noStamp'):stamps[f.stamp][0]
+ $('.ny-tile',proof).innerHTML=f.plain?'':stamp(f.stamp)
+ proof.style.setProperty('--stock',stocks[f.stock][1])
+ const previous=$('img,video',proof)
+ if((previous?.getAttribute('src')||'')!==f.src){
+  previous?.remove()
+  if(f.src){
+   const el=document.createElement(f.video?'video':'img')
+   if(f.video){el.muted=true;el.playsInline=true;el.preload='metadata'}else el.alt=''
+   el.src=f.src;proof.prepend(el)
+  }
+ }
+ if(!proof.offsetWidth)return
+ const pen=$('canvas',proof).getContext('2d')
+ pen.save();pen.scale(1/3,1/3)
+ if(f.side)redraw(pen,f.lines[0]);else{pen.clearRect(0,0,W,H);pen.drawImage($('#inkCanvas'),0,0)}
+ for(const a of pieceList(f.lines[0])){
+  const im=decodeAsset(artSource(f,a))
+  if(!im.naturalWidth)continue
+  pen.save();pen.translate(a.x,a.y);pen.rotate(a.angle*Math.PI/180)
+  pen.drawImage(im,-a.w/2,-a.h/2,a.w,a.h);pen.restore()
+ }
+ pen.restore()
+}
+function clearTrial(){
+ all('.ny-dry,.ny-glide').forEach(el=>el.remove())
+ all('.markSample,.ny-tile').forEach(el=>el.style.visibility='')
+}
+function floatStamp(button){
+ const target=$('.ny-proof').offsetWidth?$('.ny-tile'):$('.markSample')
+ const origin=$('.stamp',button)
+ if(!origin||!target||reduced)return
+ const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect()
+ if(!a.width||!b.width)return
+ const holder=pop.getBoundingClientRect()
+ if(b.top<holder.top||b.bottom>holder.bottom){
+  target.animate([{scale:1.2},{scale:1}],{duration:170})
+  return
+ }
+ const flyer=document.createElement('span'),w=origin.offsetWidth,h=origin.offsetHeight
+ flyer.className='ny-glide';flyer.setAttribute('aria-hidden','true')
+ Object.assign(flyer.style,{width:w+'px',left:a.left+(a.width-w)/2+'px',top:a.top+(a.height-h)/2+'px'})
+ flyer.append(origin.cloneNode(true));article.append(flyer)
+ const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,k=target.offsetWidth/w
+ const pose=(x,y,r,z)=>'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+z+')'
+ target.style.visibility='hidden'
+ const move=flyer.animate([
+  {transform:pose(0,0,-4,1),easing:'ease-out'},
+  {transform:pose(dx*.29,dy*.33-22,-16,1.16),offset:.28,easing:'cubic-bezier(.29,.14,.21,1)'},
+  {transform:pose(dx,dy,7,k*.94),offset:.79},
+  {transform:pose(dx,dy,7,k*1.04),offset:.91},
+  {transform:pose(dx,dy,7,k)}
+ ],{duration:480,fill:'both'})
+ const settle=()=>{if(!flyer.isConnected)return;flyer.remove();target.style.visibility='';paperFx('stick')}
+ move.onfinish=move.oncancel=settle
+ pop.addEventListener('scroll',settle,{once:true,passive:true})
+ setTimeout(()=>{pop.removeEventListener('scroll',settle);settle()},650)
+}
+function dryStamp(f){
+ clearTrial()
+ const target=$('.ny-proof').offsetWidth?$('.ny-proof'):$('.board')
+ if(target.classList.contains('ny-proof')){
+  const box=target.getBoundingClientRect(),clip=pop.getBoundingClientRect()
+  if(box.top<clip.top+6||box.bottom>clip.bottom-8)target.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ const dry=document.createElement('div')
+ dry.className='ny-dry';dry.setAttribute('aria-hidden','true')
+ dry.innerHTML=postalHandle+seasonalStamp({...f,date:postDate()})
+ target.append(dry)
+ setTimeout(()=>{if(dry.isConnected)paperFx('stamp')},reduced?0:310)
+}
+function animatePiece(el,kind){
+ if(!el||reduced)return
+ if(kind==='tape')el.animate([{clipPath:'inset(0 98% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:330,easing:'cubic-bezier(.24,.8,.42,1)'})
+ else el.animate([{scale:1.34,rotate:'-7deg',opacity:.45},{scale:.96,rotate:'2deg',opacity:1,offset:.69},{scale:1,rotate:'0deg'}],{duration:280,easing:'ease-out'})
+}
+function mailOpenArt(x){
+ return (isWinter(x)?snow(26)+'<div class="ny-inside">'+words('跨年特邮 · 2026 → 2027','New Year’s Post · 2026 → 2027')+'</div>':'')+
+  '<button class="ps-open-art" aria-label="'+esc(t('open'))+'">'+letterArt(x)+'</button>'
+}
+function packForFlight(x){
+ const c=packing(x),tone={kraft:'#d5ab79',rose:'#d99c94',midnight:'#263959',pine:'#396552'}[c.envelope]
+ const cover=()=>envelopeSvg(c).replace('<svg ','<svg preserveAspectRatio="none" ')
+ return '<div class="ps-air" '+wrapAttrs(c)+' style="--wrap:'+tone+';--lining:linear-gradient(#f3d49a,'+tone+')">'+
+  '<div class="ps-envelope"></div><div class="ps-paper"></div><div class="ps-sleeve">'+cover()+'</div><div class="ps-flap">'+cover()+'</div></div>'
+}
+
 function postScene(x,delivered=false){
  if(reduced||!pop.open||pop.dataset.kind!=='ready')return
  const zone=$('.sendpic')
@@ -1746,9 +2197,9 @@ function postScene(x,delivered=false){
  shot.className='ps-shot'
  for(const video of all('video',shot)){video.muted=true;video.autoplay=false;video.controls=false}
  if(!x.backArt)shot.insertAdjacentHTML('beforeend','<div class="postage">'+stamp(x.stamp)+'</div>'+imprint(x.date))
- const handle='<svg class="ps-handle" viewBox="0 0 120 170"><defs><linearGradient id="ps-birch"><stop stop-color="#6c2b1c"/><stop offset=".26" stop-color="#d58147"/><stop offset=".4" stop-color="#b9592c"/><stop offset="1" stop-color="#531e19"/></linearGradient></defs><g stroke="#51211b" stroke-width="2.4"><path fill="url(#ps-birch)" d="M34 132C57 81 24 69 24 40C24 -3 96 -3 96 40C96 69 63 81 86 132Z"/><rect x="32" y="111" width="56" height="15" rx="6" fill="#dda64b"/><rect x="10" y="124" width="100" height="27" rx="7" fill="url(#ps-birch)"/><path fill="#34252c" d="M14 151h92v10H14z"/></g><path d="M39 39q1-15 17-17" stroke="#f1b777" stroke-linecap="round" stroke-width="6" fill="none"/></svg>'
- const seal='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#9e2e21"/><circle cx="30" cy="30" r="22" fill="#b7442c" stroke="#d97c5c" stroke-width="2"/><path fill="#ffe5c1" d="M30 44C8 27 21 16 30 24C39 16 52 27 30 44"/></svg>'
- scene.innerHTML='<div class="ps-stage"><div class="ps-air"><div class="ps-envelope"></div><div class="ps-paper"></div><div class="ps-sleeve"></div><div class="ps-flap">'+seal+'</div></div>'+handle+'</div><strong>'+
+ const handle=postalHandle
+
+ scene.innerHTML='<div class="ps-stage">'+packForFlight(x)+handle+'</div><strong>'+
  (delivered?words('回信已投进对方信箱','Reply delivered'):words('邮戳盖好啦，链接可以分享了','Stamped and ready to share'))+'</strong>'+
  (matchMedia('(max-width:780px)').matches?'<small>'+words('轻点跳过','Tap to skip')+'</small>':'')
  $('.ps-paper',scene).append(shot)
@@ -1759,20 +2210,21 @@ function postScene(x,delivered=false){
 function craftSheet(x,back){
  const art=x.frontArt?'<img class="thumbPaint" src="'+esc(x.frontArt)+'" alt="" draggable="false">':''
  const mark=x.plain?'':'<div class="postage">'+stamp(x.stamp)+'</div>'
- return '<div class="sheet inked '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(x.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(x)+art+mark+(sentCard(x)?imprint(x.date):'')+'</div><div class="caption"><div class="place"><span>'+esc(x.place)+'</span></div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back writtenFace"><div class="letterArt"><img alt="'+t('handNote')+'" src="'+esc(x.backArt)+'" draggable="false"><span class="note">'+esc(x.note)+'</span></div><div class="addressLine"><div class="names"><b>To '+esc(x.to||t('dear'))+' · From '+esc(x.from||t('anon'))+'</b><br>'+esc(x.date)+'</div><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(x.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')
+ return '<div class="sheet inked '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(x.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(x)+art+mark+(sentCard(x)||isWinter(x)?seasonalStamp(x):'')+'</div><div class="caption"><div class="place"><span>'+esc(x.place)+'</span></div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back writtenFace"><div class="letterArt"><img alt="'+t('handNote')+'" src="'+esc(x.backArt)+'" draggable="false"><span class="note">'+esc(x.note)+'</span></div><div class="addressLine"><div class="names"><b>To '+esc(x.to||t('dear'))+' · From '+esc(x.from||t('anon'))+'</b><br>'+esc(x.date)+'</div><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(x.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')
 }
 function newDraft(){return {place:'',from:'',to:'',note:'',stamp:6,public:false,plain:false,src:'',date:postDate(),side:0,lines:[[],[]],future:[[],[]],tool:'penTool',size:66,face:0,letter:0,stock:0,color:1,width:9}}
 function reply(){
  if(!guest||d!==guest)return
  if(!draft||replyFor!==guest){
   if(draft&&!confirm(t('discardExisting')))return
-  version++;draft=newDraft();draft.to=(guest.from||'').trim();replyFor=guest
+  version++;draft=isWinter(guest)&&inNewYear()?holidayDraft(false):newDraft();draft.to=(guest.from||'').trim();replyFor=guest
  }
  make()
 }
 function make(){
 draft??=newDraft()
 const f=draft
+Object.assign(f,packing(f))
 const options=fonts.map(([k,font],i)=>'<button data-font="'+i+'" style="font-family:'+esc(font)+'">'+t(k)+'</button>').join('')
 const penButtons=['penTool','markerTool','eraserTool'].map(artButton).join('')
 const historyButtons=['undo','redo','wipe'].map(artButton).join('')
@@ -1780,21 +2232,22 @@ const samplesRow=samples.slice(0,5).map((x,i)=>'<button aria-label="'+x.cn+'"><i
 const rows=['place','from','to'].map((id,i)=>'<label>'+t(['shortPlace','signature','recipient'][i])+'<input id="'+id+'" type="text" maxlength="'+(i?18:24)+'" placeholder="'+t(['placeHint','optional','dear'][i])+'"></label>').join('')
 const stampsRow=stamps.map((x,i)=>'<button title="'+esc(x[0])+'" aria-label="'+esc(x[0]+t('stamp'))+'">'+stamp(i)+'</button>').join('')
 const html=[
- '<div class="studio"><div class="bench">',
+ '<div class="studio'+(isWinter(f)?' ny-season':'')+'"><div class="bench">'+(isWinter(f)?snow(24):''),
  '<div class="benchTop"><div class="sideTabs"><button id="frontTab">'+t('drawFront')+'</button><button id="backTab">'+t('drawBack')+'</button></div><div class="journalButtons"><span class="soundControl"><button class="soundBtn" type="button"></button><span class="soundMenu"><select class="soundSelect"></select></span></span><button class="sketchAction" id="expand"></button></div></div>',
  '<div id="spot" class="boardEdge"><div class="board"><div class="mat"></div><canvas id="letters" height="960" width="1440"></canvas><div class="handGuide"></div><canvas height="960" width="1440" id="inkCanvas" aria-label="'+t('onPaper')+'"></canvas><div class="markSample"></div><div class="decalLayer"></div></div></div>',
  '<div class="tabRow"><div class="jtabs"><button data-jmode="draw">'+t('brushMode')+'</button><button data-jmode="tape">'+t('tapeMode')+'</button><button data-jmode="sticker">'+t('stickerMode')+'</button><button data-jmode="stamp">'+t('stampMode')+'</button></div><div class="paintTools">'+historyButtons+'</div></div><div class="drawer" hidden><div class="drawerItems"></div><div class="pieceTools"></div></div><div class="penBar"><div class="paintTools">'+penButtons+'</div><label class="sketchControl"><span>'+t('lineWeight')+'</span><input id="weight" type="range" min="3" max="34" aria-label="'+t('lineWeight')+'"><span id="penDot"></span></label></div>',
  '<div class="formatLine"><div class="inks" role="group" aria-label="'+t('inkColor')+'">'+swatches(colors,'pen')+'</div><div class="paperButtons" role="group" aria-label="'+t('paper')+'"><span>'+t('paper')+'</span>'+swatches(stocks,'paper')+'</div></div>',
  '<div class="photoLine"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" hidden><button id="choose" title="'+t('selectMedia')+'" class="sketchAction">'+icons.photo+t('selectMedia')+'</button><button id="paperBlank">'+t('blank')+'</button><div class="choices">'+samplesRow+'</div></div>',
  '<details class="legal"><summary>'+t('scrapHelp')+'</summary><p>'+t('keepInk')+' '+t('localMedia')+'</p></details></div>',
- '<div class="form"><div class="row">'+rows+'</div>',
- '<label><span class="studioTitle">'+t('letterBody')+'<small id="count"></small></span><textarea id="note" maxlength="120" placeholder="'+t('typeHint')+'"></textarea></label>',
+ '<div class="form">'+(isWinter(f)?holidayHint():'')+'<div class="row">'+rows+'</div>',
+ '<label><span class="studioTitle">'+t('letterBody')+'<small id="count"></small></span><textarea id="note" maxlength="120" placeholder="'+t('typeHint')+'"></textarea></label>'+(isWinter(f)?'<button type="button" id="nyHint" class="ny-openers">'+words('换一个开头 ↻','Another writing prompt ↻')+'</button>':''),
  '<div><div class="field">'+t('font')+'</div><div class="fontOptions">'+options+'</div></div>',
  '<div class="fontLine"><div class="inks" role="group" aria-label="'+t('letterInk')+'">'+swatches(colors.slice(0,6),'letter')+'</div><label>'+t('size')+'<select id="letterSize" title="'+t('fit')+'"><option value="48">S</option><option value="66">M</option><option value="86">L</option><option value="110">XL</option></select></label></div>',
- '<div><div class="field">'+t('stockStamp')+'</div><div class="stampGrid">'+stampsRow+'<button class="noneStamp" aria-label="'+t('off')+'">'+t('noStamp')+'</button></div></div>',
+ '<div>'+stampDesk()+'<div class="stampGrid">'+stampsRow+'<button class="noneStamp" aria-label="'+t('off')+'">'+t('noStamp')+'</button></div></div>',
+ packingFields(f),
  '<div><small>'+t('privateFirst')+'</small><p id="fail" class="hint" role="alert"></p></div><div class="studioFoot"><button id="reset" class="textlink">'+t('reset')+'</button><button id="finish" class="action dark">'+icons.pen+t('continue')+'</button></div></div></div>'
 ].join('')
-openPanel(t(replyFor?'reply':'newNote'),'make',html);showSound()
+openPanel(replyFor?t('reply'):isWinter(f)?holidayTitle():t('newNote'),'make',html);showSound();bindPacking(f)
 const canvas=$('#inkCanvas'),g=canvas.getContext('2d'),letters=$('#letters').getContext('2d')
 const base=artCanvas(),prior=base.getContext('2d')
 let line=null,pointer=null,frame=null,valid=true
@@ -1830,9 +2283,10 @@ function preview(side=f.side){
  $('.board').style.setProperty('--stock',stocks[f.stock][1])
  const mat=$('.mat');$('video',mat)?.pause()
  mat.innerHTML=!f.side&&f.src?media(f):''
+ clearTrial()
  $('.markSample').innerHTML=f.side||f.plain?'':stamp(f.stamp)
  $('.handGuide').textContent=t(f.side?'backBlank':'horizontal')
- pageText();redraw(g,f.lines[f.side]);state();toolState();journal.show()
+ pageText();redraw(g,f.lines[f.side]);state();toolState();journal.show();previewCorner(f)
 }
 function brushWidth(){return f.width*(f.tool==='markerTool'?4:f.tool==='eraserTool'?5:1)}
 function addPoint(e){
@@ -1848,6 +2302,7 @@ function endLine(e){
  if(e?.type==='pointerup')addPoint(e)
  cancelAnimationFrame(frame);frame=null;drawActive()
  f.lines[f.side].push(line);f.future[f.side]=[];pointer=null;line=null
+ if(!f.side)previewCorner(f)
  state();if($('#fail').textContent===t('noEmpty'))$('#fail').textContent=''
 }
 canvas.onpointerdown=e=>{
@@ -1889,10 +2344,10 @@ function bringBoardIntoView(){
 function historyStep(dir){
  endLine();let [a,b]=dir?[f.future,f.lines]:[f.lines,f.future],st=a[f.side].pop()
  if(st)b[f.side].push(st)
- redraw(g,f.lines[f.side]);state();journal.show()
+ redraw(g,f.lines[f.side]);state();journal.show();previewCorner(f)
 }
 $('#undo').onclick=()=>historyStep(false);$('#redo').onclick=()=>historyStep(true)
-$('#wipe').onclick=()=>{if(!confirm(t('wipeConfirm')))return;endLine();f.lines[f.side]=f.lines[f.side].filter(s=>s.tool==='pieces');f.future[f.side]=[];redraw(g,[]);state();journal.show()}
+$('#wipe').onclick=()=>{if(!confirm(t('wipeConfirm')))return;endLine();f.lines[f.side]=f.lines[f.side].filter(s=>s.tool==='pieces');f.future[f.side]=[];redraw(g,[]);state();journal.show();previewCorner(f)}
 $('.studio').onkeydown=e=>{if(e.target.closest('textarea,input,select')||!(e.ctrlKey||e.metaKey))return;if(e.key.toLowerCase()==='z'){e.preventDefault();historyStep(e.shiftKey)}}
 for(const id of ['penTool','markerTool','eraserTool'])$('#'+id).onclick=()=>{f.tool=id;toolState();bringBoardIntoView()}
 for(const [group,k] of [['pen','color'],['font','face'],['paper','stock'],['letter','letter']])all('[data-'+group+']').forEach((b,i)=>b.onclick=()=>{
@@ -1911,7 +2366,17 @@ for(const key of ['place','from','to','note']){
  let input=$('#'+key);input.value=f[key];input.oninput=()=>{f[key]=input.value;if(key==='note'){if(!f.side)preview(1);else{pageText();state()}}}
 }
 $('#note').onfocus=()=>{if(!f.side)preview(1)}
-all('.stampGrid button').forEach((b,i)=>b.onclick=()=>{f.plain=i===stamps.length;if(!f.plain)f.stamp=i;preview(0);pop.scrollTop=0})
+if(isWinter(f)){
+ holidayWriting()
+ $('#regularEdition').onclick=()=>{endLine();delete f.season;make()}
+}
+all('.stampGrid button').forEach((b,i)=>b.onclick=()=>{f.plain=i===stamps.length;if(!f.plain)f.stamp=i;preview(0);if(!f.plain)floatStamp(b)})
+$('#tryPress').onclick=()=>{if(f.side)preview(0);dryStamp(f)}
+if(window.ResizeObserver){
+ const proof=$('.ny-proof')
+ const sizes=new ResizeObserver(()=>{if(!proof.isConnected)sizes.disconnect();else if(proof.offsetWidth)previewCorner(f)})
+ sizes.observe(proof)
+}
 all('.choices button').forEach((b,i)=>b.onclick=()=>{version++;let swap=!f.place||samples.some(x=>x.place===f.place);f.src=samples[i].src;f.video=false;f.source=samples[i].source;if(swap)f.place=$('#place').value=samples[i].place;$('#fail').textContent='';preview(0)})
 async function choose(file){
 if(!file)return
@@ -1928,7 +2393,7 @@ if(samples.some(s=>s.src===f.src&&s.place===f.place))f.place=$('#place').value='
 }catch(e){if(seq===version&&$('#fail'))$('#fail').textContent=e.message}}
 $('#file').onchange=e=>{choose(e.target.files[0]);e.target.value=''}
 $('#spot').ondragover=e=>e.preventDefault();$('#spot').ondrop=e=>{e.preventDefault();choose(e.dataTransfer.files[0])}
-$('#reset').onclick=()=>{if(!confirm(t('clearConfirm')))return;version++;draft=null;replyFor=null;make()}
+$('#reset').onclick=()=>{if(!confirm(t('clearConfirm')))return;version++;draft=isWinter(f)&&inNewYear()?holidayDraft(false):null;replyFor=null;make()}
 $('#finish').onclick=async()=>{
  if(writing||$('#fail').textContent===t('loading'))return
  endLine()
@@ -1940,7 +2405,7 @@ $('#finish').onclick=async()=>{
  try{if(db){await record(x);persisted=true}}catch{}finally{writing=false}
  const replying=!!replyFor;mine.unshift(x);draft=null;replyFor=null;stack=[];if(finish.isConnected)ready(x,persisted,replying)
 }
-const journal=mountJournal(f,()=>{state();journal.show()})
+const journal=mountJournal(f,()=>{state();journal.show();previewCorner(f)})
 preview()}
 async function artPoster(x){
  const c=document.createElement('canvas');c.width=1552;c.height=2230
@@ -1958,8 +2423,8 @@ async function artPoster(x){
  const im=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))
   g.save();g.translate(W*.9075,H*.04+115);g.rotate(7*Math.PI/180);g.fillStyle='#fffefa';g.fillRect(-90,-115,180,230);g.drawImage(im,-90,-115,180,230);g.restore()
  }
- if(sentCard(x)&&imprint(x.date)){
-  const stampInk=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(imprint(x.date)))
+ if((sentCard(x)||isWinter(x))&&seasonalStamp(x)){
+  const stampInk=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(seasonalStamp(x)))
   const w=W*.35,h=w*128/260
   g.save();g.translate(W*.783,H*.09+h/2);g.rotate(-10*Math.PI/180)
   g.drawImage(stampInk,-w/2,-h/2,w,h);g.restore()
@@ -2048,13 +2513,13 @@ const media=await (await fetch(x.src)).blob()
 let result
 if(x.backArt){
 const body=new FormData()
-body.append('meta',JSON.stringify({place,date,from,to,note,stamp,plain:!!x.plain}))
+body.append('meta',JSON.stringify({place,date,from,to,note,stamp,plain:!!x.plain,...packing(x)}))
 body.append('media',media,'card')
 body.append('back',await (await fetch(x.backArt)).blob(),'back.png')
 if(x.frontArt)body.append('front',await (await fetch(x.frontArt)).blob(),'front.png')
 result=await api('cards',{method:'POST',headers:await uploadHeaders(),body})
 }else{
- const headers={...await uploadHeaders(),'X-Card':encodeURIComponent(JSON.stringify({place,date,from,to,note,stamp})),'Content-Type':media.type}
+ const headers={...await uploadHeaders(),'X-Card':encodeURIComponent(JSON.stringify({place,date,from,to,note,stamp,...packing(x)})),'Content-Type':media.type}
  result=await api('cards',{method:'POST',headers,body:media})
 }
 const {key,ownerToken}=result
@@ -2075,8 +2540,17 @@ const symbol=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function ready(x,persisted=true,replying=false){
 replying=replying||!!x.replyParent
 const online=service.online,tabnames=[t('download'),t('link'),t('email')]
-openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><div id="verification" hidden></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
+openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p>'+packingReceipt(x)+'</div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><div id="verification" hidden></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" id="writeNext">'+t('another')+'</button></div><div id="result"></div>')
 wire($('.ministage'))
+$('#writeNext').onclick=()=>{
+ if(draft&&!confirm(t('discardExisting')))return
+ version++;replyFor=null
+ const next=isWinter(x)&&inNewYear()?holidayDraft(false):newDraft()
+ const {envelope,wax}=packing(x)
+ draft={...next,envelope,wax,plain:!!x.plain}
+ if(stamps[x.stamp])draft.stamp=x.stamp
+ make()
+}
 if(x.localDrawing){
  const edit=document.createElement('button');edit.id='copyDesign';edit.className='textlink';edit.textContent=t('editSaved')
  edit.onclick=()=>{if(draft&&!confirm(t('discardExisting')))return;replyFor=null;draft=structuredClone(x.localDrawing);draft.src=draft.blank?'':x.src;make()}
@@ -2155,7 +2629,7 @@ action('#deliverReply',deliverReply)
 if($('#deliverReply'))$('#deliverReply').disabled=working
 action('#fallback',()=>{tab=0;render()})
 action('#gen',gen)
-action('#copy',async()=>{try{await navigator.clipboard.writeText(letterURL(x));notice(t('copied'))}catch{$('#url').select();log.textContent=t('copyManual')}})
+action('#copy',async()=>{const button=$('#copy'),label=t(replying?'replyCopy':'copy');try{await navigator.clipboard.writeText(letterURL(x));button.textContent='✓ '+t('copied');button.setAttribute('role','status');if(!reduced)button.animate([{scale:.97},{scale:1.018},{scale:1}],{duration:270});setTimeout(()=>{button.textContent=label},1700)}catch{if(panel.isConnected){$('#url').select();log.textContent=t('copyManual')}}})
 action('#share',()=>navigator.share({title:t('inbox'),url:letterURL(x)}))
 action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});revision++;clearTimeout(pollId);delete x.key;delete x.ownerToken;delete x.gallery;delete x.review;delete x.checking;delete x.delivered;await remember(x);refreshCard();render();notice(t('revoked'))})
 }else{
@@ -2387,7 +2861,7 @@ async function mailbox(){
 }
 $('#mailbox').onclick=mailbox
 function showLetter(a){
- openPanel(t('inbox'),'inbox','<div class="letterOpen ps-incoming"><button class="ps-open-art" aria-label="'+esc(t('open'))+'">'+mailboxArt+'</button><h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
+ openPanel(t('inbox'),'inbox','<div class="letterOpen ps-incoming'+(isWinter(a)?' ny-winter':'')+'">'+mailOpenArt(a)+'<h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
  const packet=$('.ps-incoming')
  const open=()=>{
   if(packet.classList.contains('is-opening'))return
@@ -2399,7 +2873,7 @@ function showLetter(a){
    if(!reduced)current.animate([{opacity:0,transform:'translateY(42px) rotate(5deg) scale(.87)'},{opacity:1,transform:'none'}],{duration:540,easing:'cubic-bezier(.17,.76,.27,1)'})
    if(location.hash.startsWith('#card/'))history.replaceState(null,'',location.pathname+location.search)
   }
-  if(reduced)finish();else setTimeout(finish,850)
+  if(reduced)finish();else setTimeout(finish,a.envelope?1240:850)
  }
  $('#openCard').onclick=open;$('.ps-open-art').onclick=open
 }
@@ -2411,5 +2885,9 @@ try{const status=await api('status');if(status.online===true){service=status;awa
 setLabels()
 startAudio()
 init()
+holidayLink()
+window.addEventListener('hashchange',holidayLink)
+window.addEventListener('pageshow',setHoliday)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setHoliday()})
 connect()
 </script></body></html>

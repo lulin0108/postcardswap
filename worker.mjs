@@ -9,6 +9,22 @@ const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Con
 const fail=(message,status=400)=>response({error:message},status)
 const mailOn=e=>Boolean(e.EMAIL?.send&&e.MAIL_FROM&&e.SITE_URL)
 const mime=['image/jpeg','image/webp','video/mp4','video/webm','video/quicktime']
+// Store only names of bundled artwork in the existing card manifest.
+// Older cards omit these fields and keep their original response shape.
+const stationeryChoices={
+  envelope:['kraft','pine','midnight','rose'],
+  wax:['red','gold','green','plum'],
+  season:['ny2027']
+}
+function stationery(m){
+  const style={}
+  for(const [field,choices] of Object.entries(stationeryChoices)){
+    if(!Object.hasOwn(m,field))continue
+    if(!choices.includes(m[field]))return null
+    style[field]=m[field]
+  }
+  return style
+}
 // One independent management credential per card. Only its digest is stored.
 // The read link, public listing, exported card and reply never receive it.
 async function fingerprint(token){
@@ -60,7 +76,7 @@ async function readMedia(req,kv,path,type){
 }
 function readCard(req,r,key,m,action,hideTo=true){
   if(!action)return response({place:m.place,date:m.date,note:m.note,stamp:m.stamp,video:m.video,
-    from:m.from,to:hideTo?'':m.to,ink:!!m.ink,overlay:!!m.overlay,plain:!!m.plain})
+    from:m.from,to:hideTo?'':m.to,ink:!!m.ink,overlay:!!m.overlay,plain:!!m.plain,...stationery(m)})
   if(parts(m).includes(action))return readMedia(req,r,action+'/'+key,action==='media'?m.type:'image/png')
   return fail('没有这个操作',404)
 }
@@ -152,7 +168,9 @@ async function route(req,env,ctx){
       }catch{return fail('卡片信息有误')}
       if(!mime.includes(type)||!validMedia(payload,type)||!payload.byteLength||payload.byteLength>25*1024*1024)return fail('文件格式或大小不符合要求')
       if(!m||!Number.isInteger(m.stamp)||m.stamp<0||m.stamp>15)return fail('请检查邮票')
-      const data={stamp:m.stamp,video:type.startsWith('video/'),type,ink:mult,overlay:!!front,plain:m.plain===true}
+      const style=stationery(m)
+      if(!style)return fail('请检查信封和火漆')
+      const data={stamp:m.stamp,video:type.startsWith('video/'),type,ink:mult,overlay:!!front,plain:m.plain===true,...style}
       for(const [field,max] of Object.entries({place:24,date:30,note:120,from:18,to:18})){
         if(typeof m[field]!=='string'||m[field].length>max)return fail('请检查卡片文字')
         data[field]=m[field]
