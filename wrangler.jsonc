@@ -2,6 +2,10 @@
   "name": "postcardswap",
   "main": "worker.mjs",
   "compatibility_date": "2026-10-01",
+  "keep_vars": true,
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHHBSAqsazfYzGjh"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
