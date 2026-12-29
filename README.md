@@ -40,20 +40,26 @@ The interface, seven sample notes and email templates are available in Simplifie
 
 ## 部署到 Workers Free
 
-内测使用 Cloudflare Workers 和 Workers KV，页面与 API 一起部署。打开 `dist/index.html` 仍可离线制作和保存卡片。无需开通 R2，也无需设置共享密码。
+1. 保持原项目 `postcardswap`、分支 main、仓库根目录和部署命令 `npx wrangler deploy`。构建命令留空。保留原有 CARDS 命名空间。Wrangler 配置会绑定 AI、CARD_LIMIT 和基于 SQLite 的 SAFETY Durable Object。无需 R2、外部 AI 密钥或付费计划。
+2. 在 Cloudflare 的 Turnstile 下创建 Managed 小组件并添加主机 `postcardswap.lexie96.workers.dev`。域名更换时同步更改小组件许可的主机。
+3. 在项目的 Settings → Variables and Secrets 里添加三个 Secret，一起部署。TURNSTILE_SITE_KEY 填 Site Key，TURNSTILE_SECRET_KEY 填 Secret Key，ADMIN_TOKEN 填密码管理器生成且独立保存的至少 32 位随机英数字符串。第一项是客户端可见的站点标识。另两项保密，切勿提交到仓库、写入链接或贴入聊天。更换管理员密钥会使旧密钥失效。
+4. 访问 `/api/status`，预期 online、ai、admin 为 true，verification 为 enabled。ai 表示已绑定模型服务，不能证明具体一次推理成功。两项 Turnstile 配置都为空时保留原有寄件入口和额度限制。只配置一项或已配置但验证失败时阻止上传。验证成功必须同时匹配提交时的 hostname 与 upload 动作。
+5. 用无隐私的测试卡验证拆信、回寄和举报。在 `/admin` 输入 ADMIN_TOKEN，查看队列，测试恢复、撤下和退出。不要在真实用户的卡片上做测试。KV 跨地区同步需要时间。已被下载的副本不能远程收回。
 
-1. 在 Cloudflare 的 Workers & Pages 选择 Create application，导入 GitHub 仓库 `lulin0108/postcardswap`。使用 Workers 项目，名称为 `postcardswap`。选择 main 分支和仓库根目录。静态资源已在 dist 中，构建命令留空，部署命令用 `npx wrangler deploy`。
-2. 首次部署时，Wrangler 根据 `wrangler.jsonc` 自动创建 KV 命名空间并绑定为 `CARDS`。部署后检查 Worker 的 Bindings 是否有 CARDS。若手动选择已有命名空间，须为本项目单独创建并在配置中固定其 ID。修改绑定前确认原数据仍能读取。
-3. 使用 Wrangler 4.36 或更新版本。检查配置中的 CARD_LIMIT 是否已绑定，当前对同一网络出口的创建请求设置每 60 秒约 4 次的限制。同一 Wi-Fi 下的用户可能共用限额，稍后可以重试。这个限制在各 Cloudflare 节点分别生效，不能保证总用量。参见 [Cloudflare 速率限制说明](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)。
-4. 检查 /api/status 是否返回 online 为 true、sharing 为 per-card。email 为 false 表示没有启用后台代发。前端仍支持打开本机邮件应用。
-5. 先用不含隐私的测试照片生成链接，换一个浏览器打开，确认卡片正反面正确。依次测试公开授权、取消公开和撤销链接。KV 跨地区同步可能需要 60 秒或更久，撤回后旧副本可能暂时可见。
+## 公开审核与举报
 
-## 免费版容量
+- 只有收到了新版的明确公开授权才开始审核。每张卡分别保存同意状态、审核结果与独立的公开标识。撤回公开立即使该标识失效。旧版未审核过的卡片不自动迁入新卡墙，原来的私人链接仍可打开。
+- 用 Workers AI 的 `@cf/cloudflare/clef-flash` 处理服务器保存的静态图、正面装饰、背面手写图、留言、署名、地点及日期。不会主动传递收件人栏、邮箱、管理凭据或私人链接。画面中的手写姓名和遮盖内容仍可能出现在原图中。
+- 模型分别检查暴力血腥、色情、骚扰、诈骗广告、敏感个人资料及不确定性。各项低于 0.10 时自动公开，最高项为暴力、色情、骚扰或诈骗且达到 0.90 时拒绝公开。其余需要复核。这是内测初始阈值，尚未用真实样本校准。误判可编辑副本重新申请。AI 无权删除私人卡片。
+- 只要审核结果不完整、服务不可用、超时、达到审核上限、文件超限、视频或动画无法自动审核，卡片便留在待复核区。提交时先记录请求，晚到的推理结果不能覆盖撤销、下架或已处理的决定。管理员仅可处理当前的待审卡和被举报卡。
+- 卡片持有人可举报，举报后本机隐藏，公共展示暂时中止。管理员可驳回举报恢复展示或彻底下架。独立的管理页面不会自动展示影像，密钥只存在当前页面内存中。下架先在集中记录里阻止读取并删除卡墙映射，再清理存储。若 KV 删除失败，访问仍被阻断，空间仍计入总额。
+- 收到举报并不代表内容已经违规。举报次数是提交次数，不代表不同人数。不要单靠举报次数判定违规。私人分享链接仍可转发，未经举报的私人卡片不会出现在审核台。
 
-- 整个账户共用 1 GB 存储。每日 1,000 次写入、1,000 次删除、1,000 次列举和 100,000 次键读取。用完任一免费配额会导致该类操作失败。存储不会随每日配额重置。
-- 一张新卡通常写入 3 到 4 个键，分别是媒体、背面、可选正面装饰和卡片信息。公开时另用 2 个键。视频比照片占用更多空间。请在控制台检查使用量，接近上限时先清理不再使用的分享链接。线上访问每次加载卡墙都会请求一次 KV 列举，额度耗尽时公开卡墙可能暂时无法加载。
-- KV 限制每个键每秒写入一次。快速反复改变同一张卡的公开状态可能需要等待后再重试。云端媒体单项上限 25 MiB。短视频支持单段字节范围请求，范围读取会在 Worker 中加载完整媒体。请先用照片和小视频实测免费计划的 CPU 与内存限制。
-- 参考 [KV 限额](https://developers.cloudflare.com/kv/platform/limits/)、[KV 同步](https://developers.cloudflare.com/kv/concepts/how-kv-works/) 和 [Wrangler 自动配置](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning)。
+## 内测额度
+
+- 全站每天最多 50 张、合计 64 MiB，任意一项到顶便暂停生成新链接。每个网络出口每 60 秒约可创建 4 张卡。审核请求每天最多 60 次。每日额度在 UTC 00:00（北京时间 08:00）重置。按有效上传预留，失败或撤回不返还当天次数与流量，避免反复写入耗尽额度。
+- 另外限制新版累计占用 700 MiB，删除成功后回收。计算的是媒体和卡片内容，以前的卡片、账户其他项目及存储开销无法计入本项目计数器。请在控制台确认账户用量。达到上限仍可本地制作、下载。免费账户不同服务各有额度，耗尽后请求可能失败。
+- 参考 [Turnstile](https://developers.cloudflare.com/turnstile/)、[KV 配额](https://developers.cloudflare.com/kv/platform/limits/)、[Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/)、[Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) 和 [Clef Flash](https://developers.cloudflare.com/workers-ai/models/clef-flash/)。
 
 ## 隐私与范围
 
@@ -61,8 +67,8 @@ The interface, seven sample notes and email templates are available in Simplifie
 - 上传的短视频可能有定位等元数据。文字、图片和视频中出现的人名不会自动打码。离线勾选只是预览。
 - 公开副本与私人链接使用不同的标识。撤下公开版后，原来的私人链接继续有效。撤销链接会删除云端媒体和卡片，但不能收回已经被别人保存的副本。
 - 每张卡的管理凭据只返回给创建它的浏览器，保存在该浏览器的 IndexedDB 中。服务端保存摘要。凭据不会写入分享链接、卡墙、回信或导出文件。换设备、结束无痕浏览或清除网站数据会失去管理权限，请先在「我写的」中撤销不再需要的链接。收藏和送花保存在本机。公开浏览每次加载抽取至多十张授权卡片。
-- 任何能打开站点的人都能创建链接。限频仅减少连续上传，不能杜绝滥用。广泛推广前应考虑内容审核与举报、存储清理和管理权限恢复。旧版 POST_KEY 仅用于管理以往没有独立凭据的卡片，不适用于新卡。
+- 任何能打开站点的人都能创建链接。限频仅减少连续上传，不能杜绝滥用。广泛推广前应进一步评估误判率、管理权限恢复和存储清理策略。旧版 POST_KEY 仅用于管理以往没有独立凭据的卡片，不适用于新卡。
 
 ## 测试
 
-运行 node tests/kv.cjs 检查 KV 接口、失败清理、公开权限、撤回和视频分段读取。安装 Playwright 并配置 Chromium 后执行 node tests/sharing.cjs。可通过 CHROME_PATH 指定 Chrome 路径。测试使用模拟的 KV 和限频接口，覆盖双语拆信、手机回寄、跨卡权限和本机邮件草稿，不连接真实邮箱。
+用 Node 24 执行 `node tests/kv.cjs` 和 `node tests/safety.cjs`。安装 Playwright 并配置 Chromium 后执行 `node tests/sharing.cjs`、`node tests/admin.cjs`、`node tests/journal.cjs`、`node tests/drawing.cjs`。可通过 CHROME_PATH 指定 Chrome。测试在本地 SQLite 上运行真实的决策和配额逻辑，模拟 KV、限频、AI 和 Turnstile。不会发邮件或上传真实卡片。

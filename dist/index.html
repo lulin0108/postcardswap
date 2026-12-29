@@ -345,6 +345,21 @@ html:lang(en) .studio .form input{font-size:15px}
 @media(max-width:360px){.under .soundBtn span{display:none}.journalButtons{gap:3px}.studio .soundControl .soundBtn{display:flex}}
 .under .soundControl{padding:1px 3px 1px 10px;background:#fffcf1ed;box-shadow:0 1px 4px #283d3420;border-radius:20px}
 @media(max-width:360px){.under .soundControl{padding-left:6px;padding-right:0}.under .soundMenu{width:18px}.under .soundBtn svg{width:16px}}
+#report{min-height:36px;padding:0 5px}#report:hover{color:var(--red)}
+#pop[data-kind=report]{width:450px}
+#reportReason{display:block;width:100%;margin:5px 0 14px;background:#fffef9;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:7px;padding:10px}
+#reportLog{color:var(--red);margin:10px 0 0;font-size:14px}
+#reportForm .row{gap:12px;justify-content:flex-end;flex-wrap:wrap}
+#reportForm .action{padding-inline:16px}
+#approve small{margin-bottom:10px}
+#reviewStatus{border-left:3px solid #548467;background:#eaf0e2;padding:8px 12px;color:#254835;font-size:14px}
+#reviewStatus[data-review="pending"]{background:#fff2d2;color:#664609;border-color:#c59238}
+#reviewStatus[data-review="rejected"]{background:#fbebe6;color:#822d21;border-color:var(--red)}
+#verification{margin-top:12px;text-align:center;scroll-margin-top:80px}
+#verification small{margin-bottom:7px}
+#approve .action{white-space:normal}
+@media(max-width:490px){.under:has(#report:not([hidden])) #infoLabel span{display:none}.under #infoLabel{min-width:28px;min-height:36px;justify-content:center}}
+@media(max-width:355px){#report svg{display:none}.under:has(#report:not([hidden])) #prev span{display:none}}
 </style></head>
 <body>
 <div class="home">
@@ -356,7 +371,7 @@ html:lang(en) .studio .form input{font-size:15px}
 <div class="stage"><div class="tilt" id="current"></div></div>
 <div class="tools"><button class="round" id="flower" aria-label="送一朵花" data-tip="送一朵花" data-act="flower"><svg viewBox="0 0 36 42" aria-hidden="true"><path d="M17 18q-1 13 4 22" stroke="#40684f" stroke-width="2.4" fill="none"/><path fill="#638252" d="M18 36Q3 32 4 19Q15 21 18 36M19 38Q20 18 32 20Q31 32 19 38"/><path d="M8 5Q10 3 14 9L18 2Q20 2 23 9Q28 3 28 7Q29 21 18 23Q7 22 8 5Z" fill="#e5614c"/><path d="M8 6q13 5 13 16Q8 25 8 6" fill="#f78869"/><path fill="#c44534" d="M27 6q-10 9-9 17Q30 21 27 6"/></svg></button><button class="action dark" id="next" data-act="next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg><span>换一张</span></button><button class="round" id="save" data-act="save" data-tip="收藏" aria-label="收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10 3.1C22 15 12 21 12 21Z"/></svg></button></div>
 </main>
-<div class="under"><button data-act="prev" id="prev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v6l3 2"/></svg><span>上一张</span></button><span class="soundControl"><button class="soundBtn" type="button"></button><span class="soundMenu"><select class="soundSelect"></select></span></span><button id="infoLabel" data-act="info"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 2a10 10 0 1 0 .01 0M12 11v6M12 7v.5"/></svg><span>样卡与来源</span></button></div>
+<div class="under"><button data-act="prev" id="prev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v6l3 2"/></svg><span>上一张</span></button><span class="soundControl"><button class="soundBtn" type="button"></button><span class="soundMenu"><select class="soundSelect"></select></span></span><button type="button" id="report" data-act="report" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg><span>举报</span></button><button id="infoLabel" data-act="info"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 2a10 10 0 1 0 .01 0M12 11v6M12 7v.5"/></svg><span>样卡与来源</span></button></div>
 </div>
 <dialog id="pop" aria-labelledby="ttl"><div class="dhead"><h2 id="ttl"></h2><button type="button" class="langSwitch" aria-label="切换到英文"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button><button data-act="close" class="x" aria-label="关闭"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><article></article></dialog>
 <div id="toast" role="status" hidden></div>
@@ -416,8 +431,8 @@ html:lang(en) .studio .form input{font-size:15px}
   "intro": "给远方的人，寄去你眼前的片刻。",
   "help": "点照片翻面，左右轻扫换卡。点小花，留一朵在卡片上。键盘也可以用左右方向键和空格。",
   "privacy": "关于寄送与隐私",
-  "aboutText": "无需登录，拆信后点「回寄一张」就能写回信。生成链接时会上传卡片，只有你另行确认公开，才会加入公共卡墙。收藏、送花和卡片管理权限保存在当前浏览器，清除网站数据会丢失。",
-  "aboutSend": "写完可以导出文件亲自发给朋友。收到文件的人可以保存、转发它，请只选有权分享的内容。",
+  "aboutText": "无需登录，拆信后点「回寄一张」就能写回信。生成链接会上传卡片。只有你另行同意公开且通过审核，才会加入卡墙。收藏、送花和管理权限保存在当前浏览器，清除网站数据会丢失。",
+  "aboutSend": "只分享你有权使用的内容。任何拿到链接的人都可以查看、保存、转发和举报。收到举报后，管理员可查看相关卡片并处理。",
   "sourceTitle": "关于样卡配图",
   "likes": "我的收藏",
   "own": "我写的",
@@ -513,10 +528,13 @@ html:lang(en) .studio .form input{font-size:15px}
   "confirmTo": "将含有收信链接的邮件寄给 ",
   "question": "？",
   "accepted": "邮件服务已接受寄件请求，请留意收件箱或垃圾邮件。",
-  "allow": "允许在 PostcardSwap 公开展示",
-  "publicInfo": "公开版包含影像、地点、署名和留言，隐藏收件人栏与邮箱。请确认已获授权，留言和画面中没有隐私。",
+  "cloudFull": "存储空间已满，请先下载明信片。",
+  "verifyUnavailable": "验证服务暂不可用。请先下载明信片，稍后再试。",
+  "refreshConsent": "请刷新页面并重新确认公开授权。",
+  "allow": "申请在明信片星球公开展示",
+  "publicInfo": "审核通过后展示影像、地点、署名、日期和留言。收件人栏和邮箱会隐藏。请先确认你有分享授权。",
   "localOnly": "默认不公开。离线勾选只预览确认步骤，不会上传，也不会在上线后自动公开。",
-  "authorize": "我已获得授权，确认公开",
+  "authorize": "已获授权，同意审核并申请公开",
   "unpublish": "确认撤下公开版",
   "previewOnly": "上线后还需再次确认授权，才会进入随机浏览。",
   "published": "已加入公开浏览",
@@ -613,7 +631,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "handwriting": "背面可手写或打字",
   "discardExisting": "替换当前未完成的草稿？已保存的卡片会保留。",
   "blankSide": "翻到背面看看",
-  "hideDrawing": "手绘内容也会公开，请检查画面中是否有私人信息。",
+  "hideDrawing": "请勿提交暴力、色情、骚扰或涉及个人隐私的内容。手写姓名也会公开。",
   "brushMode": "画笔",
   "tapeMode": "胶带",
   "stickerMode": "贴纸",
@@ -679,7 +697,31 @@ html:lang(en) .studio .form input{font-size:15px}
   "ownerOnly": "请用生成链接时的浏览器管理这张卡。",
   "localManage": "要撤回链接，请回到这个浏览器的「我写的」。清除网站数据会丢失管理权限。",
   "lostAccess": "无法保存管理权限。离开此页面后，你可能无法撤回这张卡。",
-  "slowDown": "这会儿生成的链接有点多，请等一分钟再试。你也可以先下载明信片。"
+  "slowDown": "这会儿生成的链接有点多，请等一分钟再试。你也可以先下载明信片。",
+  "aiConsent": "我同意 Cloudflare AI 审核图片原件（含遮盖部分）、手绘和文字，不含收件人栏。AI 可能误判，管理员可复核存疑的卡片。",
+  "manualConsent": "视频或 AI 暂不可用时，卡片会转交管理员审核。",
+  "reviewPending": "正在审核，尚未公开。你仍可把链接发给朋友。",
+  "reviewRejected": "这张卡未通过公开审核，原分享链接仍有效。可以编辑副本再申请。",
+  "reviewCancel": "撤回公开申请",
+  "reviewCancelled": "已撤回公开申请",
+  "reviewBusy": "正在检查这张卡，稍等片刻…",
+  "refreshFailed": "暂时无法更新审核状态。请稍后重新打开这张卡。",
+  "dailyLimit": "今日寄件额度已用完。请先下载到本机，明天再试。",
+  "verify": "正在验证，请按提示完成操作。",
+  "verifyFail": "验证未完成，请检查网络并重试。",
+  "report": "举报",
+  "reportTitle": "举报这张明信片",
+  "reportLabel": "举报原因",
+  "reportPrompt": "请选择原因",
+  "reportInfo": "提交后，管理员可查看这张卡及原始影像，包括被遮盖的部分。举报不会直接删除卡片。",
+  "sendReport": "举报并隐藏",
+  "reported": "已收到举报，这张卡已隐藏。",
+  "violence": "暴力或血腥",
+  "sexual": "色情或不当内容",
+  "harassment": "骚扰或仇恨言论",
+  "spam": "广告或垃圾信息",
+  "privacyReport": "侵犯隐私",
+  "other": "其他"
  },
  "en": {
   "title": "PostcardSwap · A postcard for you",
@@ -736,8 +778,8 @@ html:lang(en) .studio .form input{font-size:15px}
   "intro": "Send someone far away a moment from where you are.",
   "help": "Tap a photo to flip it. Swipe to browse, or tap the flower to leave one on the card. You can also use the arrow keys and space bar.",
   "privacy": "Sharing and privacy",
-  "aboutText": "Open a card and tap Reply. No sign-in needed. Creating a link uploads your card. It only appears in the public collection if you confirm. Clearing site data removes favorites, flowers and access to your card controls.",
-  "aboutSend": "You can export a card and send it yourself. Recipients can save and forward it. Only share content you have permission to use.",
+  "aboutText": "Open a card and tap Reply. No sign-in needed. Creating a link uploads your card. Only cards you submit for review and that pass review join the public collection. Clearing site data removes favorites, flowers and access to your card controls.",
+  "aboutSend": "Only share content you have permission to use. Anyone with the link can view, save, forward or report the card. A moderator can view reported cards.",
   "sourceTitle": "About the sample images",
   "likes": "Saved",
   "own": "My cards",
@@ -833,10 +875,13 @@ html:lang(en) .studio .form input{font-size:15px}
   "confirmTo": "Send the postcard link to ",
   "question": "?",
   "accepted": "The email service has accepted your message. Check the inbox or spam folder.",
-  "allow": "Show publicly on PostcardSwap",
-  "publicInfo": "Your media, location, signature and note will be public. The recipient field and email stay hidden. Get permission and check for private details first.",
+  "cloudFull": "Storage is full. Please download your postcard for now.",
+  "verifyUnavailable": "Verification is unavailable. Download your postcard and try again later.",
+  "refreshConsent": "Reload the page and confirm your consent to public review again.",
+  "allow": "Submit to the public collection",
+  "publicInfo": "Approved cards show the media, location, signature, date and note. The recipient field and email stay hidden. Get permission before submitting.",
   "localOnly": "Private by default. This offline preview won’t upload your card or publish it later.",
-  "authorize": "I have permission. Publish",
+  "authorize": "I have permission. Submit for review",
   "unpublish": "Remove public card",
   "previewOnly": "You will need to confirm again online before this card appears in the public collection.",
   "published": "Published",
@@ -933,7 +978,7 @@ html:lang(en) .studio .form input{font-size:15px}
   "handwriting": "Write or draw on the back",
   "discardExisting": "Replace your unfinished draft? Saved cards won’t change.",
   "blankSide": "Turn me over",
-  "hideDrawing": "Drawings will also be public. Check them for private information.",
+  "hideDrawing": "Do not submit violent, sexual, abusive or private content. Handwritten names stay visible.",
   "brushMode": "Draw",
   "tapeMode": "Tape",
   "stickerMode": "Stickers",
@@ -999,10 +1044,34 @@ html:lang(en) .studio .form input{font-size:15px}
   "ownerOnly": "Use the browser where you created this link to manage the card.",
   "localManage": "To revoke this link, open your own cards in this browser. Clearing site data removes your access to these controls.",
   "lostAccess": "This browser couldn’t save your access. You may lose the option to revoke this link when you leave.",
-  "slowDown": "Too many links at once. Try again in a minute or download your card now."
+  "slowDown": "Too many links at once. Try again in a minute or download your card now.",
+  "aiConsent": "I agree to Cloudflare AI reviewing uploaded images (even covered areas), drawings and text. The recipient field is excluded. AI can make mistakes. A moderator may review uncertain cases.",
+  "manualConsent": "A moderator reviews videos and submissions when AI is unavailable.",
+  "reviewPending": "Awaiting review. Your card is still unlisted and you can share its link.",
+  "reviewRejected": "Public display was declined. Your original link still works. You can edit a copy and try again.",
+  "reviewCancel": "Withdraw submission",
+  "reviewCancelled": "Submission withdrawn",
+  "reviewBusy": "Checking your postcard…",
+  "refreshFailed": "Couldn’t refresh review status. Reopen the card later.",
+  "dailyLimit": "Today’s sending limit has been reached. Download your postcard now and try again tomorrow.",
+  "verify": "Verifying your request. Follow any instructions below.",
+  "verifyFail": "Verification incomplete. Check your connection and try again.",
+  "report": "Report",
+  "reportTitle": "Report this postcard",
+  "reportLabel": "Reason for reporting",
+  "reportPrompt": "Choose a reason",
+  "reportInfo": "A moderator will be able to see this card and the original media, including covered areas. Reporting does not automatically delete the card.",
+  "sendReport": "Report and hide",
+  "reported": "Report received. Card hidden.",
+  "violence": "Graphic or violent content",
+  "sexual": "Sexual or inappropriate content",
+  "harassment": "Harassment or hate speech",
+  "spam": "Advertising or spam",
+  "privacyReport": "Privacy violation",
+  "other": "Other"
  }
 }
-const errorKeys={"云端分享尚未配置":"notConfigured","只能在创建这张卡的浏览器中管理":"ownerOnly","生成链接太频繁":"slowDown","只接受 POST":"postOnly","文件格式或大小不符合要求":"badSize","卡片信息有误":"badInfo","请检查邮票":"badStamp","请检查卡片文字":"badText","未找到卡片":"notFound","操作无效":"badAction","卡片已撤回":"cardRevoked","媒体已撤回":"mediaRevoked","内容过长":"tooLong","需要确认公开授权":"consent","邮件服务尚未启用":"noMail","请检查邮箱地址":"badEmail","发信域名配置不一致":"domain","未能确认投递，请先核对收件箱":"noReceipt","没有这个操作":"missingAction","暂时无法确认操作结果，请稍后检查":"unknown"}
+const errorKeys={"存储空间已满，请先下载明信片":"cloudFull","验证服务暂不可用":"verifyUnavailable","请刷新页面并重新确认公开授权":"refreshConsent","今日寄件额度已用完":"dailyLimit","请重新完成验证":"verifyFail","云端分享尚未配置":"notConfigured","只能在创建这张卡的浏览器中管理":"ownerOnly","生成链接太频繁":"slowDown","只接受 POST":"postOnly","文件格式或大小不符合要求":"badSize","卡片信息有误":"badInfo","请检查邮票":"badStamp","请检查卡片文字":"badText","未找到卡片":"notFound","操作无效":"badAction","卡片已撤回":"cardRevoked","媒体已撤回":"mediaRevoked","内容过长":"tooLong","需要确认公开授权":"consent","邮件服务尚未启用":"noMail","请检查邮箱地址":"badEmail","发信域名配置不一致":"domain","未能确认投递，请先核对收件箱":"noReceipt","没有这个操作":"missingAction","暂时无法确认操作结果，请稍后检查":"unknown"}
 function translateError(m){return errorKeys[m]?t(errorKeys[m]):m}
 
 // UI text is resolved by key. Never translate a sender's words or names.
@@ -1092,6 +1161,10 @@ function flags(){let likes=saved.includes(d.id),gave=sent.includes(d.id);$('#sav
 function display(x){
  $('video',current)?.pause();d=x;current.innerHTML=sheet(x);wire(current);flags()
  const b=$('#write'),replying=guest&&x===guest,label=t(replying?'reply':'write')
+ const reportButton=$('#report')
+ reportButton.hidden=!reportPath(x)
+ $('span',reportButton).textContent=t('report')
+ reportButton.setAttribute('aria-label',t('reportTitle'))
  b.dataset.act=replying?'reply':'make'
  $('span',b).textContent=label;b.setAttribute('aria-label',label)
 }
@@ -1763,7 +1836,7 @@ let js='const $=(q,el=document)=>el.querySelector(q),current=null,noTap=0,icons=
 let html='<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+t('cardTitle')+'</title><style>'+style+'body{background:#d9e2ce}main{min-height:100svh;padding:44px 0}.sheet{z-index:2}.stage:after,.stage:before{pointer-events:none}</style><main><div class="stage">'+sheet(x)+'</div><small class="msg">PostcardSwap · '+t('tap')+(x.source?' · <a href="'+esc(x.source)+'">'+t('credit')+'</a>':'')+'</small></main><script>'+js+'<\/script></html>'
 return new File([html],'PostcardSwap.html',{type:'text/html'})}
 function download(file){let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-let service={online:false,email:false}
+let service={online:false,email:false,turnstileSiteKey:'',ai:false}
 const onWeb=/^https?:$/.test(location.protocol)
 async function api(path,options){
 const resp=await fetch('/api/'+path,{cache:'no-store',...options})
@@ -1781,6 +1854,52 @@ async function remember(x){
  unsavedAccess.add(x)
 }
 function remoteInk(a,path){return a.ink?{backArt:path+'/back',frontArt:a.overlay?path+'/front':''}:{}}
+// Request a fresh, single-use token only for an actual new upload.
+let challengeScript
+function loadChallenge(){
+ if(window.turnstile?.render)return Promise.resolve()
+ if(!challengeScript)challengeScript=new Promise((resolve,reject)=>{
+  const js=document.createElement('script')
+  const fail=()=>{clearTimeout(timer);js.remove();challengeScript=null;reject(Error(t('verifyFail')))}
+  const timer=setTimeout(fail,15000)
+  js.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  js.async=true;js.onerror=fail
+  js.onload=()=>{clearTimeout(timer);if(window.turnstile?.render)resolve();else fail()}
+  document.head.append(js)
+ })
+ return challengeScript
+}
+async function uploadHeaders(){
+ const sitekey=service.turnstileSiteKey
+ if(!sitekey)return {}
+ const box=$('#verification')
+ if(!box||!pop.open)throw new DOMException('Closed','AbortError')
+ box.hidden=false;box.innerHTML='<small role="status">'+t('verify')+'</small><div></div>'
+ const mount=$('div',box)
+ let widget,timeout,cancel
+ try{
+  box.scrollIntoView({block:'nearest'})
+  await loadChallenge()
+  if(!mount.isConnected||!pop.open)throw new DOMException('Closed','AbortError')
+  const token=await new Promise((resolve,reject)=>{
+   const failed=()=>reject(Error(t('verifyFail')))
+   cancel=()=>reject(new DOMException('Closed','AbortError'))
+   pop.addEventListener('close',cancel,{once:true})
+   timeout=setTimeout(failed,90000)
+   widget=window.turnstile.render(mount,{sitekey,action:'upload',size:box.clientWidth<300?'compact':'normal',
+    language:locale==='zh'?'zh-CN':'en',theme:'light',retry:'never',
+    callback:value=>value?resolve(value):failed(),'error-callback':failed,'expired-callback':failed,'timeout-callback':failed})
+   box.scrollIntoView({block:'center'})
+  })
+  if(!mount.isConnected||!pop.open)throw new DOMException('Closed','AbortError')
+  return {'X-Turnstile-Token':token}
+ }finally{
+  clearTimeout(timeout)
+  if(cancel)pop.removeEventListener('close',cancel)
+  if(widget!=null)try{window.turnstile.remove(widget)}catch{}
+  box.hidden=true;box.replaceChildren()
+ }
+}
 async function upload(x){
 if(x.key)return
 const {place,date,from,to,note,stamp}=x
@@ -1792,9 +1911,9 @@ body.append('meta',JSON.stringify({place,date,from,to,note,stamp,plain:!!x.plain
 body.append('media',media,'card')
 body.append('back',await (await fetch(x.backArt)).blob(),'back.png')
 if(x.frontArt)body.append('front',await (await fetch(x.frontArt)).blob(),'front.png')
-result=await api('cards',{method:'POST',body})
+result=await api('cards',{method:'POST',headers:await uploadHeaders(),body})
 }else{
- const headers={'X-Card':encodeURIComponent(JSON.stringify({place,date,from,to,note,stamp})),'Content-Type':media.type}
+ const headers={...await uploadHeaders(),'X-Card':encodeURIComponent(JSON.stringify({place,date,from,to,note,stamp})),'Content-Type':media.type}
  result=await api('cards',{method:'POST',headers,body:media})
 }
 const {key,ownerToken}=result
@@ -1814,7 +1933,7 @@ const symbols=['M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5','M10 14a5 5 0 0 0 7 0l3-3a5 
 const symbol=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>'
 function ready(x,persisted=true,replying=false){
 const online=service.online,tabnames=[t('download'),t('link'),t('email')]
-openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
+openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p></div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><div id="verification" hidden></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" data-act="make">'+t('another')+'</button></div><div id="result"></div>')
 wire($('.ministage'))
 if(x.localDrawing){
  const edit=document.createElement('button');edit.id='copyDesign';edit.className='textlink';edit.textContent=t('editSaved')
@@ -1830,7 +1949,9 @@ const offline=t('offline')
 const action=(q,fn)=>{let b=$(q);if(!b)return;b.onclick=async()=>{
 if(working)return
 working=true;b.disabled=true;log.textContent=''
-try{await fn()}catch(e){if(x.key&&panel.isConnected&&!$('#url'))render();if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false}
+const toggle=$('#public')
+if(toggle)toggle.disabled=true
+try{await fn()}catch(e){if(x.key&&panel.isConnected&&!$('#url'))render();if(e.name!=='AbortError')log.textContent=e.message||t('retry')}finally{working=false;b.disabled=false;if(toggle)toggle.disabled=false}
 }}
 const gen=async()=>{await upload(x);if(panel.isConnected)render()}
 function render(){
@@ -1846,7 +1967,7 @@ action('#fallback',()=>{tab=0;render()})
 action('#gen',gen)
 action('#copy',async()=>{try{await navigator.clipboard.writeText(letterURL(x));notice(t('copied'))}catch{$('#url').select();log.textContent=t('copyManual')}})
 action('#share',()=>navigator.share({title:t('inbox'),url:letterURL(x)}))
-action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});delete x.key;delete x.ownerToken;delete x.gallery;await remember(x);render();notice(t('revoked'))})
+action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});delete x.key;delete x.ownerToken;delete x.gallery;delete x.review;await remember(x);render();notice(t('revoked'))})
 }else{
 panel.innerHTML='<label for="email">'+t('emailTo')+'</label><input type="email" id="email" maxlength="254" autocomplete="off" required placeholder="friend@example.com" value="'+esc(addr)+'">'+(online&&!x.key?tip(t('mailUpload'))+btn('gen',t('generate')):online&&x.key?tip(t('mailInfo'))+(service.email?btn('deliver',t('mailConfirm')):'')+btn('draft',t('ownMail'),service.email?'soft':'dark'):tip(t('offlineMail')+still)+btn('eml',t('eml'))+btn('draft',t('manual'),'soft'))
 const input=$('#email');input.oninput=()=>{addr=input.value.trim();input.setCustomValidity('')}
@@ -1857,13 +1978,46 @@ action('#eml',async()=>{if(!valid())return;const dest=addr,jpg=await poster(x);i
 action('#deliver',async()=>{if(!valid()||!confirm(t('confirmTo')+addr+t('question')))return;const receipt=await manage(x,'email',{address:addr,confirm:true,locale});if(receipt.accepted){panel.innerHTML=tip(t('accepted'));addr=''}})
 }
 if(x.key&&!x.ownerToken){permit.innerHTML=tip(t('ownerOnly'));return}
-permit.innerHTML=(x.key&&unsavedAccess.has(x)?tip(t('lostAccess')):'')+'<label><input id="public" type="checkbox" '+(x.gallery?'checked':'')+'>'+t('allow')+'</label>'+tip(online?t('publicInfo')+' '+t('hideDrawing'):t('localOnly'))+'<div id="approve" hidden></div>'
+const review=x.gallery?'approved':x.review==='pending'?'pending':x.review==='rejected'?'rejected':'private'
+const active=review==='approved'||review==='pending'
+const statusText={approved:t('published'),pending:t('reviewPending'),rejected:t('reviewRejected'),private:''}[review]
+permit.innerHTML=(x.key&&unsavedAccess.has(x)?tip(t('lostAccess')):'')+
+ '<div id="reviewStatus" data-review="'+review+'" role="status" '+(statusText?'':'hidden')+'>'+statusText+'</div>'+
+ '<label><input id="public" type="checkbox" '+(active?'checked':'')+'>'+t('allow')+'</label>'+
+ tip(online?t('publicInfo')+' '+t('hideDrawing'):t('localOnly'))+'<div id="approve" hidden></div>'
 $('#public').onchange=e=>{
-let yes=e.target.checked,box=$('#approve');box.hidden=yes===!!x.gallery
-box.innerHTML=online?btn('apply',yes?t('authorize'):t('unpublish'),'soft'):tip(t('previewOnly'))
-action('#apply',async()=>{if(yes)await upload(x);const out=await manage(x,'visibility',{publish:yes,consent:yes});x.gallery=out.gallery;await remember(x);render();notice(yes?t('published'):t('unpublished'))})}
+ const yes=e.target.checked,box=$('#approve');box.hidden=yes===active
+ if(box.hidden){box.replaceChildren();return}
+ const consent=yes?tip(t('aiConsent')+' '+(x.video||!service.ai?t('manualConsent'):'')):''
+ box.innerHTML=online?consent+btn('apply',yes?t('authorize'):review==='pending'?t('reviewCancel'):t('unpublish'),'soft'):tip(t('previewOnly'))
+ action('#apply',async()=>{
+  if(yes)await upload(x)
+  if(panel.isConnected)log.textContent=t('reviewBusy')
+  const status=await manage(x,'visibility',yes?{publish:true,consent:true,policy:'public-v2'}:{publish:false,consent:false})
+  await updateReview(status)
+  if(!panel.isConnected)return
+  log.textContent=''
+  const msg=yes?(x.gallery?'published':x.review==='rejected'?'reviewRejected':'reviewPending'):(review==='pending'?'reviewCancelled':'unpublished')
+  notice(t(msg))
+ })
 }
-render()}
+}
+async function updateReview(status){
+ x.gallery=status.gallery||null
+ x.review=status.review||(x.gallery?'approved':'private')
+ await remember(x)
+ if(panel.isConnected)render()
+}
+render()
+if(online&&x.key&&x.ownerToken){
+ const key=x.key,checkbox=$('#public')
+ if(checkbox)checkbox.disabled=true
+ manage(x,'status',{}).then(status=>{
+  if(panel.isConnected&&x.key===key&&!working)return updateReview(status)
+ }).catch(()=>{if(panel.isConnected&&x.key===key&&!working)log.textContent=t('refreshFailed')})
+ .finally(()=>{if(checkbox)checkbox.disabled=false})
+}
+}
 
 async function poster(x){
 if(x.backArt)return artPoster(x)
@@ -1879,15 +2033,65 @@ g.font=Math.min(44,dy*.78)+'px KaiTi,serif';lines.forEach((l,i)=>g.fillText(l,74
 return c.toDataURL('image/jpeg',.93)}
 pop.onclose=()=>{version++;$('video',article)?.pause();article.replaceChildren();$('#toast').hidden=true;document.body.append($('#toast'))}
 pop.onclick=e=>{if(e.target===pop){let r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}}
-let actions={next,prev,flower,save,info,make,reply,album:()=>album(),mine:()=>album(1),close:()=>pop.close()}
+// Local gallery exclusions contain public aliases only, never private reading links.
+const hiddenPublic=new Set([].concat(get('hiddenGallery')).filter(id=>/^world[a-f0-9]{32}$/.test(id)))
+function reportPath(x){
+ if(x===guest&&/^received[a-f0-9]{32}$/.test(x.id))return 'cards/'+x.id.slice(8)+'/report'
+ if(x.public&&/^world[a-f0-9]{32}$/.test(x.id))return 'gallery/'+x.id.slice(5)+'/report'
+ return ''
+}
+function hideReported(x){
+ const id=x.id
+ if(id.startsWith('world')){
+  hiddenPublic.add(id)
+  try{localStorage.setItem('ps1.hiddenGallery',JSON.stringify([...hiddenPublic]))}catch{}
+  other=other.filter(y=>y.id!==id)
+ }
+ if(guest===x)guest=null
+ seen=seen.filter(k=>k!==id)
+ saved=saved.filter(k=>k!==id)
+ sent=sent.filter(k=>k!==id)
+ stack=stack.filter(card=>card.id!==id)
+ keep()
+ if(d.id===id)display(samples[0]);else flags()
+}
+function report(){
+ const card=d,path=reportPath(card)
+ if(!path||busy)return
+ const reasons=['violence','sexual','harassment','spam','privacy','other']
+ const options=reasons.map(k=>'<option value="'+k+'">'+t(k==='privacy'?'privacyReport':k)+'</option>').join('')
+ openPanel(t('reportTitle'),'report','<form id="reportForm"><label for="reportReason">'+t('reportLabel')+'</label>'+
+  '<select required id="reportReason"><option disabled selected value="">'+t('reportPrompt')+'</option>'+options+'</select>'+
+  '<p class="muted">'+t('reportInfo')+'</p><div class="row"><button type="button" data-act="close" class="action soft">'+t('cancel')+
+  '</button><button class="action dark" id="sendReport" type="submit">'+t('sendReport')+'</button></div><p role="status" id="reportLog"></p></form>')
+ const form=$('#reportForm'),select=$('#reportReason'),button=$('#sendReport'),log=$('#reportLog')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const reason=select.value
+  if(button.disabled||!reasons.includes(reason))return
+  button.disabled=select.disabled=true;log.textContent=''
+  try{
+   const out=await api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason})})
+   if(!out.ok)throw Error(t('retry'))
+   hideReported(card)
+   if(form.isConnected)pop.close()
+   notice(t('reported'))
+  }catch(err){
+   button.disabled=select.disabled=false
+   if(form.isConnected&&pop.open)log.textContent=err.message||t('retry')
+   else notice(err.message||t('retry'))
+  }
+ }
+}
+let actions={next,prev,flower,save,info,make,reply,report,album:()=>album(),mine:()=>album(1),close:()=>pop.close()}
 document.addEventListener('click',e=>{let el=e.target.closest('[data-act]');if(el)actions[el.dataset.act]()})
 document.addEventListener('keydown',e=>{if(pop.open||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.code==='Space'&&!e.target.closest('button,.sheet')){e.preventDefault();$('.sheet',current).click()}})
 
 let other=[],guest=null
 async function loadGallery(){
 const {ids}=await api('gallery')
-const poolIds=ids.filter(k=>/^[a-f0-9]{32}$/.test(k)).sort(()=>Math.random()-.5).slice(0,10)
-other=(await Promise.all(poolIds.map(async k=>{try{let a=await api('gallery/'+k);return {...a,...remoteInk(a,'/api/gallery/'+k),id:'world'+k,src:'/api/gallery/'+k+'/media',public:true}}catch{return null}}))).filter(Boolean)
+const poolIds=ids.filter(k=>/^[a-f0-9]{32}$/.test(k)&&!hiddenPublic.has('world'+k)).sort(()=>Math.random()-.5).slice(0,10)
+other=(await Promise.all(poolIds.map(async k=>{try{let a=await api('gallery/'+k);return {...a,...remoteInk(a,'/api/gallery/'+k),id:'world'+k,src:'/api/gallery/'+k+'/media',public:true}}catch{return null}}))).filter(x=>x&&!hiddenPublic.has(x.id))
 stack=[]
 }
 async function receive(){

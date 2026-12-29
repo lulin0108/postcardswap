@@ -23,5 +23,24 @@
         "period": 60
       }
     }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SAFETY",
+        "class_name": "SafetyDesk"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-safety",
+      "new_sqlite_classes": [
+        "SafetyDesk"
+      ]
+    }
   ]
 }

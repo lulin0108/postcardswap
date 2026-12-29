@@ -1,4 +1,8 @@
 // PostcardSwap · code-free uploads with a private management credential per card.
+import {desk} from './safety-desk.mjs'
+import {moderate,reasons,turnstileReady,verifyUpload} from './moderation.mjs'
+export {SafetyDesk} from './safety-desk.mjs'
+
 const cardID=/^[a-f0-9]{32}$/
 const id=()=>crypto.randomUUID().replaceAll('-','')
 const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}})
@@ -18,10 +22,10 @@ async function isCreator(req,m,env){
   const token=/^Bearer ([a-f0-9]{64})$/.exec(auth)?.[1]
   return !!token&&await fingerprint(token)===m.ownerHash
 }
-async function admitCreate(req,env){
+async function allowed(req,env,bucket='create'){
   if(!env.CARD_LIMIT)return false
   const network=req.headers.get('CF-Connecting-IP')||'local'
-  const key='create:'+await fingerprint(network)
+  const key=bucket+':'+await fingerprint(network)
   return (await env.CARD_LIMIT.limit({key})).success
 }
 function validMedia(bytes,type){
@@ -54,23 +58,65 @@ async function readMedia(req,kv,path,type){
   headers['Content-Length']=String(end-start+1)
   return new Response(new Uint8Array(body,start,end-start+1),{status:206,headers})
 }
-// Keep visibility separate from the immutable card. Upload followed by publish
-// must not write the same key twice within KV's one-second window.
-async function unpublish(kv,key){
-  const alias=await kv.get('public/'+key)
-  if(!alias)return
-  await kv.delete('gallery/'+alias)
-  await kv.delete('public/'+key)
+function readCard(req,r,key,m,action,hideTo=true){
+  if(!action)return response({place:m.place,date:m.date,note:m.note,stamp:m.stamp,video:m.video,
+    from:m.from,to:hideTo?'':m.to,ink:!!m.ink,overlay:!!m.overlay,plain:!!m.plain})
+  if(parts(m).includes(action))return readMedia(req,r,action+'/'+key,action==='media'?m.type:'image/png')
+  return fail('没有这个操作',404)
+}
+async function erase(env,key){
+  // The safety desk has already withdrawn all access, including cached KV data.
+  const kv=env.CARDS
+  try{
+    const prev=await kv.get('public/'+key)
+    const targets=['cards','media','front','back'].map(p=>p+'/'+key)
+    if(prev)targets.push('public/'+key,'gallery/'+prev)
+    await Promise.all(targets.map(k=>kv.delete(k)))
+    await desk(env,'clean',{key})
+    return response({ok:true})
+  }catch{
+    // Leave the bytes reserved if storage cleanup was incomplete.
+    return response({ok:true,cleanupPending:true})
+  }
+}
+const adminReady=e=>typeof e.ADMIN_TOKEN==='string'&&e.ADMIN_TOKEN.trim().length>=32
+async function admin(req,env,k,action){
+  if(!adminReady(env))return fail('尚未设置管理员密钥',503)
+  const auth=req.headers.get('Authorization')||''
+  if(!auth.startsWith('Bearer ')||auth.length>520||await fingerprint(auth.slice(7))!==await fingerprint(env.ADMIN_TOKEN.trim())){
+    if(!await allowed(req,env,'admin'))return fail('请稍后重试',429)
+    return fail('无权访问',401)
+  }
+  if(k==='queue'&&!action&&req.method==='GET'){
+    const queue=await desk(env,'queue')
+    return response({...queue,turnstile:turnstileReady(env),ai:!!env.AI?.run})
+  }
+  if(!cardID.test(k))return fail('无此记录',404)
+  if(action==='resolve'&&req.method==='POST'){
+    const body=await req.json().catch(()=>null)
+    if(!['approve','reject','dismiss','remove'].includes(body?.decision))return fail('操作无效')
+    const result=await desk(env,'resolve',{caseId:k,decision:body.decision})
+    if(result.missing)return fail('该记录已处理',404)
+    if(!result.ok)return fail('操作无效',400)
+    if(body.decision==='remove')return erase(env,result.key)
+    return response({ok:true})
+  }
+  if(req.method!=='GET')return fail('操作无效',405)
+  const {key}=await desk(env,'case',{caseId:k})
+  if(!key)return fail('该记录已处理',404)
+  const m=await env.CARDS.get(metaKey(key),'json')
+  return m?readCard(req,env.CARDS,key,m,action):fail('未找到卡片',404)
 }
 async function route(req,env){
   const u=new URL(req.url),p=u.pathname,read=req.method==='GET',r=env.CARDS
   if(!p.startsWith('/api/'))return env.ASSETS.fetch(req)
-  if(!r||!env.CARD_LIMIT)return fail('云端分享尚未配置',503)
-  if(read&&p==='/api/status')return response({online:true,email:false,sharing:"per-card"})
-  if(read&&p==='/api/gallery'){
-    const list=await r.list({prefix:'gallery/',limit:80})
-    return response({ids:list.keys.map(o=>o.name.slice(8)).filter(k=>cardID.test(k))})
-  }
+  if(!r||!env.CARD_LIMIT||!env.SAFETY)return fail('云端分享尚未配置',503)
+  if(read&&p==='/api/status')return response({
+    online:true,email:false,sharing:'per-card',safety:'v2',ai:!!env.AI?.run,admin:adminReady(env),
+    turnstileSiteKey:turnstileReady(env)?env.TURNSTILE_SITE_KEY.trim():'',
+    verification:turnstileReady(env)?'enabled':env.TURNSTILE_SITE_KEY||env.TURNSTILE_SECRET_KEY?'incomplete':'unconfigured'
+  })
+  if(read&&p==='/api/gallery')return response(await desk(env,'wall'))
   const [,api,scope,k,action,extra]=p.split('/')
   if(!read){
     if(req.headers.get('Origin')!==u.origin)return fail('操作无效',403)
@@ -80,11 +126,14 @@ async function route(req,env){
       let type=req.headers.get('content-type')||'',payload,front,back,m
       const mult=type.startsWith('multipart/form-data;')
       if(!Number.isSafeInteger(n)||n<1||n>(mult?33:25)*1024*1024)return fail('文件格式或大小不符合要求')
-      if(!await admitCreate(req,env)){
+      if(!await allowed(req,env)){
         const out=fail('生成链接太频繁',429)
         out.headers.set('Retry-After','60')
         return out
       }
+      const verify=await verifyUpload(req,env)
+      if(verify==='deny')return fail('请重新完成验证',403)
+      if(verify==='unavailable')return fail('验证服务暂不可用',503)
       try{
         if(mult){
           const body=await req.formData(),file=body.get('media')
@@ -105,52 +154,67 @@ async function route(req,env){
       }
       const key=id(),ownerToken=id()+id()
       data.ownerHash=await fingerprint(ownerToken)
+      const bytes=payload.byteLength+(front?.byteLength||0)+(back?.byteLength||0)+new TextEncoder().encode(JSON.stringify(data)).length
+      const reserved=await desk(env,'reserve',{key,bytes,video:data.video})
+      if(reserved.limit==='storage')return fail('存储空间已满，请先下载明信片',429)
+      if(!reserved.ok)return fail('今日寄件额度已用完',429)
       // Write the manifest last so incomplete uploads cannot be opened.
       try{
         await r.put('media/'+key,payload)
         if(front)await r.put('front/'+key,front)
         if(back)await r.put('back/'+key,back)
         await r.put(metaKey(key),JSON.stringify(data))
-      }catch(err){await Promise.allSettled(parts(data).map(p=>r.delete(p+'/'+key)));throw err}
+      }catch(err){
+        await desk(env,'remove',{key})
+        await erase(env,key)
+        throw err
+      }
       return response({key,ownerToken},201)
     }
   }
-  if(!['cards','gallery'].includes(scope)||!cardID.test(k)||extra!==undefined)return fail('未找到卡片',404)
+  if(extra!==undefined)return fail('未找到卡片',404)
+  if(!read){
+    const n=Number(req.headers.get('content-length'))
+    if(!Number.isSafeInteger(n)||n<0||n>1024)return fail('内容过长')
+  }
+  if(scope==='admin')return admin(req,env,k,action)
+  if(!['cards','gallery'].includes(scope)||!cardID.test(k))return fail('未找到卡片',404)
   const publicView=scope==='gallery'
-  if(publicView&&!read)return fail('操作无效',405)
-  const key=publicView?await r.get('gallery/'+k):k
+  if(publicView&&!read&&action!=='report')return fail('操作无效',405)
+  if(action==='report'&&!read&&!await allowed(req,env,'report'))return fail('请稍后重试',429)
+  const entry=await desk(env,'lookup',publicView?{alias:k}:{key:k})
+  const key=entry.key
   if(!key||!cardID.test(key))return fail('卡片已撤回',404)
   const m=await r.get(metaKey(key),'json')
-  if(!m||(publicView&&(await r.get('public/'+key))!==k))return fail('卡片已撤回',404)
-  if(read){
-    if(!action)return response({place:m.place,date:m.date,note:m.note,stamp:m.stamp,video:m.video,from:m.from,to:publicView?'':m.to,ink:!!m.ink,overlay:!!m.overlay,plain:!!m.plain})
-    if(action==='media'||(m.ink&&action==='back')||(m.overlay&&action==='front')){
-      return readMedia(req,r,action+'/'+key,action==='media'?m.type:'image/png')
+  if(!m)return fail('卡片已撤回',404)
+  if(read)return readCard(req,r,key,m,action,publicView)
+  {
+    if(action==='report'){
+      const report=await req.json().catch(()=>null)
+      if(!reasons.includes(report?.reason))return fail('举报原因无效')
+      const result=await desk(env,'report',{key,video:!!m.video,alias:publicView?k:null,reason:report.reason})
+      return result.ok?response({ok:true}):fail('卡片已撤回',404)
     }
-  }else{
     if(!await isCreator(req,m,env))return fail('只能在创建这张卡的浏览器中管理',403)
+    if(action==='status')return response({gallery:entry.gallery,review:entry.review})
     if(action==='revoke'){
-      await unpublish(r,key)
-      await Promise.all(parts(m).map(p=>r.delete(p+'/'+key)))
-      await r.delete(metaKey(key))
-      return response({ok:true})
+      await desk(env,'remove',{key})
+      return erase(env,key)
     }
-    if(Number(req.headers.get('content-length'))>1024)return fail('内容过长')
     const data=await req.json().catch(()=>null)
     if(action==='visibility'&&typeof data?.publish==='boolean'){
       if(!data.publish){
-        await unpublish(r,key)
-        return response({gallery:null})
+        const result=await desk(env,'withdraw',{key})
+        return result.missing?fail('卡片已撤回',404):response(result)
       }
       if(data.consent!==true)return fail('需要确认公开授权')
-      const previous=await r.get('public/'+key)
-      if(previous&&await r.get('gallery/'+previous)===key)return response({gallery:previous})
-      const gallery=previous||id()
-      if(!previous)await r.put('public/'+key,gallery)
-      // The gallery index contains a random alias, never the private link.
-      // A retry after a failed second put can finish the pending publication.
-      await r.put('gallery/'+gallery,key)
-      return response({gallery})
+      if(data.policy!=='public-v2')return fail('请刷新页面并重新确认公开授权')
+      const result=await desk(env,'apply',{key,video:!!m.video})
+      if(result.missing)return fail('卡片已撤回',404)
+      if(!result.application)return response(result)
+      const outcome=await moderate(env,key,m)
+      const published=await desk(env,'finish',{key,application:result.application,...outcome})
+      return published.missing?fail('卡片已撤回',404):response(published)
     }
     if(action==='email'){
       // New card creators share through their own mail app, never an open relay.

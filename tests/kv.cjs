@@ -10,7 +10,7 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
  assert.deepEqual(cfg.ratelimits[0].simple,{limit:4,period:60})
  assert.equal(cfg.ratelimits[0].name,'CARD_LIMIT')
  let allow=true
- const kv=mock(),env={CARDS:kv,CARD_LIMIT:{async limit({key}){
+ const kv=mock(),env={SAFETY:await require("./mock-desk.cjs")(),CARDS:kv,CARD_LIMIT:{async limit({key}){
   assert.match(key,/^create:[0-9a-f]{64}$/)
   return {success:allow}
  }}}
@@ -21,7 +21,7 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
  const body=new Uint8Array([0,0,0,10,102,116,121,112,8,9])
  const upload=(extra={})=>send('cards',{method:'POST',body,headers:{...auth,'X-Card':encodeURIComponent(JSON.stringify(meta)),'Content-Type':'video/mp4','Content-Length':'10',...extra}})
  assert.equal((await worker.fetch(new Request(origin+'/api/status'),{CARDS:kv})).status,503)
- assert.deepEqual(await (await send('status')).json(),{online:true,email:false,sharing:'per-card'})
+ assert.deepEqual(await (await send('status')).json(),{online:true,email:false,sharing:'per-card',safety:'v2',admin:false,ai:false,turnstileSiteKey:'',verification:'unconfigured'})
  assert.equal((await upload({'Content-Type':'image/webp'})).status,400)
  allow=false
  const busy=await upload()
@@ -54,7 +54,7 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
   assert.deepEqual(new Uint8Array(await r.arrayBuffer()),body.slice(lo,hi+1))
  }
  assert.equal((await send(path+'/media',{headers:{Range:'bytes=10-'}})).status,416)
- const visibility=path+'/visibility',grant={publish:true,consent:true}
+ const visibility=path+'/visibility',grant={publish:true,consent:true,policy:'public-v2'}
  const second=await (await upload()).json()
  assert.notEqual(second.ownerToken,ownerToken)
  for(const token of ['',second.ownerToken,key]){
@@ -64,10 +64,15 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
  assert.equal((await post('cards/'+second.key+'/revoke',{},second.ownerToken)).status,200)
  assert.equal((await post(visibility,{publish:true})).status,400)
  assert.deepEqual((await (await send('gallery')).json()).ids,[])
- kv.put=(k,v)=>{if(k.startsWith('gallery/'))throw Error('storage unavailable');return put(k,v)}
- assert.equal((await post(visibility,grant)).status,503)
+ assert.equal((await post(visibility,{publish:true,consent:true})).status,400)
+ const pending=await (await post(visibility,grant)).json()
+ assert.deepEqual(pending,{gallery:null,review:'pending'})
  assert.deepEqual((await (await send('gallery')).json()).ids,[])
- kv.put=put
+ const admin=env.ADMIN_TOKEN='a'.repeat(40)
+ const queue=await (await send('admin/queue',{headers:{Authorization:'Bearer '+admin}})).json()
+ assert.equal(queue.items.length,1)
+ assert.equal(queue.items[0].reason,'video')
+ assert.equal((await post('admin/'+queue.items[0].id+'/resolve',{decision:'approve'},admin)).status,200)
  const publish=async()=>{const r=await post(visibility,grant);assert.equal(r.status,200);return (await r.json()).gallery}
  const alias=await publish()
  assert.equal(await publish(),alias)

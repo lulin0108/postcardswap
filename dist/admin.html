@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; media-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>审核室 · PostcardSwap</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f45;--red:#a3372b;--muted:#4f6261;--paper:#fffcf1;--line:#1c304631;--green:#24594a;color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+body{background-color:#d2d8ba;background-image:radial-gradient(#183b4310 .7px,transparent .8px);background-size:5px 5px;margin:0;padding:0 5vw 6vh}
+[hidden]{display:none!important}
+header,.bar,.row,.buttons,.brand,.label{display:flex;align-items:center;gap:14px}
+header,.bar,.row{justify-content:space-between}
+header,main{max-width:960px;margin:auto}
+header{padding:26px 0 22px;flex-wrap:wrap}
+.brand{font:italic 700 26px Georgia,serif;gap:8px}
+.brand svg{width:46px}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font:700 30px/1.45 Georgia,"Songti SC",SimSun,serif;letter-spacing:.03em}
+h2{font-size:24px}
+.sub,small,.status{font-size:14px;color:var(--muted)}
+.sub{margin:7px 0 20px}
+input,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:9px 16px}
+button{cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){border-color:currentColor;box-shadow:0 2px 5px #17374a18}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid #cf7236;outline-offset:3px}
+.primary{background:var(--ink);color:var(--paper)}
+.ok{background:var(--green);color:#fff}
+.danger,.error{color:var(--red)}
+.error:empty,.status:empty{display:none}
+.error,.status{margin-top:14px}
+.paper,dialog{background:var(--paper);border:1px solid #40504424;border-radius:8px;box-shadow:0 3px 0 #fbf4df,0 4px 0 #253e3b30,0 14px 38px #182c3716;padding:clamp(20px,4vw,44px)}
+.paper:before{content:"";display:block;height:5px;background:repeating-linear-gradient(120deg,var(--ink) 0 14px,transparent 14px 22px,var(--red) 22px 36px,transparent 36px 44px);opacity:.78;margin-bottom:30px}
+#login{max-width:470px;margin:clamp(22px,11vh,128px) auto 0}
+#login label{font-size:14px}
+#login input{display:block;width:100%;margin:6px 0 12px;background:white}
+#login button{width:100%}
+#login small{display:block;margin:14px 0 0}
+#login small:before{content:'✳ ';color:var(--red)}
+#limits{display:flex;gap:14px 30px;flex-wrap:wrap;padding:16px 0;border-block:1px dashed var(--line);font-size:14px}
+#limits strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.online{color:var(--green)}
+#tasks{margin:24px 0 0}
+#count{font-size:15px;font-weight:normal;color:var(--muted)}
+#queue{list-style:none;padding:0;margin:14px 0 0}
+.row{padding:16px 0;border-top:1px solid var(--line)}
+.row button{flex-shrink:0}
+.label{flex-wrap:wrap;gap:6px 12px;overflow-wrap:anywhere}
+.badge{background:#e7eddf;color:var(--green);padding:2px 9px;border-radius:5px;font-size:14px}
+.badge.report{background:#f8e3d9;color:var(--red)}
+.empty{padding:38px 0 22px;text-align:center;color:var(--muted);border-top:1px dashed var(--line)}
+dialog{color:inherit;width:min(660px,94vw);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#1023339e}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}
+dt{color:var(--muted)}
+dd,.row>div{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#curtain{background:#e8e8d9;padding:22px 16px;border-radius:8px;text-align:center}
+#curtain p{font-size:14px;margin:0 0 12px}
+#front{position:relative}
+#media img,#media video{display:block;width:100%;max-height:62vh;object-fit:contain;background:#eee9d8;margin:0 auto}
+#media #overlay{position:absolute;inset:0;height:100%;object-fit:fill;pointer-events:none;background:none}
+#media p{font-size:14px;margin:10px 0}
+#hide{margin-top:10px}
+.buttons{flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+#remove{margin-left:auto}
+@media(max-width:540px){
+ body{padding-inline:4vw}
+ header{padding:18px 0 12px}
+ .brand{font-size:20px;gap:4px}
+ .brand svg{width:34px}
+ h1{font-size:26px}
+ h2{font-size:21px}
+ button{padding:9px 12px}
+ .paper:before{margin-bottom:20px}
+ .row{align-items:flex-start}
+ .label{display:block}
+ .badge{display:table;margin-bottom:5px}
+ #limits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #limits strong{font-size:14px}
+ .buttons button{width:100%}
+ dialog{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 58 39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6h39l-3 27H13z" fill="#fffbed"/><path d="M16 7l17 15L55 7M14 33l15-15m23 15L39 18M3 12h8M1 19h9M4 26h5"/><path fill="#cb4c37" stroke="#cb4c37" d="M34 25c-12-6-6-13 0-8 6-5 10 3 0 8Z"/></svg>
+  PostcardSwap
+ </div>
+ <button id="logout" hidden>退出</button>
+</header>
+<main>
+ <form id="login" class="paper" autocomplete="off">
+  <h1>明信片审核室</h1>
+  <p class="sub">仅供站点管理员处理举报和公开申请。</p>
+  <label for="token">管理密钥 · ADMIN_TOKEN</label>
+  <input id="token" type="password" required autocomplete="off" spellcheck="false" autocapitalize="none">
+  <button id="enter" class="primary">进入审核室</button>
+  <small>密钥仅在此页面内存中使用，刷新或退出后需要重新输入。请勿使用 Cloudflare 登录密码。</small>
+  <p id="authError" role="alert" class="error"></p>
+ </form>
+ <section id="desk" class="paper" hidden>
+  <div class="bar">
+   <h1>明信片审核室</h1>
+   <button id="refresh">刷新</button>
+  </div>
+  <p class="sub" id="policy"></p>
+  <div id="limits"></div>
+  <div id="tasks">
+   <h2>待处理 <span id="count"></span></h2>
+   <p class="status" id="notice" role="status"></p>
+   <ul id="queue"></ul>
+  </div>
+ </section>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+ <div class="bar"><h2 id="heading">查看明信片</h2><button id="close">关闭</button></div>
+ <p class="sub" id="reason"></p>
+ <div id="card" hidden>
+  <dl id="text"></dl>
+  <div id="curtain">
+   <p>影像已隐藏，可能包含令人不适的内容。视频不会自动播放。</p>
+   <button id="reveal">查看影像</button>
+  </div>
+  <div id="media" hidden></div>
+  <button id="hide" hidden>隐藏影像</button>
+  <div class="buttons">
+   <button id="approve" class="ok">通过公开</button>
+   <button id="reject">拒绝公开</button>
+   <button id="dismiss">驳回举报</button>
+   <button id="remove" class="danger">彻底下架</button>
+  </div>
+ </div>
+ <p role="status" class="status" id="message"></p>
+</dialog>
+<script>
+(()=>{
+'use strict'
+const el=id=>document.getElementById(id)
+const node=(tag,text,cls='')=>{
+ const child=document.createElement(tag)
+ child.textContent=text;child.className=cls
+ return child
+}
+const reasons={
+ violence:'暴力或血腥内容',graphic:'血腥画面',sexual:'色情或不当内容',harassment:'骚扰或仇恨言论',hate:'仇恨言论',
+ spam:'广告或垃圾信息',privacy:'隐私问题',other:'其他',unsafe:'疑似违规内容',uncertain:'AI 无法确定',
+ video:'视频待复核',unsupported:'无法自动审核的格式',ai_limit:'AI 审核额度不足',ai_unavailable:'AI 审核暂不可用',ai_error:'AI 审核未完成',quota:'审核额度不足'
+}
+const describe=item=>[Object.hasOwn(reasons,item.reason)?reasons[item.reason]:String(item.reason||'需要复核'),
+ item.video?'视频':'图片',item.count>1?item.count+' 次举报':''].filter(Boolean).join(' · ')
+const dialog=el('detail')
+let token='',epoch=0,selected=null,record=null,revision=0,urls=[],saving=false
+function hideMedia(){
+ revision++
+ el('media').querySelector('video')?.pause()
+ el('media').replaceChildren()
+ urls.forEach(url=>URL.revokeObjectURL(url));urls=[]
+ el('media').hidden=el('hide').hidden=true
+ el('curtain').hidden=false
+ el('reveal').disabled=false
+}
+function clearDetail(){
+ selected=record=null
+ hideMedia()
+ el('card').hidden=true
+ el('text').replaceChildren()
+ el('reason').textContent=el('message').textContent=''
+}
+function logout(msg=''){
+ epoch++;token='';el('token').value=''
+ el('desk').hidden=el('logout').hidden=true
+ el('login').hidden=el('enter').disabled=false
+ el('authError').textContent=msg
+ el('notice').textContent=''
+ el('queue').replaceChildren();el('limits').replaceChildren()
+ dialog.close();clearDetail()
+}
+async function api(path,decision,blob=false){
+ const ticket=epoch
+ if(!token)throw Error('请先输入管理密钥。')
+ const init={headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',credentials:'omit'}
+ if(decision){
+  init.method='POST';init.headers['Content-Type']='application/json'
+  init.body=JSON.stringify({decision})
+ }
+ const res=await fetch('/api/admin/'+path,init)
+ if(ticket!==epoch)throw Error('会话已结束。')
+ if(res.status===401||res.status===403){
+  logout('密钥无效或会话已失效，请重新输入。')
+  throw Error('访问受限。')
+ }
+ if(!res.ok)throw Error(({404:'这张卡已失效或已处理，请刷新队列。',429:'请求过于频繁，请稍后重试。',503:'审核服务尚未就绪，请检查配置或稍后重试。'})[res.status]||'请求未完成，请刷新后重试。')
+ if(decision)return
+ return blob?res.blob():res.json()
+}
+const errorText=e=>e instanceof TypeError?'连接失败，请检查网络后重试。':e.message
+const mb=n=>Number.isFinite(n)?(n/1048576).toLocaleString('zh-CN',{maximumFractionDigits:1})+' MiB':'—'
+function render({items,quota:q={},ai,turnstile}){
+ el('policy').textContent=(ai?'AI 自动审核公开申请。这里仅列出需复核的卡片和举报。':'AI 审核未开启，请留意待复核的公开申请。')+' 审核通过仅表示允许在卡墙展示。'
+ el('limits').replaceChildren()
+ for(const [key,value,cls] of [
+  ['今日上传',(q.cards??'—')+' / '+(q.maxCards??'—')+' 张'],
+  ['今日上传量',mb(q.bytes)+' / '+mb(q.maxBytes)],
+  ['防机器人验证',turnstile?'已配置':'未配置',turnstile?'online':'danger'],
+  ['AI 审核',ai?'已配置':'未配置',ai?'online':'danger']
+ ]){
+  const box=node('div','')
+  box.append(node('small',key),node('strong',value,cls))
+  el('limits').append(box)
+ }
+ el('count').textContent=items.length+' 条'
+ const queue=el('queue')
+ queue.replaceChildren()
+ if(!items.length)queue.append(node('li','已处理完毕，暂时没有新消息。','empty'))
+ for(const item of items){
+  const row=node('li','','row'),info=node('div',''),label=node('div','','label')
+  const report=item.kind==='report',open=node('button','查看')
+  label.append(node('span',report?'举报':'公开复核',report?'badge report':'badge'),node('span',describe(item)))
+  info.append(label,node('small',new Date(item.createdAt).toLocaleString('zh-CN')))
+  open.addEventListener('click',()=>inspect(item))
+  row.append(info,open);queue.append(row)
+ }
+}
+async function refresh(message=''){
+ const ticket=epoch,login=!el('login').hidden
+ el('enter').disabled=el('refresh').disabled=true
+ el('authError').textContent=el('notice').textContent=''
+ try{
+  const data=await api('queue')
+  if(ticket!==epoch)return
+  render(data)
+  el('login').hidden=true
+  el('logout').hidden=el('desk').hidden=false
+  el('notice').textContent=message
+ }catch(e){
+  if(ticket!==epoch)return
+  if(login)logout(errorText(e))
+  else el('notice').textContent=errorText(e)
+ }finally{el('enter').disabled=el('refresh').disabled=false}
+}
+el('login').addEventListener('submit',event=>{
+ event.preventDefault()
+ if(el('enter').disabled)return
+ token=el('token').value.trim();el('token').value=''
+ refresh()
+})
+el('logout').addEventListener('click',()=>logout())
+window.addEventListener('pagehide',()=>logout())
+el('refresh').addEventListener('click',()=>refresh())
+el('close').addEventListener('click',()=>dialog.close())
+dialog.addEventListener('cancel',e=>{if(saving)e.preventDefault()})
+dialog.addEventListener('close',clearDetail)
+async function inspect(item){
+ if(!/^[a-zA-Z0-9_-]+$/.test(item.id)||!['review','report'].includes(item.kind))return
+ clearDetail()
+ selected=item
+ const report=item.kind==='report'
+ el('heading').textContent=report?'处理举报':'复核公开申请'
+ el('reason').textContent=describe(item)
+ el('message').textContent='正在读取卡片…'
+ dialog.showModal()
+ try{
+  const data=await api(item.id)
+  if(selected!==item)return
+  record=data
+  for(const [name,value] of [['署名',data.from],['地点',data.place],['日期',data.date],['留言',data.note]]){
+   if(value)el('text').append(node('dt',name),node('dd',value))
+  }
+  el('approve').hidden=el('reject').hidden=report
+  el('dismiss').hidden=!report
+  el('approve').disabled=true
+  el('message').textContent=report?'':'请先查看正反面，再决定是否允许公开。'
+  el('card').hidden=false
+ }catch(e){if(selected===item)el('message').textContent=errorText(e)}
+}
+el('hide').addEventListener('click',hideMedia)
+el('reveal').addEventListener('click',async()=>{
+ if(!selected||!record)return
+ const stamp=++revision,card=record,id=selected.id
+ el('reveal').disabled=true
+ el('message').textContent='正在读取影像…'
+ try{
+  const parts=['media',...(card.overlay?['front']:[]),...(card.ink?['back']:[])]
+  const blobs=await Promise.all(parts.map(part=>api(id+'/'+part,null,true)))
+  if(revision!==stamp)return
+  const face=node('div','');face.id='front'
+  el('media').append(face)
+  const loads=parts.map((part,i)=>{
+   const video=card.video&&part==='media',view=document.createElement(video?'video':'img')
+   const url=URL.createObjectURL(blobs[i]);urls.push(url)
+   const loaded=new Promise((resolve,reject)=>{
+    view.addEventListener(video?'loadedmetadata':'load',resolve,{once:true})
+    view.addEventListener('error',()=>reject(Error('影像无法解码。')),{once:true})
+   })
+   if(video){view.controls=true;view.playsInline=true;view.preload='metadata'}
+   else view.alt=({media:'正面',front:'正面装饰',back:'背面'})[part]
+   if(part==='front')view.id='overlay'
+   view.src=url
+   if(part==='back')el('media').append(node('p','背面'),view)
+   else face.append(view)
+   return loaded
+  })
+  el('media').hidden=el('hide').hidden=false
+  el('curtain').hidden=true
+  await Promise.all(loads)
+  if(stamp!==revision)return
+  el('approve').disabled=false
+  el('message').textContent=''
+ }catch(e){
+  if(stamp!==revision)return
+  hideMedia()
+  el('message').textContent=errorText(e)
+ }
+})
+const confirmations={
+ approve:'确认已看完卡片内容，并允许它出现在公共卡墙上？',
+ reject:'拒绝本次公开申请？原分享链接会保留。',
+ dismiss:'确认举报不成立并结束处理？',
+ remove:'彻底下架这张明信片？原分享链接也将失效，此操作无法撤销。'
+}
+for(const [decision,question] of Object.entries(confirmations)){
+ el(decision).addEventListener('click',async()=>{
+  if(saving||!selected||!confirm(question))return
+  const item=selected,controls=[...dialog.querySelectorAll('button:enabled')]
+  saving=true;controls.forEach(b=>b.disabled=true)
+  el('message').textContent='正在处理…'
+  try{
+   await api(item.id+'/resolve',decision)
+   if(selected!==item)return
+   dialog.close();await refresh('已处理。')
+  }catch(e){if(selected===item)el('message').textContent=errorText(e)}
+  finally{saving=false;controls.forEach(b=>b.disabled=false)}
+ })
+}
+})()
+</script>
+</body>
+</html>

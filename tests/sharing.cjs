@@ -7,11 +7,29 @@ ASSETS:{fetch(){return new Response(fs.readFileSync('dist/index.html'),{headers:
 CARDS:require('./mock-kv.cjs')(memory)}
 ;(async()=>{
 const worker=(await import('../worker.mjs')).default
+env.SAFETY=await require('./mock-desk.cjs')()
+let reviews=0,verifications=0
+env.AI={async run(model,input){
+ reviews++;assert.equal(input.images.length,3)
+ assert(!JSON.stringify(input.state).includes('收件人小桃'))
+ return require('./mock-desk.cjs').scores(input.questions)
+}}
+env.TURNSTILE_SITE_KEY='mock-site'
+env.TURNSTILE_SECRET_KEY='mock-server'
+env.ADMIN_TOKEN='y'.repeat(40)
+global.fetch=async (url,{body})=>{
+ assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify')
+ assert.equal(body.get('response'),'mock-client-token')
+ assert.equal(body.get('secret'),'mock-server')
+ verifications++
+ return Response.json({success:true,hostname:'ps.test',action:'upload'})
+}
 const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined})
 const pages=[],errors=[]
 async function browser(url,w,language='en-US'){
 let p=await b.newPage({locale:language,viewport:{width:w,height:w>500?920:844},reducedMotion:'reduce'});pages.push(p)
 p.setDefaultTimeout(18000);p.on('pageerror',e=>errors.push(e.message))
+await p.route('https://challenges.cloudflare.com/**',r=>r.fulfill({contentType:'application/javascript',body:"window.turnstile={ready:f=>f(),remove:()=>{},render:(el,opt)=>{if(opt.action!=='upload')throw Error('bad widget');setTimeout(()=>opt.callback('mock-client-token'),50);return 'widget'}}"}))
 await p.route('https://ps.test/**',async route=>{
 let r=route.request(),headers=await r.allHeaders(),body=r.postDataBuffer()
 if(body)headers['content-length']=String(body.length)
@@ -63,6 +81,7 @@ assert.equal(await guest.evaluate(()=>!!guest.ownerToken||!!guest.ownerHash),fal
 assert.equal(await guest.innerText('#write'),'Reply')
 await guest.click('header .langSwitch')
 assert.equal(await guest.innerText('#write'),'回寄一张')
+assert(await guest.isVisible('#report'))
 await guest.click('#write')
 assert.equal(await guest.inputValue('#to'),'小李')
 assert.equal(await guest.inputValue('#from'),'')
@@ -91,9 +110,17 @@ console.log('Mobile bilingual reply, separate link, email draft, revocation isol
 await p.reload();await p.waitForFunction(()=>service.online&&mine[0]?.ownerToken)
 assert.equal(await p.evaluate(()=>mine[0].ownerToken),token)
 await click('#album');await click('[data-tab="1"]');await click('[data-out="0"]')
+assert.equal(reviews,0);assert.equal(verifications,2)
 await click('#public');assert.equal(memory.size,4);await click('#apply');await p.waitForFunction(()=>mine[0]?.gallery)
 let stranger=await browser(origin,390);await stranger.waitForFunction(()=>other.length===1)
 let entry=await stranger.evaluate(()=>other[0]);assert.equal(entry.to,'');assert(!JSON.stringify(entry).includes(token));assert(entry.backArt.includes('/gallery/'));assert(!JSON.stringify(entry).includes('收件人小桃'));assert(!JSON.stringify(entry).includes('demo@example.org'));assert(!JSON.stringify(entry).includes(link.split('/').pop()))
+assert.equal(reviews,1)
+await stranger.evaluate(()=>display(other[0]))
+await stranger.click('#report');await stranger.selectOption('#reportReason','violence')
+await stranger.click('#sendReport');await stranger.waitForFunction(()=>other.length===0)
+const queue=await (await worker.fetch(new Request(origin+'api/admin/queue',{headers:{Authorization:'Bearer '+env.ADMIN_TOKEN}}),env)).json()
+assert.equal(queue.items.length,1);assert.equal(queue.items[0].reason,'violence')
+assert.equal((await worker.fetch(new Request(origin+entry.src.slice(1)),env)).status,404)
 await click('#public');await click('#apply');await p.waitForFunction(()=>!mine[0].gallery)
 assert.equal(memory.size,4);assert.equal((await worker.fetch(new Request(origin+entry.src.slice(1)),env)).status,404)
 await click('[data-method="1"]');p.once('dialog',d=>d.accept());await click('#revoke');await p.waitForSelector('#gen')
