@@ -1063,15 +1063,16 @@ html:lang(en) #catMail span{font:italic 600 17px/1.4 Georgia,serif;letter-spacin
     flushing=true;
     let timeout;
     try {
+      const sending=r.pending[0];
       const controller=new AbortController();
       timeout=setTimeout(()=>controller.abort(),8500);
       const res=await fetch(endpoint,{method:'POST',mode:'cors',referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,
-        signal:controller.signal,headers:{apikey:key,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},
-        body:JSON.stringify(r.pending.map(step=>({visitor:r.id,step})))});
-      if (!res.ok) throw Error();
+        signal:controller.signal,headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify([{visitor:r.id,step:sending}])});
+      if (!res.ok && !(res.status===409 && (await res.json()).code==='23505')) throw Error();
       const n=read();
       if (n.day===r.day && n.id===r.id) {
-        n.done=clean([...n.done,...r.pending]);
+        n.done=clean([...n.done,sending]);
         n.pending=n.pending.filter(k=>!has(n.done,k));
         store(n);
       }
