@@ -782,6 +782,84 @@ html[lang] .stage .nice .note{padding:0;font:2.91cqw/1.53 Georgia,"Kaiti SC",STK
  .home.hasNice #newYear small{display:none}
 }
 
+</style><style>#catMail{position:absolute;z-index:6;left:calc(100% + clamp(16px,(50vw - 50%)*.15,68px));top:53%;rotate:7deg;transform:translateY(-22%);width:clamp(100px,calc((50vw - 50%)*.74),216px);display:grid;place-items:center;line-height:1;color:var(--ink);isolation:isolate;-webkit-tap-highlight-color:transparent;border-radius:22px;touch-action:manipulation}
+#catMail img{pointer-events:none;display:block;width:100%;height:auto;filter:drop-shadow(1px 3px 1px #49290f3d) drop-shadow(1px 6px 6px #4e442626);transition:transform .26s ease;-webkit-user-drag:none;user-select:none}
+#catMail span{font:600 15px/1.5 "Kaiti SC",STKaiti,KaiTi,"Noto Serif CJK SC",Georgia,serif;letter-spacing:.09em;margin-top:7px;color:#233d48;border-bottom:1px dashed #233d4899;white-space:nowrap}
+html:lang(en) #catMail span{font:italic 600 17px/1.4 Georgia,serif;letter-spacing:0}
+#catMail span:after{content:' ↗';font:400 14px/1 sans-serif;letter-spacing:0}
+#catMail:focus-visible{outline-offset:2px}
+@media(hover:hover){#catMail:hover span{color:#88321c}#catMail:hover img{transform:rotate(-5deg) translateY(-4px)}}
+#catMail:active img{transform:rotate(-4deg) scale(.96)}
+@media(prefers-reduced-motion:reduce){#catMail img{transition:none!important;transform:none!important}}
+#kitRow{display:contents}
+@media(min-width:901px) and (max-width:1080px){
+ #catMail{left:calc(100% + 10px);width:clamp(85px,calc((50vw - 50%)*.82),175px)}
+ #catMail span{font-size:13px}
+}
+@media(max-width:900px){
+ .home:not(.sp-guest) #kitRow{display:flex;align-items:center;justify-content:center;justify-self:center;position:relative;width:min(94vw,500px)}
+ .home:not(.sp-guest) #catMail{display:flex;position:relative;inset:auto;min-height:44px;rotate:-3deg;transform:none;width:auto;gap:11px}
+ .home:not(.sp-guest):not(.ny-live){grid-template-rows:auto auto 1fr auto}
+ .home:not(.sp-guest):not(.ny-live) #catMail span{margin-top:0}
+ .home:not(.sp-guest):not(.ny-live) #catMail img{width:clamp(79px,22vw,107px)}
+ .home.ny-live:not(.sp-guest) #catMail{position:absolute;left:0;top:50%;transform:translateY(-50%);width:clamp(80px,26vw,125px);rotate:none}
+ .home.ny-live:not(.sp-guest) #catMail img{rotate:-4deg}
+ .home.ny-live:not(.sp-guest) #catMail span{display:none}
+ #kitRow #newYear{margin-left:clamp(63px,21vw,102px);padding:8px 11px 8px clamp(23px,6.5vw,32px);gap:7px;max-width:none;width:100%}
+ #kitRow #newYear .ny-title{min-width:0}
+ #kitRow #newYear .stamp{display:none}
+ #kitRow #newYear strong{font-weight:500;font-size:clamp(13px,3.83vw,17px)}
+ #kitRow #newYear small{font-size:clamp(10px,2.74vw,12px);letter-spacing:0}
+ #kitRow #newYear .ny-go{padding-left:8px;font-size:clamp(12px,3.2vw,14px)}
+ html:lang(en) #kitRow #newYear strong{font-size:14px}
+ html:lang(en) #kitRow #newYear small{font-size:11px}
+ .home.sp-guest #catMail{display:none}
+}
+@media(max-width:456px) and (min-width:352px){
+ #kitRow #newYear .ny-go{font-size:0;padding-left:7px}
+ #kitRow #newYear .ny-go:after{content:'↗';font:400 17px/1 serif}
+}
+@media(max-width:351px){
+ #kitRow #newYear{padding:7px 9px 7px 22px;gap:4px}
+ #kitRow #newYear small{display:none}
+ #kitRow #newYear strong{font-size:clamp(12px,4.1vw,14px)}
+ #kitRow #newYear .ny-go{font-size:11px;padding-left:5px}
+}
+@media(max-width:620px) and (max-height:715px){
+ .home:not(.sp-guest):not(.ny-live) #catMail img{width:78px}
+ .home.hasNice:not(.ny-live) main{padding-top:12px}
+}
+
+#catMailBox{
+  --cmH:100vh;--cmH:100dvh;
+  width:min(494px,94vw,max(300px,calc((var(--cmH) - 160px)*.66667 + 24px)));
+  max-height:calc(var(--cmH) - 16px);padding:0 12px 11px;
+  color:#173247;background:#fffbef;border-radius:15px;
+  font:15px/1.45 "PingFang SC","Microsoft Yahei",sans-serif;
+  overscroll-behavior:contain;
+}
+#catMailBox .cmTop,#catMailBox .cmNav{display:flex;align-items:center}
+#catMailBox .cmTop{justify-content:space-between;height:47px;padding-left:4px;margin-right:-7px;font-size:17px}
+#catMailBox button,#catMailBox a{min-width:42px;min-height:42px;display:grid;place-items:center;border:0;background:none;border-radius:40px;color:inherit;padding:0;cursor:pointer}
+#catMailBox button:hover{background:#1732470d;color:#ac4538}
+#catMailBox :focus-visible{outline:2px solid #b84830;outline-offset:1px}
+#catMailBox .cmPaper{width:min(100%,max(130px,calc((var(--cmH) - 160px)*.66667)));margin:auto;aspect-ratio:2/3;position:relative;display:grid;place-items:center;background:#e8e9d4;border-radius:5px;overflow:hidden}
+#catMailBox img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#catMailBox .cmPaper button{position:absolute;text-decoration:underline;padding:6px 12px}
+#catMailBox .cmNav{margin:10px 1px 7px;gap:4px}
+#catMailBox .cmNav button{background:#eff0df}
+#catMailBox .cmNav button:last-of-type svg{transform:rotate(180deg)}
+#catMailBox .cmNav span{min-width:46px;text-align:center;font:16px Georgia,serif;font-variant-numeric:tabular-nums}
+#catMailBox .cmNav a{margin-left:auto;background:#173247;padding:0 18px;color:#fffbef;text-decoration:none;font-weight:600;white-space:nowrap}
+#catMailBox a[aria-disabled]{opacity:.55;cursor:default}
+#catMailBox #catMailHint{color:#49584f;text-align:center;font-size:12px;line-height:1.5;margin:0}
+@media(max-height:500px) and (min-width:490px){
+ #catMailBox[open]{width:min(94vw,calc((var(--cmH) - 40px)*.66667 + 309px));display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:1fr auto;gap:0 12px;padding:10px}
+ #catMailBox .cmPaper{width:100%;grid-column:1;grid-row:1/3}
+ #catMailBox .cmTop,#catMailBox .cmFoot{grid-column:2}
+ #catMailBox .cmNav{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){#catMailBox[open]{animation:none}}
 </style></head>
 <body>
 <div class="home">
@@ -789,7 +867,7 @@ html[lang] .stage .nice .note{padding:0;font:2.91cqw/1.53 Georgia,"Kaiti SC",STK
 <button class="logo" data-act="info" aria-label="关于 PostcardSwap"><svg viewBox="0 0 58 39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h39l-3 27H13z" fill="#fffbed"/><path d="M16 7l17 15L55 7M14 33l15-15m23 15L39 18M3 12h8M1 19h9M4 26h5"/><path fill="#cb4c37" stroke="#cb4c37" d="M34 25c-12-6-6-13 0-8 6-5 10 3 0 8Z"/></svg>PostcardSwap</button>
 <div class="top"><button type="button" class="langSwitch" aria-label="切换到英文"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button><button type="button" class="action" id="mailbox" aria-label="信箱"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><rect x="2" y="5" rx="2" width="20" height="15"/><path d="m3 7 9 7 9-7M3 18l6-6m6 0 6 6"/></svg><span>信箱</span></button><button class="action" id="album" data-act="album" aria-label="明信片册"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 5q5-2 9 1v15q-4-3-9-1zM21 5q-5-2-9 1v15q4-3 9-1z"/></svg><span>明信片册</span><b hidden></b></button><button class="action dark" id="write" data-act="make"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M14 5l5 5M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19zM13 21h8"/></svg> <span>写明信片</span></button></div>
 </header>
-<button id="newYear" type="button" hidden></button>
+<div id="kitRow"><button type="button" id="catMail" aria-label="小猫邮局" aria-haspopup="dialog"><img src="./kitten-mail.webp" width="460" height="279" alt="" draggable="false" decoding="async"><span>小猫邮局</span></button><button id="newYear" type="button" hidden></button></div>
 <main>
 <div id="spForYou" hidden></div>
 <div class="stage"><div class="tilt" id="current"></div></div>
@@ -5141,4 +5219,101 @@ window.addEventListener('hashchange',holidayLink)
 window.addEventListener('pageshow',setHoliday)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setHoliday()})
 // This site runs entirely in the browser.
+</script><script>;window.openCatMail = function (base = './', english = false) {
+  if (document.getElementById('catMailBox')) return
+  const say = (zh, en) => english ? en : zh
+  const titles = [
+    say('谢谢你在我身边', 'Thank you for being here'),
+    say('多见面，多吃饭', 'More meals together'),
+    say('见想见的人', 'See the people you miss'),
+    say('新年快乐', 'Happy New Year')
+  ]
+  const box = document.createElement('dialog')
+  box.id = 'catMailBox'
+  box.setAttribute('aria-labelledby', 'catMailLabel')
+  box.setAttribute('aria-describedby', 'catMailHint')
+  const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>'
+  box.innerHTML = `<div class="cmTop"><b id="catMailLabel">${say('小猫邮局','Kitten Post')}</b>
+    <button type="button" autofocus aria-label="${say('关闭','Close')}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div class="cmPaper"><span role="status"></span><img width="1024" height="1536" alt=""><button type="button" hidden>${say('重新加载','Try again')}</button></div>
+    <div class="cmFoot"><div class="cmNav">
+      <button type="button" aria-label="${say('上一张','Previous card')}">${arrow}</button><span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="${say('下一张','Next card')}">${arrow}</button>
+      <a>${say('保存图片','Save image')}</a></div>
+    <p id="catMailHint">${say('长按图片可保存，扫码拆开 Lulin 的欢迎信。','Hold to save. Scan to open Lulin’s welcome letter.')}</p></div>`
+  const [close, retry, prev, next] = box.querySelectorAll('button')
+  const image = box.querySelector('img'), save = box.querySelector('a')
+  const status = box.querySelector('[role=status]'), counter = box.querySelector('.cmNav span')
+  let index = 0, finger
+  function show(num) {
+    index = (num + titles.length) % titles.length
+    const src = base + 'kitten-' + (index + 1) + '.jpg'
+    counter.textContent = (index + 1) + ' / ' + titles.length
+    counter.setAttribute('aria-label', counter.textContent + ' ' + titles[index])
+    image.alt = titles[index]
+    image.hidden = true
+    retry.hidden = true
+    status.textContent = say('正在取信…', 'Loading…')
+    save.removeAttribute('href')
+    save.setAttribute('aria-disabled','true')
+    image.onload = () => {
+      status.textContent = ''
+      image.hidden = false
+      save.href = src
+      save.download = say('小猫邮局-', 'Kitten Post - ') + titles[index].replace('，','') + '.jpg'
+      save.removeAttribute('aria-disabled')
+    }
+    image.onerror = () => {
+      status.textContent = ''
+      retry.hidden = false
+    }
+    image.src = src
+  }
+  close.onclick = () => box.close()
+  prev.onclick = () => show(index-1)
+  next.onclick = () => show(index+1)
+  retry.onclick = () => show(index)
+  box.onkeydown = e => {
+    e.stopPropagation()
+    if (e.altKey || e.metaKey || e.ctrlKey) return
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      show(index + (e.key === 'ArrowRight' ? 1 : -1))
+    }
+  }
+  box.onclick = e => {
+    if (e.target !== box) return
+    const b = box.getBoundingClientRect()
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) box.close()
+  }
+  image.ontouchstart = e => { finger = e.touches.length === 1 ? e.touches[0] : null }
+  image.ontouchcancel = () => { finger = null }
+  image.ontouchend = e => {
+    if (!finger) return
+    const dx = e.changedTouches[0].clientX - finger.clientX
+    const dy = e.changedTouches[0].clientY - finger.clientY
+    finger = null
+    if (Math.abs(dx) > Math.max(44, Math.abs(dy)*1.6)) show(index + (dx < 0 ? 1 : -1))
+  }
+  box.onclose = () => box.remove()
+  document.body.append(box)
+  box.showModal()
+  show(0)
+}
+
+;(() => {
+ const cats=document.getElementById('catMail'), row=document.getElementById('kitRow'), desk=document.querySelector('main .stage'), small=matchMedia('(max-width:900px)')
+ function place(){const target=small.matches ? row : desk; if(cats.parentNode!==target) target.prepend(cats)}
+ place()
+ if(small.addEventListener)small.addEventListener('change',place);else small.addListener(place)
+ function translate(){
+   const en=document.documentElement.lang==='en'
+   cats.querySelector('span').textContent=en?'Kitten Post':'小猫邮局'
+   cats.title=en?'Kitten Post · Save a greeting card':'小猫邮局 · 选一张祝福图'
+   cats.setAttribute('aria-label',cats.title)
+ }
+ translate()
+ new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ cats.onclick=()=>window.openCatMail('./',document.documentElement.lang==='en')
+})()
 </script></body></html>
