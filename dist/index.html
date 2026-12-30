@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PostcardSwap · 明信片星球</title>
+<meta name="description" content="把一张照片写成明信片。贴邮票，盖火漆，寄给想念的人。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PostcardSwap">
+<meta property="og:title" content="PostcardSwap · 拆开一张明信片">
+<meta property="og:description" content="一张照片，几句想说的话。Open a postcard, then write one back.">
+<meta property="og:image" content="https://postcardswap.lexie96.workers.dev/share-postcard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PostcardSwap · 海边的明信片和封着爱心火漆的航空信封">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://postcardswap.lexie96.workers.dev/share-postcard.jpg">
 <style>
 *{box-sizing:border-box}body{--ink:#152f45;--red:#ba4636;--paper:#fffcf1;--line:#1c30462e;--hand:"Segoe Script","Bradley Hand","Kaiti SC",STKaiti,KaiTi,cursive;margin:0;color:var(--ink);background:#d2d8ba;font:16px/1.6 "PingFang SC","Microsoft Yahei",sans-serif}
 button,input,textarea{color:inherit;font:inherit}button{background:none;cursor:pointer;touch-action:manipulation;padding:0;border:0;transition:transform .18s,color .18s,box-shadow .18s,background .18s}
@@ -576,6 +587,107 @@ html:lang(en) #newYear small{font-size:12px}
 @media(prefers-reduced-motion:reduce){.dark:hover:not(:disabled),.round:hover{transform:none}}
 @media(max-width:355px){html:lang(en) #tryPress{padding:5px 7px;gap:3px;font-size:13px;white-space:nowrap}}
 
+/* Personal print controls and a full-resolution proof. */
+.printPrefs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+.printPrefs label{min-height:34px;display:inline-flex;gap:7px;cursor:pointer;align-items:center;font-size:14px;font-weight:600}
+.printPrefs input[type=checkbox]{accent-color:#a4422e;flex:none;width:18px;height:18px;margin:0;padding:0}
+#printHint{color:#626354;font-size:13px;margin-top:-4px}
+.sp-printActions{display:flex;gap:9px}
+.sp-printActions #image{flex:auto}
+.sp-printActions #previewPrint{flex:none;padding-inline:16px}
+.sp-printActions #previewPrint:before{content:'';width:15px;height:18px;border:1.5px solid;border-radius:1px;box-shadow:-3px 3px 0 -1px var(--paper),-3px 3px 0 currentColor;transform:rotate(-6deg)}
+.sendmain #export{padding:4px 0;justify-self:center;text-underline-offset:4px;text-decoration:underline;font-size:14px}
+.sendmain .sp-keep{color:#636655;text-align:center}
+.sp-down{width:100%;max-width:620px;display:block;margin:14px auto 0}
+#printDialog{width:min(96vw,690px);max-height:96dvh;border:0;padding:0}
+#printDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.sp-proof{overflow:auto;overscroll-behavior:contain;min-height:0;background:#e4e2d3}
+#printPreview{width:100%;max-height:calc(95dvh - 136px);object-fit:contain;display:block;user-select:auto;-webkit-touch-callout:default}
+.sp-toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 18px;flex:none}
+.sp-toolbar strong{font:600 19px Georgia,KaiTi,serif}
+.sp-toolbar small{font-size:13px;line-height:1.5}
+.sp-toolbar .action{padding:10px 18px}
+.sp-link{display:flex;align-items:center;gap:14px;margin:2px 0 4px}
+.sp-link strong{font:600 17px/1.6 Georgia,KaiTi,serif}
+.sp-link small{font-size:13px;line-height:1.45}
+.sp-sealed{width:91px;rotate:-5deg;flex:none;filter:drop-shadow(1px 3px 2px #42352440)}
+.sp-sealed svg{width:100%;height:auto}
+#pop .sendpanel #url{font:14px/1.4 ui-monospace,monospace;text-overflow:ellipsis;background:#f5f1e5;border:1px dashed #34504456}
+.sendlayout:has([data-method="1"][aria-pressed=true]) .ny-receipt{display:none}
+@media(max-width:400px){.sp-printActions #previewPrint{padding:10px 13px}.printPrefs label{font-size:13px}.sp-sealed{width:73px}.sp-link{gap:10px}.sendmain #image{padding-inline:7px}}
+/* The arrival cover and the reading desk */
+#pop[data-kind=inbox]:has(.sp-envelope){width:min(510px,94vw);background:#fffcf3}
+#pop[data-kind=inbox]:has(.sp-envelope) article{padding:0}
+#pop[data-kind=inbox]:has(.sp-envelope) .dhead{padding:14px 20px;gap:9px;background:#fffcf3}
+#pop[data-kind=inbox]:has(.sp-envelope) .dhead h2{font-size:clamp(16px,5vw,21px)}
+#pop[data-kind=inbox]::backdrop{background:#202a2a8c;backdrop-filter:blur(10px)}
+.letterOpen.ps-incoming:has(.sp-envelope){border:none;padding:28px 18px 30px;isolation:isolate;background:linear-gradient(162deg,#e6e7d8,#fcf6e6 58%,#fffcf3)}
+.letterOpen.ps-incoming:has([data-wrap=rose]){background:linear-gradient(165deg,#f0d7d3,#fffcf3 86%)}
+.letterOpen.ps-incoming:has([data-wrap=midnight]){background:linear-gradient(165deg,#ccdae3,#f9f4e7 75%,#fffcf3)}
+.letterOpen.ps-incoming:has([data-wrap=kraft]){background:linear-gradient(165deg,#edd8b8,#fffcf3 92%)}
+.sp-ribbon{display:flex;align-items:center;justify-content:center;gap:17px;font:italic 600 16px Georgia,KaiTi,serif;letter-spacing:.09em;color:#8e3f31}
+.sp-ribbon:after,.sp-ribbon:before{content:'';border-top:1px solid;border-bottom:1px solid;height:4px;width:10%;opacity:.65}
+.ps-incoming .ps-open-art:has(.sp-envelope){width:min(82%,333px,51dvh);min-width:135px;margin:clamp(21px,3.5vh,38px) auto 28px;border-radius:4px;position:relative}
+.ps-incoming .sp-envelope{width:100%;aspect-ratio:320/205;margin:0;rotate:-4deg;filter:drop-shadow(0 2px 2px #5738132b) drop-shadow(0 13px 12px #543b212e);transition:transform .4s}
+.sp-envelope .ps-cover{position:relative;overflow:visible}
+.sp-envelope .ps-cover-wax,.sp-envelope .ps-cover-lid{transform-box:fill-box;transform-origin:center}
+.ps-incoming:not(.is-opening) .ps-open-art:hover .sp-envelope{transform:translateY(-5px) rotate(4deg)}
+.ps-incoming.is-opening .sp-envelope .ps-cover-wax{animation:ny-peel .29s .08s both}
+.ps-incoming.is-opening .sp-envelope .ps-cover-lid{transform-origin:50% 0;animation:ny-lift .45s .31s both}
+.ps-incoming.is-opening .sp-envelope{animation:sp-easeout 1.22s ease-in-out both}
+.sp-paperpeek{position:absolute;left:6%;width:88%;height:80%;top:8%;background:var(--paper);box-shadow:0 1px 4px #5844292b}
+.ps-incoming.is-opening .sp-paperpeek{animation:sp-extract 1.22s both}
+@keyframes sp-easeout{0%{transform:rotate(0)}35%{transform:rotate(5deg) translateY(9%)}78%{opacity:1;transform:rotate(3deg) translateY(16%)}100%{opacity:0;transform:rotate(4deg) translateY(32%)}}
+@keyframes sp-extract{0%,52%{transform:none}100%{transform:translateY(-85%) rotate(-4deg)}}
+.sp-day{display:block;font:12px/1.6 'Courier New',monospace;letter-spacing:.14em;margin-top:4px}
+.ps-incoming:has(.sp-envelope) h3{font-size:clamp(22px,5vw,28px);margin-bottom:6px}
+.ps-incoming:has(.sp-envelope) p{margin-bottom:17px}
+#pop .ps-incoming:has(.sp-envelope) #openCard{min-width:155px}
+@media(max-height:610px){
+ .letterOpen.ps-incoming:has(.sp-envelope){padding:13px}
+ .ps-incoming .ps-open-art:has(.sp-envelope){width:min(56%,40vh);margin:14px auto}
+ .ps-incoming:has(.sp-envelope) p,.ps-incoming:has(.sp-envelope) h3{margin-bottom:4px}
+}
+.home.sp-guest{grid-template-rows:auto 1fr auto}
+.sp-guest #newYear{display:none!important}
+.sp-guest main{gap:clamp(15px,3.2svh,36px);padding:12px 0 3px}
+#spForYou{display:flex;align-items:center;justify-content:center;gap:15px;color:#17334a;max-width:85vw;overflow-wrap:anywhere}
+.sp-mini{width:74px;flex:none;filter:drop-shadow(0 3px 2px #28221a3b);rotate:-6deg}
+.sp-mini svg{width:100%;height:auto;display:block}
+#spForYou strong{font:italic 600 clamp(20px,3vw,29px)/1.35 Georgia,KaiTi,serif}
+#spForYou small{display:block;font:14px/1.6 Georgia,KaiTi,serif}
+.home.sp-guest .stage:has(.inked){width:min(79vw,820px,max(395px,calc((100svh - 369px)*1.31)))}
+.sp-guest #spTurn{min-width:155px;padding:13px 21px}
+#spTurn svg{width:24px;height:24px}
+#spMore{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#spMore #next,#spMore #spWrite,#spMore #spCode{box-shadow:none;background:none;display:inline-flex;align-items:center;gap:6px;min-width:0;width:auto;height:auto;padding:6px 8px;font-size:14px;border-radius:0;font-weight:500}
+#spMore #next{color:var(--ink);border-right:1px solid #38433a52;padding-right:15px;margin-right:4px}
+#spMore svg{width:18px;height:18px}
+#spMore #spWrite{color:#793424;text-decoration:underline;text-underline-offset:5px}
+#spMore #spCode{padding:8px;margin-left:-9px}
+#spMore #spCode svg{width:21px;height:21px}
+#inviteDialog{width:min(360px,89vw);padding:30px 16px 25px;position:fixed;text-align:center}
+#inviteDialog .x{position:absolute;top:12px;right:12px}
+#inviteDialog strong{font:italic bold 26px Georgia,serif}
+#inviteDialog>svg{width:min(222px,88%);margin:18px auto;display:block}
+#inviteDialog small{display:block;margin-top:6px;font-size:13px}
+.sp-site{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--ink);text-decoration:none;max-width:92%;padding:12px 20px;background:#fffaf0;box-shadow:0 2px 6px #543b2130}
+.sp-site svg{width:111px;flex:none}
+.sp-site b{font:bold italic 23px Georgia,serif}
+.sp-site small{display:block;line-height:1.5;margin-top:5px}
+@media(max-width:620px){
+ .home.sp-guest .stage:has(.inked){width:90vw}
+ .sp-guest main{gap:clamp(22px,5svh,46px)}
+ .sp-guest #spTurn{font-size:15px;min-width:118px;padding:12px 16px}
+ .sp-guest .tools{gap:13px}
+ #spForYou{gap:12px}
+ #spForYou small{font-size:13px}
+ .sp-mini{width:64px}
+ .sp-site svg{width:74px}
+}
+@media(max-height:690px){.sp-guest main{gap:18px}.sp-guest .round{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.ps-incoming:not(.is-opening) .ps-open-art:hover .sp-envelope{transform:none}}
+
 </style></head>
 <body>
 <div class="home">
@@ -585,8 +697,10 @@ html:lang(en) #newYear small{font-size:12px}
 </header>
 <button id="newYear" type="button" hidden></button>
 <main>
+<div id="spForYou" hidden></div>
 <div class="stage"><div class="tilt" id="current"></div></div>
-<div class="tools"><button class="round" id="flower" aria-label="送一朵花" data-tip="送一朵花" data-act="flower"><svg viewBox="0 0 36 42" aria-hidden="true"><path d="M17 18q-1 13 4 22" stroke="#40684f" stroke-width="2.4" fill="none"/><path fill="#638252" d="M18 36Q3 32 4 19Q15 21 18 36M19 38Q20 18 32 20Q31 32 19 38"/><path d="M8 5Q10 3 14 9L18 2Q20 2 23 9Q28 3 28 7Q29 21 18 23Q7 22 8 5Z" fill="#e5614c"/><path d="M8 6q13 5 13 16Q8 25 8 6" fill="#f78869"/><path fill="#c44534" d="M27 6q-10 9-9 17Q30 21 27 6"/></svg></button><button class="action dark" id="next" data-act="next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg><span>换一张</span></button><button class="round" id="save" data-act="save" data-tip="收藏" aria-label="收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10 3.1C22 15 12 21 12 21Z"/></svg></button></div>
+<div class="tools"><button class="round" id="flower" aria-label="送一朵花" data-tip="送一朵花" data-act="flower"><svg viewBox="0 0 36 42" aria-hidden="true"><path d="M17 18q-1 13 4 22" stroke="#40684f" stroke-width="2.4" fill="none"/><path fill="#638252" d="M18 36Q3 32 4 19Q15 21 18 36M19 38Q20 18 32 20Q31 32 19 38"/><path d="M8 5Q10 3 14 9L18 2Q20 2 23 9Q28 3 28 7Q29 21 18 23Q7 22 8 5Z" fill="#e5614c"/><path d="M8 6q13 5 13 16Q8 25 8 6" fill="#f78869"/><path fill="#c44534" d="M27 6q-10 9-9 17Q30 21 27 6"/></svg></button><button id="spTurn" class="action dark" hidden></button><button class="action dark" id="next" data-act="next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg><span>换一张</span></button><button class="round" id="save" data-act="save" data-tip="收藏" aria-label="收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10 3.1C22 15 12 21 12 21Z"/></svg></button></div>
+<div id="spMore" hidden><button id="spWrite"></button><button id="spCode"><svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h6v6H2zM14 2h6v6h-6zM2 14h6v6H2zM12 11v5h4v4m3-9v4h-3m-4 3v3m6-2h3M1 11h5m5-9v4"/></svg></button></div>
 </main>
 <div class="under"><button data-act="prev" id="prev"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v6l3 2"/></svg><span>上一张</span></button><span class="soundControl"><button class="soundBtn" type="button"></button><span class="soundMenu"><select class="soundSelect"></select></span></span><button type="button" id="report" data-act="report" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg><span>举报</span></button><button id="infoLabel" data-act="info"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75"><path d="M12 2a10 10 0 1 0 .01 0M12 11v6M12 7v.5"/></svg><span>样卡与来源</span></button></div>
 </div>
@@ -1327,7 +1441,7 @@ function switchLanguage(){
  const el=$('video',current)
  const pos=el?.currentTime,playing=el&&!el.paused,muted=el?.muted
  display(d)
- if(flipped){const s=$('.sheet',current);s.classList.add('turned');s.setAttribute('aria-pressed','true');if($('.videokit',current))$('.videokit',current).hidden=true}
+ if(flipped){turnLabel(true);const s=$('.sheet',current);s.classList.add('turned');s.setAttribute('aria-pressed','true');if($('.videokit',current))$('.videokit',current).hidden=true}
  if(el){const video=$('video',current);video.currentTime=pos;video.muted=muted;if(!muted)$('.audio',current).innerHTML=icons.volume;if(playing)video.play().catch(()=>{})}
  $('#toast').hidden=true
  if(pop.open&&pop.dataset.kind==='inbox'){if(guest)showLetter(guest);else noLetter()}
@@ -1367,7 +1481,7 @@ if(d.backArt)return craftSheet(d,back)
 return '<div class="sheet '+(back?'turned':'')+'" role="button" tabindex="0" aria-label="'+t('flip')+esc(d.place)+'" aria-pressed="'+back+'"><div class="face front"><div class="photo">'+media(d)+'</div>'+marks(d)+'<div class="caption"><div class="place"><span>'+esc(d.place||t('somewhere'))+'</span>'+icons.sketch+'</div><div class="flipLabel">'+icons.flip+t('read')+'</div></div></div><div class="face back"><div class="letterTop"><strong>Carte Postale</strong></div>'+marks(d)+'<div class="writing"><div class="note">'+esc(d.note||t('defaultNote'))+'</div><div class="address"><div><em>To</em>'+esc(d.to||t('dear'))+'</div><div><em>From</em>'+esc(d.from||t('anon'))+'</div><div>'+esc(d.cn||d.place||t('somewhere'))+'</div></div></div><div class="end"><small>'+esc(d.date)+(d.demo?' · '+t('sample'):'')+'</small><div class="flipLabel">'+icons.flip+t('front')+'</div></div></div></div>'+(d.video?'<div class="videokit" '+(back?'hidden':'')+'><button class="play" aria-label="'+t('play')+'">'+icons.play+'</button><button class="audio" aria-label="'+t('sound')+'">'+icons.mute+'</button></div>':'')}
 function wire(el){
 let s=$('.sheet',el),v=$('video',el),kit=$('.videokit',el)
-function flip(){if(typeof paperFx==='function')paperFx('flip');let turned=s.classList.toggle('turned');s.setAttribute('aria-pressed',turned);if(v){kit.hidden=turned;if(turned)v.pause()}if(turned)$('.note',s).scrollTop=0}
+function flip(){if(typeof paperFx==='function')paperFx('flip');let turned=s.classList.toggle('turned');s.setAttribute('aria-pressed',turned);if(v){kit.hidden=turned;if(turned)v.pause()}if(turned)$('.note',s).scrollTop=0;if(el===current&&typeof turnLabel==='function')turnLabel(turned)}
 s.onclick=()=>{if(el===current&&Date.now()<noTap)return;flip()}
 s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}
 if(v){
@@ -1384,6 +1498,7 @@ function flags(){let likes=saved.includes(d.id),gave=sent.includes(d.id);$('#sav
 function display(x){
  $('video',current)?.pause();d=x;current.innerHTML=sheet(x);wire(current);flags()
  const b=$('#write'),replying=guest&&x===guest,label=t(replying?'reply':'write')
+ readTools(x,!!replying)
  const reportButton=$('#report')
  reportButton.hidden=!reportPath(x)
  $('span',reportButton).textContent=t('report')
@@ -2177,6 +2292,7 @@ function animatePiece(el,kind){
  else el.animate([{scale:1.34,rotate:'-7deg',opacity:.45},{scale:.96,rotate:'2deg',opacity:1,offset:.69},{scale:1,rotate:'0deg'}],{duration:280,easing:'ease-out'})
 }
 function mailOpenArt(x){
+ if(x.envelope&&!x.receipt)return sealedArrival(x)
  return (isWinter(x)?snow(26)+'<div class="ny-inside">'+words('跨年特邮 · 2026 → 2027','New Year’s Post · 2026 → 2027')+'</div>':'')+
   '<button class="ps-open-art" aria-label="'+esc(t('open'))+'">'+letterArt(x)+'</button>'
 }
@@ -2407,39 +2523,348 @@ $('#finish').onclick=async()=>{
 }
 const journal=mountJournal(f,()=>{state();journal.show();previewCorner(f)})
 preview()}
-async function artPoster(x){
- const c=document.createElement('canvas');c.width=1552;c.height=2230
- const g=c.getContext('2d');g.fillStyle='#fffbf1';g.fillRect(0,0,c.width,c.height)
- async function image(src){let im=new Image();im.src=src;await im.decode();return im}
- const base=x.video?$('.ministage video'):await image(x.src)
- const w=base.videoWidth||base.naturalWidth,h=base.videoHeight||base.naturalHeight
- if(!w||!h)return notice(t('waitPhoto'))
+// A fixed QR for https://postcardswap.lexie96.workers.dev/ only.
+// QR Model 2, version 3-M. Never derive its payload from a card, a URL hash or a token.
+const siteBits=[
+  "11111110000111111011001111111",
+  "10000010101100111111001000001",
+  "10111010011100111000001011101",
+  "10111010011010111010001011101",
+  "10111010101010110101001011101",
+  "10000010010101110101001000001",
+  "11111110101010101010101111111",
+  "00000000011001000100100000000",
+  "10101010001111000101100010010",
+  "01101000010011001000011001001",
+  "10010110110110000010101010111",
+  "11111001010111111111001000010",
+  "11000111001111001100011101011",
+  "01010100010111101100111001001",
+  "10100111100011000000001101011",
+  "11100001001101000111000101010",
+  "10111011111111111110111101011",
+  "01011100100110001010101001101",
+  "10100110010111001010001100011",
+  "01011001101011100110111011010",
+  "10001010101110100110111110000",
+  "00000000100110001110100010111",
+  "11111110001101000101101011011",
+  "10000010010110001100100011000",
+  "10111010110000011110111110000",
+  "10111010010000001000100110111",
+  "10111010111000000100100111001",
+  "10000010001001101100100100010",
+  "11111110101110000101101011011"
+]
+function siteMark(g,x,y,unit=8){
+ g.save()
+ g.fillStyle='#fff';g.fillRect(x,y,37*unit,37*unit)
+ g.fillStyle='#122d42'
+ siteBits.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='1')g.fillRect(x+(4+i)*unit,y+(4+j)*unit,unit,unit)})
+ g.restore()
+}
+function siteMarkSvg(){
+ let p=''
+ siteBits.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='1')p+='M'+(4+i)+' '+(4+j)+'h1v1h-1Z'})
+ return '<svg aria-hidden="true" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="white" d="M0 0H37V37H0Z"/><path fill="#122d42" d="'+p+'"/></svg>'
+}
+const printFace='Georgia,"Kaiti SC",KaiTi,"Noto Serif CJK SC",serif'
+async function printPhoto(g,x,box){
+ const base=x.video?$('.ministage video'):await printAsset(x.src)
+ const w=base?.videoWidth||base?.naturalWidth,h=base?.videoHeight||base?.naturalHeight
+ if(!w||!h)throw Error(t('waitPhoto'))
  const k=Math.max(W/w,H/h)
- g.save();g.translate(56,48);g.beginPath();g.rect(0,0,W,H);g.clip()
+ g.save();g.translate(box.left,box.top);g.scale(box.width/W,box.width/W)
+ g.beginPath();g.rect(0,0,W,H);g.clip()
  g.drawImage(base,(W-w*k)/2,(H-h*k)/2,w*k,h*k)
- if(x.frontArt)g.drawImage(await image(x.frontArt),0,0,W,H)
+ if(x.frontArt)g.drawImage(await printAsset(x.frontArt),0,0,W,H)
  if(!x.plain){
- const svg=stamp(x.stamp).match(/<svg.*<\/svg>/)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="230" ')
- const im=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))
-  g.save();g.translate(W*.9075,H*.04+115);g.rotate(7*Math.PI/180);g.fillStyle='#fffefa';g.fillRect(-90,-115,180,230);g.drawImage(im,-90,-115,180,230);g.restore()
+  const svg=stamp(x.stamp).match(/<svg.*<\/svg>/)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="360" height="460" ')
+  const im=await printSvg(svg)
+  g.save();g.translate(W*.9075,H*.04+115);g.rotate(7*Math.PI/180)
+  g.shadowColor='#1c10295e';g.shadowBlur=9;g.shadowOffsetY=5
+  g.fillStyle='#fffefa';g.fillRect(-90,-115,180,230);g.shadowColor='transparent'
+  g.drawImage(im,-90,-115,180,230);g.restore()
  }
- if((sentCard(x)||isWinter(x))&&seasonalStamp(x)){
-  const stampInk=await image('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(seasonalStamp(x)))
-  const w=W*.35,h=w*128/260
-  g.save();g.translate(W*.783,H*.09+h/2);g.rotate(-10*Math.PI/180)
-  g.drawImage(stampInk,-w/2,-h/2,w,h);g.restore()
+ const mark=seasonalStamp(x)
+ if(mark&&(sentCard(x)||isWinter(x)||!x.plain)){
+  const ink=await printSvg(mark),mw=W*.35,mh=mw*128/260
+  g.save();g.translate(W*.783,H*.09+mh/2);g.rotate(-10*Math.PI/180)
+  g.drawImage(ink,-mw/2,-mh/2,mw,mh);g.restore()
  }
- g.restore();g.fillStyle='#17324a';g.font='italic 49px Georgia,KaiTi,serif';g.fillText(x.place,62,1080,1030)
- g.textAlign='right';g.font='29px monospace';g.fillText(x.date,1490,1076)
- g.drawImage(await image(x.backArt),56,1122,W,H)
- g.textAlign='left';g.font='36px Georgia,KaiTi,serif';g.fillText('To  '+(x.to||t('dear')),60,2156,555)
- g.textAlign='right';g.fillText('From  '+(x.from||t('anon')),1492,2156,555)
- g.textAlign='center';g.font='italic bold 34px Georgia';g.fillText('PostcardSwap',776,2156)
- return c.toDataURL('image/jpeg',.94)}
-function createFile(x){
+ g.restore()
+}
+async function printAsset(src){const im=new Image();im.src=src;await im.decode();return im}
+const printSvg=svg=>printAsset('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))
+let paperAssets
+async function printStock(){
+ if(paperAssets)return paperAssets
+ const desk=getComputedStyle($('.home'),':before').backgroundImage.match(/url\("([^"]+)"\)/)?.[1]
+ const paper=getComputedStyle($('.ministage .face')||$('.face')).backgroundImage.match(/url\("([^"]+)"\)/)?.[1]
+ return paperAssets=Promise.all([desk,paper].map(src=>src?printAsset(src).catch(()=>null):null))
+}
+function legacyBack(x){
+ const c=artCanvas(),g=c.getContext('2d');g.fillStyle='#fffaf0';g.fillRect(0,0,W,H)
+ const letters=artCanvas()
+ if(!renderText(letters.getContext('2d'),{face:1,letter:0,size:62,note:x.note||t('defaultNote')}))throw Error(t('manyLines'))
+ g.drawImage(letters,0,0)
+ return c
+}
+function printRule(g,x,y,w,color,pattern=[]){
+ g.save();g.strokeStyle=color;g.lineWidth=2;g.setLineDash(pattern)
+ g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();g.restore()
+}
+function printLabel(g,txt,x,y,font,width,align='left',ink='#203853'){
+ g.save();g.fillStyle=ink;g.font=font;g.textAlign=align;g.textBaseline='middle'
+ const ratio=Math.min(1,width/Math.max(1,g.measureText(txt).width))
+ if(ratio<1)g.font=font.replace(/[\d.]+px/,s=>Math.max(parseFloat(s)*.72,parseFloat(s)*ratio)+'px')
+ g.fillText(txt,x,y,width);g.restore()
+}
+function printSheet(g,x,y,w,h,stock,texture){
+ g.save()
+ g.fillStyle=stock
+ for(const [blur,alpha,offset] of [[30,.23,14],[6,.25,4]]){
+  g.shadowBlur=blur;g.shadowColor='rgba(38,26,20,'+alpha+')';g.shadowOffsetY=offset
+  g.fillRect(x,y,w,h)
+ }
+ g.restore()
+ if(texture){g.save();g.globalAlpha=.9;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(x,y,w,h);g.restore()}
+}
+function mailTrim(g,x,y,len){
+ g.save()
+ g.translate(x,y);g.transform(1,0,-.53,1,0,0)
+ for(let i=0;i<len-44;i+=71){
+  g.fillStyle=i%142?'#365678':'#bc4c3d';g.fillRect(i,0,34,10)
+ }
+ g.restore()
+}
+function inkHeart(g,x,y){
+ g.save();g.translate(x,y);g.rotate(.07);g.lineWidth=4.4;g.lineJoin=g.lineCap='round';g.strokeStyle='#ae4032'
+ g.stroke(new Path2D('M23 40C18 30 -11 4 4 2Q12 0 22 19C27 -6 67 -8 39 19L23 37'));g.restore()
+}
+function writeAddress(g,x,y){
+ const font='italic 46px '+printFace
+ const field=(tag,name,start)=>{
+  printLabel(g,tag,start,y,'italic 38px Georgia,serif',110,'left','#a04432')
+  printLabel(g,name,start+(tag==='To'?72:115),y,font,475)
+ }
+ field('To',x.to||t('dear'),162)
+ field('From',x.from||t('anon'),804)
+}
+// Airmail stationery for short text-only backs. Drawn backs stay intact.
+function signedLetter(g,x,back,h,stock,texture){
+ const c=x.localDrawing
+ if(!c||!x.note?.trim()||c.lines[1].length||x.note.length>85)return false
+ // Keep the exact rendered words. Locate only the trailing empty paper.
+ const scan=artCanvas().getContext('2d',{willReadFrequently:true})
+ scan.drawImage(back,0,0,W,H)
+ const rgba=scan.getImageData(0,0,W,H).data
+ let foot=0
+ for(let i=rgba.length-4;i>0;i-=4){
+  if(rgba[i]!==rgba[0]||rgba[i+1]!==rgba[1]||rgba[i+2]!==rgba[2]){foot=Math.floor(i/4/W)+1;break}
+ }
+ const width=1248,scale=width/W,start=122,cut=Math.min(H,foot+12)
+ if(!foot||start+cut*scale>h-164)return false
+ const writing='italic 53px '+printFace
+ printLabel(g,'To',166,80,'italic 39px Georgia,serif',68,'left','#a04432')
+ printLabel(g,x.to||t('dear'),234,78,writing,760)
+ g.save();g.translate(1234,79);g.rotate(.026)
+ g.fillStyle='#2b5076';g.fillRect(-133,-32,266,64)
+ printLabel(g,'P A R   A V I O N',0,2,'bold 24px Arial,sans-serif',228,'center','#fff9e6')
+ g.restore()
+ printRule(g,166,134,1200,'#7a695c59',[8,10])
+ g.drawImage(back,0,0,W,cut,152,start,width,cut*scale)
+ if(texture){g.save();g.fillStyle=g.createPattern(texture,'repeat');g.globalAlpha=.52;g.fillRect(152,start,width,cut*scale);g.restore()}
+ const step=Math.round(c.size*1.55)*scale
+ if(step>45)for(let y=start+(68+c.size)*scale+23;y<h-150;y+=step)printRule(g,166,Math.round(y),1200,'#30486020')
+ const right=1360,name=x.from||t('anon')
+ g.font=writing
+ const nw=Math.min(587,g.measureText(name).width)
+ printLabel(g,'From',right-nw-22,h-94,'italic 37px Georgia,serif',110,'right','#a04432')
+ printLabel(g,name,right,h-97,writing,587,'right')
+ // A tiny flight path drawn in one stroke.
+ g.save();g.translate(165,h-96);g.scale(.91,.91)
+ g.strokeStyle='#b45746';g.lineWidth=3.5;g.setLineDash([11,12]);g.lineCap='round'
+ g.stroke(new Path2D('M0 18C85 33 165 -57 204 -12C242 31 146 54 151 6C155 -35 239 75 342 -13'))
+ g.setLineDash([]);g.translate(353,-13);g.rotate(-.24);g.lineWidth=4.4;g.lineJoin='round'
+ g.stroke(new Path2D('M0 -9L105 -33L42 37L32 8L0 -9ZM32 8L105 -33M31 7L19 33L43 26'))
+ g.restore();return true
+}
+
+async function poster(x,{qr=true,frontOnly=false}={}){
+ const c=document.createElement('canvas')
+ c.width=1552;c.height=frontOnly?(qr?1552:1210):2230
+ const g=c.getContext('2d'),height=c.height,style=packing(x)
+ const [desk,paper]=await printStock()
+ const cover=await printSvg(envelopeSvg(style).replace('<svg ','<svg width="640" height="410" '))
+ const tape=await printAsset(makeTape({rose:4,midnight:1,kraft:5,pine:2}[style.envelope]))
+ const stock=stocks[x.stock]?.[1]||'#fffaf0'
+ const shade={rose:'#aa6657',midnight:'#163459',kraft:'#a66a37',pine:'#19523d'}[style.envelope]
+ g.fillStyle='#d6c9ac';g.fillRect(0,0,c.width,height)
+ if(desk){
+  const scale=Math.max(c.width/desk.width,height/desk.height)
+  g.drawImage(desk,(c.width-desk.width*scale)*.45,0,desk.width*scale,desk.height*scale)
+ }
+ g.save();g.globalCompositeOperation='multiply';g.fillStyle=shade+'6a';g.fillRect(0,0,c.width,height);g.globalCompositeOperation='source-over';g.fillStyle=shade+'4a';g.fillRect(0,0,c.width,height);g.restore()
+ const top=frontOnly?(qr?116:101):55
+ // The complete front is mounted at a 3:2 ratio, without cutting off any pen strokes.
+ g.save();g.translate(776,top+500);g.rotate(-.015);g.translate(-776,-500)
+ printSheet(g,80,0,1392,993,'#fffaf0',paper)
+ await printPhoto(g,x,{left:116,top:29,width:1320})
+ const place=x.place||t('somewhere')
+ const font='italic bold 56px '+printFace
+ printLabel(g,place,132,949,font,820)
+ g.font=font;inkHeart(g,161+Math.min(820,g.measureText(place).width),927)
+ printLabel(g,x.date||'',1413,948,'bold 34px "Courier New",monospace',349,'right','#634d43')
+ g.save();g.translate(730,0);g.rotate(-.053);g.drawImage(tape,-196,-33,392,70);g.restore()
+ g.restore()
+ if(!frontOnly){
+  const back=x.backArt?await printAsset(x.backArt):legacyBack(x)
+  const y=1080,h=qr?798:1068,bw=qr?1020:1326,bh=bw/1.5
+  g.save();g.translate(776,y+h/2);g.rotate(.007);g.translate(-776,-h/2)
+  printSheet(g,88,0,1376,h,stock,paper)
+  if(!signedLetter(g,x,back,h,stock,paper)){
+  writeAddress(g,x,64)
+  printRule(g,152,111,1248,'#85735e77',[8,9])
+  const x0=(1552-bw)/2,y0=qr?114:134
+  g.drawImage(back,x0,y0,bw,bh)
+  if(paper){g.save();g.fillStyle=g.createPattern(paper,'repeat');g.globalAlpha=.5;g.fillRect(x0,y0,bw,bh);g.restore()}
+  }
+  g.restore()
+ }
+ if(qr){
+  const last=height-324
+  printSheet(g,86,last,1380,300,'#fffaf0',paper)
+  mailTrim(g,110,last+10,990)
+  mailTrim(g,112,last+280,990)
+  g.save();g.translate(302,last+152);g.rotate(-.08);g.shadowColor='#36231a55';g.shadowBlur=8;g.shadowOffsetY=7;g.drawImage(cover,-151,-97,302,194);g.restore()
+  printLabel(g,'PostcardSwap',510,last+118,'italic bold 78px Georgia,serif',580)
+  printLabel(g,words('扫码，寄一张给你想念的人','Scan to send a postcard'),512,last+209,'42px '+printFace,594,'left','#834537')
+
+  g.save();g.translate(1132,last+18);g.rotate(Math.PI/2);printRule(g,0,0,264,'#98837288',[8,10]);g.restore()
+  siteMark(g,1154,last+2)
+ }
+ return c.toDataURL('image/jpeg',.95)
+}
+
+// Printing always stays local. Front-only mode offers only JPEGs, as a flip card includes both sides.
+function printControls(o){
+ return '<div class="printPrefs"><label><input id="frontOnly" type="checkbox" '+(o.frontOnly?'checked':'')+'><span>'+
+ words('只晒正面','Front only')+'</span></label><label><input id="showQr" type="checkbox" '+(o.qr?'checked':'')+'><span>'+
+ words('带网站二维码','Add site QR')+'</span></label></div><small id="printHint" aria-live="polite"></small>'
+}
+function printPanel(x,o,panel,action){
+ const face=$('#frontOnly'),qr=$('#showQr'),save=$('#image'),preview=$('#previewPrint')
+ const sync=()=>{
+  o.qr=qr.checked;o.frontOnly=face.checked
+  $('#result').replaceChildren()
+  $('#export').hidden=o.frontOnly
+  save.textContent=o.frontOnly?words('保存正面','Save front'):t('jpg')
+  $('#printHint').textContent=(o.frontOnly?
+   words('不含背面、收件人和署名栏。','Omits the back and both name fields. '):
+   words('长图包含留言、收件人和署名。','The JPG includes your note and both names. '))+
+   (o.qr?words('扫码只会打开网站首页。','The QR opens the homepage only.'):'')
+ }
+ face.onchange=qr.onchange=sync;sync()
+ async function renderPrint(show){
+  const controls=[face,qr,save,preview]
+  controls.forEach(b=>b.disabled=true)
+  try{
+   const src=await poster(x,o)
+   if(!panel.isConnected||!face.isConnected)return
+   if(show)pictureDialog(src,o)
+   else{
+    await savePrint(src)
+    if(!face.isConnected)return
+    const more=$('#result')
+    more.innerHTML='<small class="muted">'+t('fallbackSave')+'</small><img class="sp-down" alt="'+t('image')+'" src="'+src+'">'
+    more.scrollIntoView({block:'start'})
+   }
+  }finally{controls.forEach(b=>b.disabled=false)}
+ }
+ action('#image',()=>renderPrint(false))
+ action('#previewPrint',()=>renderPrint(true))
+}
+async function savePrint(src){
+ const blob=await (await fetch(src)).blob()
+ download(new File([blob],'PostcardSwap.jpg',{type:'image/jpeg'}))
+}
+function pictureDialog(src,o){
+ const box=document.createElement('dialog')
+ box.id='printDialog';box.setAttribute('aria-labelledby','printTitle')
+ box.innerHTML='<div class="sp-toolbar"><strong id="printTitle">'+(o.frontOnly?words('正面预览','Front preview'):words('长图预览','Postcard preview'))+'</strong>'+
+ '<button id="printClose" class="x" aria-label="'+t('close')+'">'+icons.x+'</button></div>'+
+ '<div class="sp-proof"><img id="printPreview" alt="'+t('image')+'" src="'+src+'"></div>'+
+ '<div class="sp-toolbar"><small>'+words('也可长按或右键保存','Or hold or right-click to save')+'</small><button class="action dark" id="saveProof">'+words('保存图片','Save image')+'</button></div>'
+ document.body.append(box)
+ box.onclose=()=>box.remove()
+ $('#printClose',box).onclick=()=>box.close()
+ $('#saveProof',box).onclick=async()=>{try{await savePrint(src)}catch{$('small',box).textContent=t('fallbackSave')}}
+ box.showModal()
+}
+function linkNote(x){
+ return '<div class="sp-link"><div class="sp-sealed" aria-hidden="true">'+envelopeSvg(packing(x))+'</div><div><strong>'+
+ (x.key?words('收信链接已备好','Ready to share'):words('把这张卡装进信封','Send a sealed postcard'))+
+ '</strong><small>'+(x.key?words('复制后发给朋友，点开就能拆信。','Send the link to let your friend open it.'):words('朋友可以直接拆信、翻面和回寄。','Your friend can open, flip and reply.'))+'</small></div></div>'
+}
+// Opening a private link should put the sender's stationery first.
+// Mailbox replies keep the little red mailbox.
+function sealedArrival(x){
+ const subtitle=isWinter(x)?words('跨年特邮 · 2026 → 2027','New Year’s Post · 2026 → 2027'):'PAR AVION'
+ return (isWinter(x)?snow(24):'')+'<div class="sp-ribbon">'+subtitle+'</div>'+
+ '<button class="ps-open-art" aria-label="'+esc(t('open'))+'"><div class="ps-mailart sp-envelope" aria-hidden="true" '+wrapAttrs(x)+'>'+
+ '<div class="sp-paperpeek"></div>'+envelopeSvg(packing(x))+'</div></button>'
+}
+function showSiteInvitation(){
+ const invite=document.createElement('dialog')
+ invite.id='inviteDialog'
+ invite.setAttribute('aria-label',words('明信片星球首页二维码','QR code for PostcardSwap'))
+ invite.innerHTML='<button type="button" class="x" aria-label="'+t('close')+'">'+icons.x+'</button>'+
+ '<strong>PostcardSwap</strong>'+siteMarkSvg()+'<p>'+words('扫码去写一张明信片','Scan to write a postcard')+'</p><small>'+
+ words('只打开网站首页，不会打开这封信。','Opens the homepage, never this message.')+'</small>'
+ document.body.append(invite)
+ $('.x',invite).onclick=()=>invite.close()
+ invite.onclose=()=>invite.remove()
+ invite.showModal()
+}
+function readTools(x,active){
+ const home=$('.home'),info=$('#spForYou'),row=$('#spMore'),flip=$('#spTurn')
+ home.classList.toggle('sp-guest',active)
+ info.hidden=row.hidden=flip.hidden=!active
+ if(!active){
+  if($('#next').parentNode===row)flip.after($('#next'))
+  info.replaceChildren()
+  return
+ }
+ const date=esc(x.date||'')
+ info.innerHTML='<div class="sp-mini">'+envelopeSvg(packing(x))+'</div><div><strong>'+
+  esc(t('dearPrefix')+(x.to||t('dear')))+'</strong><small>'+esc(t('from')+(x.from||t('friend')))+(date?' &nbsp;·&nbsp; '+date:'')+'</small></div>'
+ $('#spWrite').textContent=words('我也寄一张','Write a new card')+' ↗'
+ $('#spWrite').onclick=()=>{
+  if((draft||replyFor)&&!confirm(t('discardExisting')))return
+  version++;replyFor=null
+  draft=isWinter(x)&&inNewYear()?holidayDraft(false):newDraft()
+  make()
+ }
+ const qr=$('#spCode'),label=words('网站二维码','Website QR code')
+ qr.setAttribute('aria-label',label);qr.title=label;qr.onclick=showSiteInvitation
+ row.prepend($('#next'))
+ flip.onclick=()=>$('.sheet',current)?.click()
+ turnLabel(false)
+}
+function turnLabel(back){
+ const link=$('#spTurn')
+ if(link&&!link.hidden)link.innerHTML=icons.flip+'<span>'+t(back?'front':'read')+'</span>'
+}
+function pageInvite(qr){
+ return '<a class="sp-site" rel="noopener noreferrer" target="_blank" href="https://postcardswap.lexie96.workers.dev/">'+
+ (qr?siteMarkSvg():'')+'<span><b>PostcardSwap</b><small>'+(qr?words('点此或扫码，寄一张明信片','Tap or scan to write a postcard'):words('我也寄一张','Write a postcard'))+' ↗</small></span></a>'
+}
+
+function createFile(x,{qr=true}={}){
 let style=document.querySelector('style').textContent.replace(/url\("data:image[^"]+"\)/g,'none')
 let js='const $=(q,el=document)=>el.querySelector(q),current=null,noTap=0,icons='+JSON.stringify(icons)+';const word='+JSON.stringify({unplayable:t('unplayable'),playFirst:t('playFirst')})+';function t(k){return word[k]};function notice(msg){document.querySelector("small.msg").textContent=msg};'+wire.toString()+';wire(document.querySelector(".stage"))'
-let html='<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+t('cardTitle')+'</title><style>'+style+'body{background:#d9e2ce}main{min-height:100svh;padding:44px 0}.sheet{z-index:2}.stage:after,.stage:before{pointer-events:none}</style><main><div class="stage">'+sheet(x)+'</div><small class="msg">PostcardSwap · '+t('tap')+(x.source?' · <a href="'+esc(x.source)+'">'+t('credit')+'</a>':'')+'</small></main><script>'+js+'<\/script></html>'
+let html='<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+t('cardTitle')+'</title><style>'+style+'body{background:#d9e2ce}main{min-height:100svh;padding:44px 0}.sheet{z-index:2}.stage:after,.stage:before{pointer-events:none}</style><main><div class="stage">'+sheet(x)+'</div><small class="msg">PostcardSwap · '+t('tap')+(x.source?' · <a href="'+esc(x.source)+'">'+t('credit')+'</a>':'')+'</small>'+pageInvite(qr)+'</main><script>'+js+'<\/script></html>'
 return new File([html],'PostcardSwap.html',{type:'text/html'})}
 function download(file){let a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 let service={online:false,email:false,turnstileSiteKey:'',ai:false}
@@ -2539,6 +2964,7 @@ const symbols=['M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5','M10 14a5 5 0 0 0 7 0l3-3a5 
 const symbol=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>'
 function ready(x,persisted=true,replying=false){
 replying=replying||!!x.replyParent
+const printOptions={qr:true,frontOnly:false}
 const online=service.online,tabnames=[t('download'),t('link'),t('email')]
 openPanel(t('ready'),'ready','<div class="sendlayout"><div class="sendpic"><div class="ministage">'+sheet(x)+'</div><p class="muted">'+(persisted?t('stored'):t('failedStore'))+t('review')+'</p>'+packingReceipt(x)+'</div><div class="sendmain"><div class="methods">'+tabnames.map((t,i)=>'<button data-method="'+i+'">'+symbol(i)+t+'</button>').join('')+'</div><div class="sendpanel"></div><div class="permit"></div><div id="verification" hidden></div><p role="status" id="log"></p>'+'</div></div><div class="row sendbottom"><button class="textlink" data-act="mine">'+t('viewOwn')+'</button><button class="textlink" id="writeNext">'+t('another')+'</button></div><div id="result"></div>')
 wire($('.ministage'))
@@ -2620,17 +3046,18 @@ function render(){
 if(!panel.isConnected)return
 all('[data-method]').forEach((b,i)=>{b.setAttribute('aria-pressed',tab===i);b.onclick=()=>{if(working)return;tab=i;log.textContent='';$('#result').replaceChildren();render()}})
 if(tab===0){
-panel.innerHTML=btn('image',t('jpg'))+btn('export',t('html'),'soft')+tip(still+t('saveHelp')+(x.video?t('keepClip'):'')+t('punct'))
-action('#image',async()=>{let jpg=await poster(x);if(!jpg||!panel.isConnected)return;download(new File([await (await fetch(jpg)).blob()],'PostcardSwap.jpg',{type:'image/jpeg'}));$('#result').innerHTML='<p class="muted">'+t('fallbackSave')+'</p><img style="width:100%" alt="'+t('image')+'" src="'+jpg+'">';$('#result').scrollIntoView({block:'start'})})
-action('#export',()=>download(createFile(x)))
+panel.innerHTML=printControls(printOptions)+'<div class="sp-printActions">'+btn('previewPrint',words('预览','Preview'),'soft')+btn('image',t('jpg'))+'</div>'+
+ '<button id="export">'+t('html')+'</button>'+(x.video?'<small class="sp-keep">'+still+t('keepClip')+'</small>':'')
+printPanel(x,printOptions,panel,action)
+action('#export',()=>download(createFile(x,printOptions)))
 }else if(tab===1){
-panel.innerHTML=replyOptions()+(online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t(replying?'replyCopy':'copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+(x.ownerToken?btn('revoke',t('revoke'),'soft')+tip(t('localManage')):''):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead')))
+panel.innerHTML=replyOptions()+(online&&!replying?linkNote(x):'')+(online?(x.key?'<input readonly aria-label="'+t('readLink')+'" id="url" value="'+esc(letterURL(x))+'">'+btn('copy',t(replying?'replyCopy':'copy'))+(navigator.share?btn('share',t('share'),'soft'):'')+tip(t('linkPrivacy'))+(x.ownerToken?btn('revoke',t('revoke'),'soft')+tip(t('localManage')):''):tip(t('linkUpload'))+btn('gen',t('generate'))):tip(offline+t('offlineHint'))+btn('fallback',t('saveInstead')))
 action('#deliverReply',deliverReply)
 if($('#deliverReply'))$('#deliverReply').disabled=working
 action('#fallback',()=>{tab=0;render()})
 action('#gen',gen)
 action('#copy',async()=>{const button=$('#copy'),label=t(replying?'replyCopy':'copy');try{await navigator.clipboard.writeText(letterURL(x));button.textContent='✓ '+t('copied');button.setAttribute('role','status');if(!reduced)button.animate([{scale:.97},{scale:1.018},{scale:1}],{duration:270});setTimeout(()=>{button.textContent=label},1700)}catch{if(panel.isConnected){$('#url').select();log.textContent=t('copyManual')}}})
-action('#share',()=>navigator.share({title:t('inbox'),url:letterURL(x)}))
+action('#share',()=>navigator.share({title:'PostcardSwap · '+t('inbox'),text:words('有一张明信片寄给你，拆开看看吧。','A postcard for you. Tap to open it.'),url:letterURL(x)}))
 action('#revoke',async()=>{if(!confirm(t('revokeConfirm')))return;await manage(x,'revoke',{});revision++;clearTimeout(pollId);delete x.key;delete x.ownerToken;delete x.gallery;delete x.review;delete x.checking;delete x.delivered;await remember(x);refreshCard();render();notice(t('revoked'))})
 }else{
 panel.innerHTML='<label for="email">'+t('emailTo')+'</label><input type="email" id="email" maxlength="254" autocomplete="off" required placeholder="friend@example.com" value="'+esc(addr)+'">'+(online&&!x.key?tip(t('mailUpload'))+btn('gen',t('generate')):online&&x.key?tip(t('mailInfo'))+(service.email?btn('deliver',t('mailConfirm')):'')+btn('draft',t('ownMail'),service.email?'soft':'dark'):tip(t('offlineMail')+still)+btn('eml',t('eml'))+btn('draft',t('manual'),'soft'))
@@ -2638,7 +3065,7 @@ const input=$('#email');input.oninput=()=>{addr=input.value.trim();input.setCust
 function valid(){if(!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(addr))input.setCustomValidity(t('invalid'));return input.reportValidity()}
 action('#gen',gen)
 action('#draft',()=>{if(valid())location.href=mailDraft(x,addr)})
-action('#eml',async()=>{if(!valid())return;const dest=addr,jpg=await poster(x);if(jpg&&panel.isConnected){download(eml(x,dest,jpg));notice(t('draftSaved'))}})
+action('#eml',async()=>{if(!valid())return;const dest=addr,jpg=await poster(x,{qr:false});if(jpg&&panel.isConnected){download(eml(x,dest,jpg));notice(t('draftSaved'))}})
 action('#deliver',async()=>{if(!valid()||!confirm(t('confirmTo')+addr+t('question')))return;const receipt=await manage(x,'email',{address:addr,confirm:true,locale});if(receipt.accepted){panel.innerHTML=tip(t('accepted'));addr=''}})
 }
 renderPermit()
@@ -2707,18 +3134,7 @@ if(online&&x.key&&x.ownerToken){
 }
 }
 
-async function poster(x){
-if(x.backArt)return artPoster(x)
-let c=document.createElement('canvas');c.width=1200;c.height=1860;let g=c.getContext('2d');g.fillStyle='#fffaf0';g.fillRect(0,0,1200,1860);let el=$('.ministage .photo>*')
-if(!el)return
-let w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;if(!w||!h)return notice(t('waitPhoto'))
-let ratio=Math.max(1120/w,720/h);g.save();g.beginPath();g.rect(40,40,1120,720);g.clip();g.drawImage(el,600-w*ratio/2,400-h*ratio/2,w*ratio,h*ratio);g.restore()
-g.fillStyle='#17324a';g.font='italic 64px Georgia, KaiTi, serif';g.fillText(x.place,65,860,800);g.font='29px monospace';g.textAlign='right';g.fillText(x.date,1135,854);g.textAlign='left';g.strokeStyle='#9a9f95';g.setLineDash([9,10]);g.beginPath();g.moveTo(40,915);g.lineTo(1160,915);g.stroke()
-let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(stamp(x.stamp).match(/<svg.*<\/svg>/)[0].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="160" height="204" '));await im.decode();g.drawImage(im,960,953,160,204)
-g.font='italic 43px Georgia,KaiTi,serif';g.fillText('To  '+(x.to||t('dear')),74,1040,820)
-let lines=[],s='';g.font='44px KaiTi,serif';for(let ch of x.note||t('defaultNote')){if(ch==='\n'||g.measureText(s+ch).width>1020){lines.push(s);s=''}if(ch!=='\n')s+=ch}lines.push(s);lines=lines.filter(a=>a.trim());let dy=Math.min(68,490/Math.max(1,lines.length));if(dy<24)return notice(t('manyLines'))
-g.font=Math.min(44,dy*.78)+'px KaiTi,serif';lines.forEach((l,i)=>g.fillText(l,74,1210+i*dy,1030));g.font='italic 44px Georgia,KaiTi,serif';g.textAlign='right';g.fillText('From  '+(x.from||t('anon')),1120,1720,960);g.textAlign='left';g.font='italic bold 36px Georgia';g.fillText('PostcardSwap',74,1790)
-return c.toDataURL('image/jpeg',.93)}
+
 pop.onclose=()=>{version++;$('video',article)?.pause();article.replaceChildren();$('#toast').hidden=true;document.body.append($('#toast'))}
 pop.onclick=e=>{if(e.target===pop){let r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}}
 // Local gallery exclusions contain public aliases only, never private reading links.
@@ -2861,7 +3277,7 @@ async function mailbox(){
 }
 $('#mailbox').onclick=mailbox
 function showLetter(a){
- openPanel(t('inbox'),'inbox','<div class="letterOpen ps-incoming'+(isWinter(a)?' ny-winter':'')+'">'+mailOpenArt(a)+'<h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
+ openPanel(t('inbox'),'inbox','<div class="letterOpen ps-incoming'+(isWinter(a)?' ny-winter':'')+'">'+mailOpenArt(a)+'<h3>'+t('dearPrefix')+esc(a.to||t('dear'))+'</h3><p>'+t('from')+esc(a.from||t('friend'))+' · '+esc(a.place)+(a.date?'<small class="sp-day">'+esc(a.date)+'</small>':'')+'</p><button id="openCard" class="action dark">'+t('open')+'</button></div>')
  const packet=$('.ps-incoming')
  const open=()=>{
   if(packet.classList.contains('is-opening'))return

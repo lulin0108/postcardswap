@@ -5,11 +5,18 @@ PostcardSwap lets you write, save and share photo or video postcards. Open `dist
 ## 寄信和收信
 
 1. 选择 16 枚角落邮票中的一枚，也可以选「无」或从手帐工具里制作邮票。创建链接时会按寄件设备的当地日期盖戳。普通链接需自己转发，生成链接不会自动给朋友发邮件。
-2. 打开朋友发来的链接，点信箱插画或「拆开看看」，再点「回寄一张」。选「投回对方信箱」才会投递。只生成链接、另存、申请公开都不会自动回寄。
+2. 打开朋友发来的链接，点信封或「拆开看看」，再点「回寄一张」。选「投回对方信箱」才会投递。只生成链接、另存、申请公开都不会自动回寄。「我也寄一张」会另起一张新卡。
 3. 用生成原卡链接的浏览器打开「信箱」，点击回信拆开。收信时按原卡管理凭据查询，只在打开时加载内容。不用注册账户。换设备、清除网站数据、退出无痕浏览会失去收信权限。每张原卡最多接收 50 封回信，仍受全站上传额度约束。
 4. 拿到原卡链接的人都可以回寄，名称由写信人自填。撤销链接会移除相关信箱记录。单独撤下公开展示不影响私人回信。收发双方的作品默认都不进公开卡墙。系统的「减少动态效果」偏好可关闭收发动画。
 
 Run `node tests/mailbox.cjs`, `node tests/postal.cjs` and `node tests/review-ui.cjs` for delivery permissions, browser flows, postmarks, public review and cancellation. All use local fixtures. The browser tests need Playwright and Chromium.
+
+## 分享图片与链接 / Sharing
+
+- 在「保存到本地」点「预览」。完整长图包含双面和姓名，适合私下发给朋友。勾选「只晒正面」可导出正面、地点和日期，照片或手绘上已有的内容仍然可见。勾选时隐藏双面 HTML 下载。
+- 「带网站二维码」默认开启，可关闭。图片和可翻面的 HTML 在浏览器内生成。二维码固定指向网站首页，和收信链接、回寄、申请公开相互独立。邮件附件不带二维码。
+- 收信链接沿用原有地址。支持 Open Graph 或 Twitter Card 的平台可以读取通用的 `/share-postcard.jpg` 封面，封面只使用随站提供的素材。私信内容仅在浏览器打开收信链接后加载。
+- Run `node tests/share-design.cjs` to check the JPEGs, privacy options and reading flow. To rebuild the static link preview, run `node tests/render-share.cjs`. If the public origin changes, update the metadata, homepage link and QR matrix together. Scan both JPEG formats and update the test fixture after verifying the decoded URL.
 
 ## 信封、火漆与跨年特邮 / New Year’s Post
 
