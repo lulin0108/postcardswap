@@ -16,7 +16,10 @@ Run `node tests/mailbox.cjs`, `node tests/postal.cjs` and `node tests/review-ui.
 - 在「保存到本地」点「预览」。完整长图包含双面和姓名，适合私下发给朋友。勾选「只晒正面」可导出正面、地点和日期，照片或手绘上已有的内容仍然可见。勾选时隐藏双面 HTML 下载。
 - 「带网站二维码」默认开启，可关闭。图片和可翻面的 HTML 在浏览器内生成。二维码固定指向网站首页，和收信链接、回寄、申请公开相互独立。邮件附件不带二维码。
 - 收信链接沿用原有地址。支持 Open Graph 或 Twitter Card 的平台可以读取通用的 `/share-postcard.jpg` 封面，封面只使用随站提供的素材。私信内容仅在浏览器打开收信链接后加载。
-- Run `node tests/share-design.cjs` to check the JPEGs, privacy options and reading flow. To rebuild the static link preview, run `node tests/render-share.cjs`. If the public origin changes, update the metadata, homepage link and QR matrix together. Scan both JPEG formats and update the test fixture after verifying the decoded URL.
+- 在「分享链接」生成收信链接后，可选「生成收信邀请图」。这张图只展示信封、火漆和收信二维码。收信二维码和链接一样，任何获得它的人都能打开信件。撤销链接后，原邀请图也无法再打开该信。公开晒图请使用「只晒正面」。
+- 二维码在本机生成。公开码使用当前 HTTPS 站点的根地址，不带查询参数、路径或片段。邀请图只使用只读收信链接，不含管理凭据。离线编辑器的公开码回退使用原站域名。二维码编码使用 Kazuhiko Arase 的 QRCode for JavaScript（qrcode-terminal 0.12.0 收录的 Node 版），授权说明随代码内嵌。
+- 绑定新域名时保留旧 Worker 和原有数据绑定，先在 Turnstile 添加新主机并保留旧主机，完成 HTTPS 后再用新地址生成图片。更换主域时同步更新网页开头的静态分享图元数据及离线回退地址。浏览器本地的草稿、信箱管理权限按来源隔离，必须保留原网址和浏览器才能管理旧卡。同一个线上 Worker 的既有只读卡可以在新域名使用相同的 /#card/ 片段打开。旧图片仍指向旧地址。
+- Run `node tests/share-design.cjs` and `node tests/postal.cjs` for rendered QR pixels, cross-origin defaults, privacy, download, read and reply checks. To rebuild the social image, use `node tests/render-share.cjs`. Before sharing, scan a public and a private test JPEG from a second device on the target network. Verify the public image opens only the homepage, then check unsealing, reply delivery, mailbox receipt and revocation on the private one.
 
 ## 信封、火漆与跨年特邮 / New Year’s Post
 

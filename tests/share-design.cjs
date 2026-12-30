@@ -8,9 +8,9 @@ const origin='https://ps.test'
 const html=fs.readFileSync(path.resolve(__dirname,'../dist/index.html'))
 
 // Fixture checksum of the 29×29 row-major binary matrix independently decoded
-// as https://postcardswap.lexie96.workers.dev/ (no card fragment). Look for
+// as https://ps.test/ (no card fragment). Look for
 // finder squares in actual JPEG pixels, independent of the footer position.
-const siteMatrix=1029056237
+const siteMatrix=1730359958
 async function inspect(src){
   const img=new Image()
   img.src=src
@@ -93,7 +93,7 @@ async function run(browser,width,locale){
     return src
   }
 
-  await p.goto(origin)
+  await p.goto(origin+'/?src=friend#not-a-card')
   await p.waitForFunction(()=>service.online)
   await press(mobile?'#newYear':'#write')
   if(!mobile)await p.locator('.choices button').first().click()
@@ -113,6 +113,8 @@ async function run(browser,width,locale){
   const [offline]=await Promise.all([p.waitForEvent('download'),press('#export')])
   const pageHtml=fs.readFileSync(await offline.path(),'utf8')
   assert(pageHtml.includes('class="sp-site"'))
+  assert(pageHtml.includes('href="'+origin+'/"'))
+  assert(!pageHtml.includes('src=friend'))
   assert(!pageHtml.includes('viewBox="0 0 37 37"'))
   await press('#frontOnly')
   assert(!await p.isVisible('#export'),'A front-only export should not offer a file containing both sides')
@@ -135,7 +137,7 @@ async function run(browser,width,locale){
   assert.deepEqual(checks,{differentBack:true,fullChanged:true,identicalFront:true,stillPrivate:true})
   assert.deepEqual(unexpected,[],'Preview and download must stay local')
   assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),
-    'https://postcardswap.lexie96.workers.dev/share-postcard.jpg')
+    origin+'/share-postcard.jpg')
   const wrap=await p.evaluate(()=>{
     guest={...mine[0],id:'demo',key:'f'.repeat(32)}
     showLetter(guest)

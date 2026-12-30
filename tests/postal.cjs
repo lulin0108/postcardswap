@@ -75,6 +75,7 @@ const env={
     await sender.click('#finish')
     await sender.click('[data-method="1"]')
     assert.equal(await sender.locator('#deliverReply').count(),0)
+    assert.equal(await sender.locator('#letterInvite').count(),0)
     await sender.click('#gen')
     await sender.waitForSelector('.ps-scene')
     const stamped=await sender.getAttribute('.ps-scene .ps-imprint','aria-label')
@@ -86,6 +87,28 @@ const env={
     assert.equal(await sender.isChecked('#public'),false)
     console.log('16 stamps, animated send and private link OK')
 
+    const invitation=async (p,card,readLink)=>{
+      const posts=verified
+      await p.click('#letterInvite')
+      await p.waitForSelector('#printDialog[open] #printPreview')
+      const src=await p.getAttribute('#printPreview','src')
+      const proof=await p.evaluate(async ({key,readLink})=>{
+        const x=mine.find(item=>item.key===key)
+        const bits=postalQrRows(readLink)
+        const proof=await privateEnvelopePoster({...x,note:'changed',from:'OTHER',to:'OTHER',src:'',ownerToken:''},bits)
+        const ok=proof===document.querySelector('#printPreview').src
+        return {ok, width:document.querySelector('#printDialog').scrollWidth<=document.querySelector('#printDialog').clientWidth}
+      },{key:card.key,readLink})
+      assert.deepEqual(proof,{ok:true,width:true})
+      const [file]=await Promise.all([p.waitForEvent('download'),p.click('#saveProof')])
+      assert.equal(file.suggestedFilename(),'PostcardSwap-Letter.jpg')
+      assert.equal(fs.readFileSync(await file.path(),'base64'),src.split(',')[1])
+      assert.equal(verified,posts)
+      await p.click('#printClose')
+      assert.equal(await p.isChecked('#public'),false)
+    }
+    await invitation(sender,parent,link)
+    console.log('Private envelope download, read URL, stationery and privacy OK')
     const friend=await visit(link,390,'reduce','zh-CN')
     await friend.waitForSelector('.ps-open-art .ps-mailart')
     assert.equal(await friend.locator('.ps-mailart').evaluate(el=>el.getAnimations({subtree:true}).length),0)
@@ -103,6 +126,7 @@ const env={
     await friend.waitForSelector('#url')
     const reply=await author(friend)
     assert.notEqual(reply.key,parent.key)
+    await invitation(friend,reply,origin+'/#card/'+reply.key)
     assert.equal(await friend.inputValue('#url'),origin+'/#card/'+reply.key)
     assert.equal(await friend.isChecked('#public'),false)
     assert.deepEqual(deliveries,[])
