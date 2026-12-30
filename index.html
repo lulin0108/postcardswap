@@ -1110,7 +1110,7 @@ html[lang] .stage .nice .note{padding:0;font:2.91cqw/1.53 Georgia,"Kaiti SC",STK
   "soundOn": "纸张声",
   "soundSea": "海边",
   "listen": "声音",
-  "soundRain": "窗边雨声",
+  "soundSpring": "春风鸟鸣",
   "soundError": "当前浏览器暂不支持音效",
   "quiet": "关闭声音",
   "stockStamp": "角落邮票",
@@ -1457,7 +1457,7 @@ html[lang] .stage .nice .note{padding:0;font:2.91cqw/1.53 Georgia,"Kaiti SC",STK
   "soundOn": "Paper",
   "soundSea": "Seaside",
   "listen": "Sound",
-  "soundRain": "Rain",
+  "soundSpring": "Spring birds",
   "soundError": "Sound is unavailable in this browser",
   "quiet": "Mute sound",
   "stockStamp": "Corner stamp",
@@ -1843,7 +1843,7 @@ function paintPieces(c,f,side){
   ctx.drawImage(im,-a.w/2,-a.h/2,a.w,a.h);ctx.restore()
  }
 }
-Object.assign(shapes,{copyItem:'M9 9h12v12H9zM5 15H3V3h12v2',layerUp:'M3 10l9-6 9 6-9 6-9-6M3 15l9 6 9-6',removeItem:shapes.wipe,spin:'M3 9V3h6M3 3l18 18m-6 0h6v-6',silent:'M4 10h4l5-5v14l-5-5H4zM17 10l5 5m-5 0 5-5',sounding:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14',rain:'M6 15a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 0 7M9 16l-2 4m7-4-2 4m7-3-1 2'})
+Object.assign(shapes,{copyItem:'M9 9h12v12H9zM5 15H3V3h12v2',layerUp:'M3 10l9-6 9 6-9 6-9-6M3 15l9 6 9-6',removeItem:shapes.wipe,spin:'M3 9V3h6M3 3l18 18m-6 0h6v-6',silent:'M4 10h4l5-5v14l-5-5H4zM17 10l5 5m-5 0 5-5',sounding:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14'})
 function stampBook(){
  try{return JSON.parse(localStorage.getItem('postcardswap.pages.stampbook')||'[]').filter(src=>typeof src==='string'&&src.startsWith('data:image/')).slice(0,8)}catch{return []}
 }
@@ -2042,15 +2042,16 @@ function mountJournal(f,state){
  return {show,setMode}
 }
 const soundKey='postcardswap.pages.ambience'
-let soundMode=2,lastSound=2,context,noise,rainLoop,shower
+let soundMode=2,lastSound=2,context,noise,meadow,airGain,birdSource,loadingAir,retryAfter=0
 try{
  const saved=localStorage.getItem(soundKey)
  if(['1','2','-1','-2'].includes(saved)){lastSound=Math.abs(+saved);soundMode=Math.max(0,+saved)}
 }catch{}
+const leafMark='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="M3 21C6 15 13 13 16 9M6 16C3 8 11 6 21 3c-1 12-6 19-15 13Z"/><path d="m12 12 1-4m-4 6 6 .2"/></svg>'
 function showSound(){
  for(const btn of all('.soundBtn')){
-  const keys=['soundOff','soundOn','soundRain'],label=t(keys[soundMode])
-  btn.innerHTML=glyph(['silent','sounding','rain'][soundMode])+'<span>'+label+'</span>'
+  const keys=['soundOff','soundOn','soundSpring'],label=t(keys[soundMode])
+  btn.innerHTML=(soundMode===2?leafMark:glyph(soundMode?'sounding':'silent'))+'<span>'+label+'</span>'
   btn.setAttribute('aria-pressed',!!soundMode)
   btn.title=t('listen')+' · '+label+' → '+t(soundMode?'quiet':keys[lastSound])
   btn.setAttribute('aria-label',btn.title)
@@ -2060,79 +2061,77 @@ function showSound(){
   picker.value=String(soundMode)
  }
 }
-// Short filtered transients against an irregular wash of rain, without any music.
-function drizzle(){
- if(soundMode!==2||!rainLoop||context.state!=='running')return
- const tap=noiseBurst(510+Math.random()*2200,'bandpass',.009+Math.random()*.014,.045+Math.random()*.12)
- tap.eq.Q.value=3+Math.random()*4
- shower=setTimeout(drizzle,85+Math.random()*470)
+function makeNoise(){
+ const b=context.createBuffer(1,14700,24000),d=b.getChannelData(0)
+ for(let j=0;j<d.length;j++)d[j]=Math.random()*2-1
+ return b
 }
 function noiseBurst(freq,type,volume,length,delay=0){
  const src=context.createBufferSource(),gain=context.createGain(),eq=context.createBiquadFilter(),t0=context.currentTime+delay
  src.buffer=noise;eq.type=type;eq.frequency.value=freq;eq.Q.value=.63
  src.connect(eq).connect(gain).connect(context.destination)
- gain.gain.setValueAtTime(0,t0);gain.gain.linearRampToValueAtTime(volume,t0+Math.min(.035,length*.18))
- if(length){gain.gain.exponentialRampToValueAtTime(.0001,t0+length);src.start(t0,Math.random());src.stop(t0+length+.02)}
- else{src.loop=true;gain.gain.setValueAtTime(0,t0);gain.gain.linearRampToValueAtTime(volume,t0+.65);src.start(t0)}
- return {src,gain,eq}
+ gain.gain.setValueAtTime(0,t0);gain.gain.linearRampToValueAtTime(volume*.4,t0+Math.min(.035,length*.18))
+ gain.gain.exponentialRampToValueAtTime(.0001,t0+length)
+ src.start(t0,.12*Math.random());src.stop(t0+length+.02)
 }
 function paperFx(what){
- if(!soundMode||!context||!noise||context.state!=='running')return
+ if(!soundMode||!context||context.state!=='running')return
+ noise??=makeNoise()
  const stamp=what==='stamp',flip=what==='flip'
  noiseBurst(flip?2600:1750,'bandpass',.051,flip?.35:.16)
  noiseBurst(stamp?240:520,'lowpass',stamp?.62:.12,.16,flip?.11:.021)
  if(flip)noiseBurst(1200,'bandpass',.054,.28,.075)
 }
-function makeNoise(){
- const rate=context.sampleRate,buffer=context.createBuffer(2,rate*11,rate)
- for(let i=0;i<2;i++){
-  const d=buffer.getChannelData(i)
-  for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(.9+.1*Math.sin(2*Math.PI*j/d.length))
-  for(let k=0;k<520;k++){
-   let j=Math.floor(Math.random()*(d.length-5000)),r=Math.random()*.84
-   for(let n=0;n<5000;n++)d[j+n]+=(Math.random()*2-1)*r*Math.exp(-n/900)
-  }
- }
- return buffer
+function stopAir(){
+ if(birdSource){birdSource.stop();birdSource.disconnect();airGain.disconnect();birdSource=airGain=null}
 }
-function stopRain(){
- clearTimeout(shower)
- if(rainLoop){rainLoop.src.stop();rainLoop=null}
+function beginAir(){
+ if(!context||context.state!=='running'||soundMode!==2||document.hidden||birdSource)return
+ if(!meadow){
+  if(!loadingAir&&Date.now()>retryAfter){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),22000)
+   loadingAir=fetch('spring.mp3',{signal:ctrl.signal,cache:'force-cache',priority:'low'})
+   .then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer()})
+   .then(bytes=>new Promise((yes,no)=>context.decodeAudioData(bytes,yes,no)))
+   .then(track=>{meadow=track;beginAir()})
+   .catch(()=>{retryAfter=Date.now()+1800;if(soundMode===2&&!document.hidden)notice(words('鸟鸣暂时没加载好，点声音按钮可以重试。','Tap the sound button to retry the birdsong.'))})
+   .finally(()=>{clearTimeout(timer);loadingAir=null})
+  }
+  return
+ }
+ const src=context.createBufferSource(),vol=context.createGain(),t0=context.currentTime
+ src.loop=true;src.buffer=meadow;src.connect(vol).connect(context.destination)
+ vol.gain.setValueAtTime(0,t0);vol.gain.linearRampToValueAtTime(.36,t0+1)
+ src.start();birdSource=src;airGain=vol
 }
 function syncAudio(){
  if(!context)return
+ if(soundMode!==2)stopAir()
  if(!soundMode||document.hidden){
-  stopRain()
   if(context.state==='running')context.suspend().catch(()=>{})
   return
  }
- if(context.state!=='running'){clearTimeout(shower);return}
- noise??=makeNoise()
- if(soundMode===2){
-  if(!rainLoop)rainLoop=noiseBurst(2200,'lowpass',.062,0)
-  clearTimeout(shower);drizzle()
- }else stopRain()
+ if(context.state==='running'&&soundMode===2)beginAir()
 }
 function startAudio(gesture=false){
  if(!soundMode||document.hidden)return syncAudio()
+ if(!context&&!gesture)return
  try{
   if(!context){
    const Engine=window.AudioContext||window.webkitAudioContext
-   if(!Engine)throw Error()
-   context=new Engine()
-   context.onstatechange=syncAudio
+   context=new Engine();context.onstatechange=syncAudio
   }
-  if(context.state==='running'){if(!noise||soundMode===2&&!rainLoop)syncAudio();return}
-  // A suspended context may require a tap in the current tab.
+  if(context.state==='running'){syncAudio();return}
   if(gesture)context.resume().then(syncAudio).catch(()=>{})
- }catch{soundMode=0;showSound();if(gesture)notice(t('soundError'))}
+ }catch{soundMode=0;showSound();notice(t('soundError'))}
 }
 function chooseSound(value){
  soundMode=value
  if(value)lastSound=value
  try{localStorage.setItem(soundKey,String(value||-lastSound))}catch{}
  showSound()
- if(value!==2)stopRain()
+ if(value!==2)stopAir()
+ else retryAfter=0
  startAudio(true)
  if(value===1)paperFx('flip')
 }
@@ -2141,13 +2140,14 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('change',e=>{if(e.target.matches('.soundSelect'))chooseSound(+e.target.value)})
 function unlockSound(e){
- if(!e.isTrusted||e.target.closest?.('.soundControl')||!soundMode||context?.state==='running')return
- startAudio(true)
+ if(!e.isTrusted||e.target.closest?.('.soundControl')||!soundMode)return
+ if(context?.state!=='running'||(soundMode===2&&!birdSource&&!loadingAir))startAudio(true)
 }
 for(const event of ['pointerup','touchend','click','keydown'])document.addEventListener(event,unlockSound,{capture:true,passive:true})
-document.addEventListener('visibilitychange',()=>startAudio(true))
-window.addEventListener('pagehide',()=>{stopRain();if(context?.state==='running')context.suspend().catch(()=>{})})
-window.addEventListener('pageshow',()=>startAudio(true))
+document.addEventListener('visibilitychange',()=>startAudio(!!context))
+window.addEventListener('pagehide',()=>{if(context?.state==='running')context.suspend().catch(()=>{})})
+window.addEventListener('pageshow',()=>startAudio(!!context))
+
 function hasInk(list){return pieceList(list).length>0||list.some(s=>s.tool!=='eraserTool'&&s.tool!=='pieces')}
 function makeCard(f){
  const {place,from,to,note,stamp,video,src,source,date,stock,plain}=f
