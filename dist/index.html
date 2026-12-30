@@ -2556,6 +2556,7 @@ const siteBits=[
   "10000010001001101100100100010",
   "11111110101110000101101011011"
 ]
+function inviteLine(){return words('寄一张给你想念之人','Send one to someone you miss')}
 function siteMark(g,x,y,unit=8){
  g.save()
  g.fillStyle='#fff';g.fillRect(x,y,37*unit,37*unit)
@@ -2739,7 +2740,7 @@ async function poster(x,{qr=true,frontOnly=false}={}){
   mailTrim(g,112,last+280,990)
   g.save();g.translate(302,last+152);g.rotate(-.08);g.shadowColor='#36231a55';g.shadowBlur=8;g.shadowOffsetY=7;g.drawImage(cover,-151,-97,302,194);g.restore()
   printLabel(g,'PostcardSwap',510,last+118,'italic bold 78px Georgia,serif',580)
-  printLabel(g,words('扫码，寄一张给你想念的人','Scan to send a postcard'),512,last+209,'42px '+printFace,594,'left','#834537')
+  printLabel(g,inviteLine(),512,last+209,'42px '+printFace,594,'left','#834537')
 
   g.save();g.translate(1132,last+18);g.rotate(Math.PI/2);printRule(g,0,0,264,'#98837288',[8,10]);g.restore()
   siteMark(g,1154,last+2)
@@ -2820,7 +2821,7 @@ function showSiteInvitation(){
  invite.id='inviteDialog'
  invite.setAttribute('aria-label',words('明信片星球首页二维码','QR code for PostcardSwap'))
  invite.innerHTML='<button type="button" class="x" aria-label="'+t('close')+'">'+icons.x+'</button>'+
- '<strong>PostcardSwap</strong>'+siteMarkSvg()+'<p>'+words('扫码去写一张明信片','Scan to write a postcard')+'</p><small>'+
+ '<strong>PostcardSwap</strong>'+siteMarkSvg()+'<p>'+inviteLine()+'</p><small>'+
  words('只打开网站首页，不会打开这封信。','Opens the homepage, never this message.')+'</small>'
  document.body.append(invite)
  $('.x',invite).onclick=()=>invite.close()
@@ -2858,7 +2859,7 @@ function turnLabel(back){
 }
 function pageInvite(qr){
  return '<a class="sp-site" rel="noopener noreferrer" target="_blank" href="https://postcardswap.lexie96.workers.dev/">'+
- (qr?siteMarkSvg():'')+'<span><b>PostcardSwap</b><small>'+(qr?words('点此或扫码，寄一张明信片','Tap or scan to write a postcard'):words('我也寄一张','Write a postcard'))+' ↗</small></span></a>'
+ (qr?siteMarkSvg():'')+'<span><b>PostcardSwap</b><small>'+(qr?inviteLine():words('我也寄一张','Write a postcard'))+' ↗</small></span></a>'
 }
 
 function createFile(x,{qr=true}={}){
