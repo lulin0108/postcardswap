@@ -50,6 +50,10 @@ async function run(browser,qr){
          const src=req.postData()
          hidden(src)
          const body=JSON.parse(src)
+         if(req.url()===rest+'pc_funnel_events'){
+           for(const row of body)assert.deepEqual(Object.keys(row).sort(),['attempt','seq','step','visitor'])
+           return await r.fulfill({status:201,headers:cors,body:''})
+         }
          if(req.url()===rest+'pc_events'){
            for(const row of body){assert.deepEqual(Object.keys(row).sort(),['step','visitor']);metrics.push(row.step)}
            return await r.fulfill({status:201,headers:cors,body:''})

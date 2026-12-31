@@ -22,13 +22,17 @@
 
 仅在主动生成收信码时，浏览器才把加密副本上传到新加坡的 Supabase 项目。视频取一帧作为收信画面。持有信封图或完整链接的人都能读信，请勿公开转发。收信码 30 天后失效，可以在原浏览器提前撤回。撤回无法收回对方已存下的图片。
 
+## 写信流程统计
+
+按天用不同的随机编号分别统计浏览器和写信尝试。选图、输入、保存、生成收信码和拆信只记步骤。统计不包含信件内容、姓名或收信链接。开启浏览器的「请勿跟踪」可退出统计。详见[统计口径和查看方法](docs/funnel.md)。
+
 ## 仓库与发布
 
 | 路径 | 用途 |
 | --- | --- |
 | [pages/](pages/) | 当前 GitHub Pages 网站，含首页、扫码入口和公开素材 |
 | [tests/pages/](tests/pages/) | 用虚构明信片验证下载、扫码、翻面和撤回 |
-| [supabase/migrations/](supabase/migrations/) | 已上线的每日计数与加密收信数据库变更，只含结构和函数 |
+| [supabase/migrations/](supabase/migrations/) | 每日计数、制作流程与加密收信的数据库变更，只含结构和函数 |
 | [dist/](dist/)、[worker.mjs](worker.mjs) | 保留的 Cloudflare 版本，详见 [Workers 文档](docs/cloudflare.md) |
 
 官网由 [gh-pages 分支](https://github.com/lulin0108/postcardswap/tree/gh-pages)的根目录发布。更新网站时先在 main 修改 pages，验证后仅将该目录内容发布到 gh-pages。无需向已应用迁移的项目重复执行 SQL。
