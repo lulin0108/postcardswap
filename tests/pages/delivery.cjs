@@ -29,7 +29,10 @@ function alike(a,b,which){
 }
 async function run(browser,qr){
  const sub=qr?'preview/#B':'',tag=qr?'preview':'home'
- const names={to:'夏兰测试',from:'海鸥测试',note:'冬日来信，祝你新年快乐！ PostQAMsg5987',place:qr?'小岛测试B':'小岛测试A'}
+ const note=oldDir===newDir
+   ? '冬日来信，祝你新年快乐！'.repeat(20)+'\n'+'愿你常有好心情。'.repeat(30)+'\n请收下吧！PostQAMsg5987'
+   : '冬日来信，祝你新年快乐！ PostQAMsg5987'
+ const names={to:'夏兰测试',from:'海鸥测试',note,place:qr?'小岛测试B':'小岛测试A'}
  const forbid=[...Object.values(names),'PostQAMsg5987','data:image/','backArt','localDrawing','frontArt']
  const hidden=s=>{for(const tok of forbid){assert(!s.includes(tok),'unexpected plaintext');assert(!s.includes(encodeURIComponent(tok)),'unexpected encoded plaintext')}}
  let current=oldDir,phase='start',active,postUnavailable=false
@@ -101,6 +104,13 @@ async function run(browser,qr){
      await p.waitForFunction(()=>draft?.src?.startsWith('data:image/jpeg')&&document.querySelector('#fail').textContent==='')
    }
    for(const [k,v] of Object.entries(names))await p.fill('#'+k,v)
+   if(oldDir===newDir){
+     assert.equal(note.length,500)
+     assert.equal(await p.locator('#note').evaluate(el=>el.maxLength),500)
+     await p.fill('#note',note+'多')
+     assert.equal(await p.textContent('#count'),'500 / 500')
+     assert.equal(await p.inputValue('#note'),note)
+   }
    await p.click('[data-envelope="'+(qr?'rose':'midnight')+'"]')
    await p.click('#finish')
    if(oldDir===newDir){
@@ -109,6 +119,7 @@ async function run(browser,qr){
      await p.waitForSelector('#makeLetter')
    }else await p.waitForSelector('#previewPrint')
    assert.match(await p.innerText('.sendpic .muted'),/已存入/)
+   assert.equal(await p.textContent('.ministage .note'),note)
    const photo=await signature(p,'.ministage .photo img'),back=await signature(p,'.ministage .letterArt img')
    assert.deepEqual(errors,[])
    assert.deepEqual(calls,[])
@@ -179,6 +190,12 @@ async function run(browser,qr){
    await q.waitForSelector('#current .sheet.turned')
    alike(back,await signature(q,'#current .letterArt img'),tag+' written face')
    assert.equal(await q.textContent('#current .note'),names.note)
+   if(oldDir===newDir){
+     await q.click('#current .readFull')
+     assert.equal(await q.textContent('dialog.readingPaper p'),names.note)
+     await q.click('dialog.readingPaper button')
+     await q.waitForSelector('dialog.readingPaper',{state:'detached'})
+   }
    assert((await q.textContent('#current .names')).includes(names.to))
    assert((await q.textContent('#current .names')).includes(names.from))
    await q.click('#spTurn')
