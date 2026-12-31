@@ -8,3 +8,5 @@ node tests/pages/export.cjs
 node tests/pages/delivery.cjs
 node tests/pages/recovery.cjs
 node tests/pages/vault.cjs
+node tests/pages/reader.cjs
+node tests/pages/save-race.cjs
