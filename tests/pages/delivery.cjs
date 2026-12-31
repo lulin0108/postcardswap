@@ -38,7 +38,7 @@ async function run(browser,qr){
  let current=oldDir,phase='start',active,postUnavailable=false
  const errors=[],calls=[],objects=new Map(),metrics=[],ctxs=[]
  async function makeCtx(sender){
-   const ctx=await browser.newContext({locale:sender?'zh-CN':'en-US',timezoneId:sender?'Asia/Shanghai':'Europe/London',serviceWorkers:'block',hasTouch:true,isMobile:true,viewport:{width:sender?390:360,height:sender?844:760},userAgent:sender?ios:android,reducedMotion:'reduce'})
+   const ctx=await browser.newContext({locale:sender?'zh-CN':'en-US',timezoneId:sender?'Asia/Shanghai':'Europe/London',serviceWorkers:'block',hasTouch:true,isMobile:true,viewport:{width:sender?390:360,height:sender?844:760},userAgent:sender||qr?ios:android,reducedMotion:'reduce'})
    ctxs.push(ctx)
    ctx.setDefaultTimeout(20000)
    await ctx.route('**/*',async r=>{
@@ -173,6 +173,7 @@ async function run(browser,qr){
    // The recipient has no sender cookies, album, clipboard or cached key.
    await q.goto(scanned[0])
    await q.waitForSelector('#openCard')
+   assert(!await q.isVisible('#spReceipt'))
    assert.equal(await q.evaluate(()=>navigator.language),'en-US')
    assert.match(await q.getAttribute('html','lang'),/^zh/)
    assert.match(await q.innerText('#openCard'),/拆/)
@@ -198,8 +199,45 @@ async function run(browser,qr){
    }
    assert((await q.textContent('#current .names')).includes(names.to))
    assert((await q.textContent('#current .names')).includes(names.from))
+   phase='save on the recipient device'
+   const sentCalls=calls.slice()
+   assert.equal(await q.innerText('#spReceipt'),'保存明信片')
+   await q.click('#spReceipt')
+   async function checkReceipt(front){
+     await q.waitForSelector('#printDialog.receivedPrint #printPreview:visible')
+     const mode=q.locator('.receiptModes button[aria-pressed=true]')
+     assert.equal(await mode.innerText(),front?'仅正面':'正反面长图')
+     const image=q.locator('#printPreview')
+     const [w,h]=await image.evaluate(async im=>{await im.decode();return [im.naturalWidth,im.naturalHeight]})
+     assert(w>=1080 && (front ? h/w>0.75&&h/w<0.83 : h/w>1.48&&h/w<1.56),'bad postcard dimensions')
+     const file=Buffer.from((await image.getAttribute('src')).split(',')[1],'base64')
+     assert.equal(file.readUInt16BE(0),0xffd8)
+     assert.deepEqual(decoded(file,1080),[],'no QR on the saved card')
+     if(qr){
+       const [saved]=await Promise.all([q.waitForEvent('download'),q.click('#saveProof')])
+       assert(fs.readFileSync(await saved.path()).equals(file),'saved the wrong image')
+     }else{
+       assert(!await q.isVisible('#saveProof'))
+       assert.match(await q.innerText('#printDialog'),/长按上图/)
+       assert.equal(await image.evaluate(im=>getComputedStyle(im).pointerEvents),'auto')
+     }
+     return file
+   }
+   const both=await checkReceipt(false)
+   await q.locator('.receiptModes button').last().click()
+   const front=await checkReceipt(true)
+   assert(!front.equals(both))
+   await q.click('#printClose')
+   await q.waitForSelector('#printDialog',{state:'detached'})
+   assert.deepEqual(calls,sentCalls,'receipt export must stay local')
+   assert(await q.isVisible('#current .sheet.turned'))
+   console.log('PASS',tag,'received JPG, both sides and front only, no QR or extra letter requests',qr?'download':'WeChat')
    await q.click('#spTurn')
    await q.waitForSelector('#current .sheet:not(.turned)')
+   await q.click('#next')
+   await q.waitForSelector('#spReceipt',{state:'hidden'})
+   await q.click('#prev')
+   await q.waitForSelector('#spReceipt:visible')
    assert.deepEqual(errors,[])
    assert.equal(calls.filter(v=>v==='put').length,1)
    assert(calls.includes('get'))
@@ -231,6 +269,7 @@ async function run(browser,qr){
    await q.reload()
    await q.waitForSelector('#retryPickup')
    assert.match(await q.innerText('.pickUp p'),/撤回/)
+   assert(!await q.isVisible('#spReceipt'))
    assert.equal(await q.locator('#openCard').count(),0)
    assert(!(await q.innerText('body')).includes(names.note))
    const callCount=calls.length
