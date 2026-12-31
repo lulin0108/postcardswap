@@ -133,6 +133,7 @@ async function run(browser,qr){
    await send.click()
    await p.waitForSelector('#makeLetter')
    assert.deepEqual(calls,[])
+   assert((await p.innerText('.sendpanel')).includes('生成分享链接，30 天后失效。拿到收信码或链接的人都能读，请私下发送。'))
    phase='generate invitation'
    await p.click('#makeLetter')
    await p.waitForSelector('#url')

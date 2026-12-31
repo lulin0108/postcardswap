@@ -1993,7 +1993,7 @@ async function pickup(){
 
 function letterControls(x,panel,btn,tip,action,log,render){
  const slip=letterPost.read(x);
- const consent=words('生成时会上传加密的正反面至新加坡，30 天后失效。拿到收信码或链接的人都能读，请私下发送。','Only generating the code uploads an encrypted copy of both sides to Singapore. Anyone with the code or link can read it for 30 days. Share privately.');
+ const consent=words('生成分享链接，30 天后失效。拿到收信码或链接的人都能读，请私下发送。','Only generating the code uploads an encrypted copy of both sides to Singapore. Anyone with the code or link can read it for 30 days. Share privately.');
  if(!slip){
    panel.innerHTML='<div class="letterTip"><strong>'+words('扫码拆信，翻面读留言','Send a sealed envelope')+'</strong><p>'+words('信封图上不显示照片和留言。','Share the envelope image. Your friend can scan it to open and flip your card.')+'</p></div>'+
      tip(consent+(x.video?words(' 视频会取一帧静态画面。',' Videos are shared as a still frame.'):''))
