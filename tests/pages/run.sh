@@ -6,3 +6,4 @@ if ! command -v "${MAGICK:-magick}" >/dev/null 2>&1; then
 fi
 node tests/pages/export.cjs
 node tests/pages/delivery.cjs
+node tests/pages/recovery.cjs
