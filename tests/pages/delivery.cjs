@@ -186,18 +186,27 @@ async function run(browser,qr){
    assert.equal(calls.filter(v=>v==='put').length,1)
    assert(calls.includes('get'))
    console.log('PASS',tag,'preview and open from fresh English browser in Chinese, both sides, names, note, no plaintext',calls,metrics)
+
    phase='revoke'
    active=p
    await p.click('#printClose')
    await p.reload()
    await p.click('#catMail')
-   await card.locator('[data-out]').click()
+   assert.match(await card.locator('.localBadge').innerText(),/已存本机.*已生成收信码/)
+   await card.locator('[data-i]').click()
    assert(await p.inputValue('#url')===link,'reopening must reuse this letter link')
    await p.click('#revokeLetter')
    await p.waitForSelector('#makeLetter')
    assert.equal(objects.size,0)
    assert.equal(calls.filter(v=>v==='drop').length,1)
    assert.match(await p.innerText('#log'),/撤回/)
+   assert.equal(await p.textContent('.ministage .note'),names.note)
+   phase='check local card after revoke'
+   await p.click('[data-act="mine"]')
+   await p.waitForSelector('#retryShelf')
+   assert.match(await card.locator('.localBadge').innerText(),/已存本机.*可生成收信码/)
+   await card.locator('[data-i]').click()
+   await p.waitForSelector('#makeLetter')
    assert.equal(await p.textContent('.ministage .note'),names.note)
    phase='rescan revoked link'
    active=q
