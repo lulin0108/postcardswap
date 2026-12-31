@@ -1,7 +1,7 @@
 // Emit a self-contained database smoke test. No credentials or real table reads.
 // Use the generated SQL in a disposable transaction in Supabase SQL Editor.
 const fs=require('node:fs'), path=require('node:path')
-const schema=fs.readFileSync(path.join(__dirname,'../../supabase/preview/funnel.sql'),'utf8')
+const schema=fs.readFileSync(path.join(__dirname,'../../supabase/migrations/20261231073158_postcard_writing_funnel.sql'),'utf8')
   .replace("notify pgrst,'reload schema';","")
   .replaceAll('public.pc_funnel','pg_temp.pc_funnel')
   .replace('create table pg_temp.pc_funnel_events','create temporary table pc_funnel_events')

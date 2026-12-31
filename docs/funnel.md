@@ -4,7 +4,7 @@
 
 ## 在哪里看
 
-部署后在 Supabase 项目 postcardswap-lab 的 Table Editor 选择 public，打开对应视图。也可以在 SQL Editor 运行下方只读查询。
+在 [Supabase 项目 postcardswap-lab 的 Table Editor](https://supabase.com/dashboard/project/cfsfflyisosswetaynxz/editor) 选择 public，打开对应视图。也可以在 SQL Editor 运行下方只读查询。
 
 | 视图 | 适合回答的问题 |
 | --- | --- |
@@ -35,7 +35,7 @@ select * from public.pc_funnel_daily order by "日期" desc limit 7;
 
 在仓库根目录运行 `sh tests/pages/run.sh`。其中 `tests/pages/funnel.cjs` 使用虚构卡和模拟网络，覆盖两个页面、连写十五张、重复编辑、乱序填表、保存和分享失败重试、收信及统计不可用的路径。原有导出和收信码检查保留。环境见[测试说明](qr-delivery.md#重新验证)。
 
-数据库定义草案在 [supabase/preview/funnel.sql](../supabase/preview/funnel.sql)。浏览器和 SQL 均用同一套步骤。用 `node tests/pages/funnel-db.cjs` 生成事务内临时表测试，预期 1 个浏览器、15 张卡、15 张成功生成收信码，普通访问者没有整表或汇总读取权限。测试在末尾回滚。正式启用时需先部署数据库再更新网页。
+数据库迁移见 [supabase/migrations/20261231073158_postcard_writing_funnel.sql](../supabase/migrations/20261231073158_postcard_writing_funnel.sql)。浏览器和 SQL 均用同一套步骤。用 `node tests/pages/funnel-db.cjs` 生成事务内临时表测试，预期 1 个浏览器、15 张卡、15 张成功生成收信码，普通访问者没有整表或汇总读取权限。测试在末尾回滚。已应用过这次迁移的项目无需重复执行。
 
 ## 例子
 
